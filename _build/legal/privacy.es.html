@@ -1,0 +1,245 @@
+<!--title: Política de privacidad — GymSensei-->
+<!--description: Qué datos recoge GymSensei, por qué y cómo pedir que se eliminen.-->
+  <h1>Política de privacidad</h1>
+  <p class="updated">Última actualización: 7 de diciembre de 2026<br>
+     Esta es una traducción. Si hay alguna diferencia, prevalece la
+     <a href="/privacy" hreflang="en">versión en inglés</a>.</p>
+
+  <p>GymSensei es una app para iPhone que reconoce equipos de gimnasio a partir
+     de una foto y crea planes de entrenamiento en torno a ellos. Esta política
+     explica qué datos recoge la app, por qué, con quién se comparten y cómo
+     pedir que se eliminen.</p>
+
+  <p>La app la publica <strong>GymSensei</strong>, <strong>Ucrania</strong>.
+     Para cualquier pregunta sobre privacidad, escribe a
+     <a href="mailto:alisasadkovska@gmail.com">alisasadkovska@gmail.com</a>.</p>
+
+  <h2>Resumen</h2>
+  <ul>
+    <li>Puedes usar la app sin cuenta.</li>
+    <li>Las fotos que escaneas se envían para su análisis y <strong>no las
+        guardamos</strong>.</li>
+    <li>Las preguntas que haces a Sensei, nuestro coach con IA, las responde una
+        IA y <strong>no las guardamos</strong>; tus chats se quedan en tu
+        dispositivo.</li>
+    <li>Si activas Salud de Apple, la app solo guarda allí tus entrenamientos.
+        Nunca lee tus datos de salud.</li>
+    <li>No mostramos anuncios, no te rastreamos en otras apps ni sitios web, y no
+        vendemos ni compartimos tus datos con fines publicitarios.</li>
+    <li>Puedes eliminar tu cuenta y todos sus datos tú mismo, desde la app, en
+        cualquier momento.</li>
+  </ul>
+
+  <h2>Qué datos recoge la app</h2>
+
+  <table>
+    <tr><th>Dato</th><th>Para qué</th><th>Dónde se guarda</th></tr>
+    <tr>
+      <td>Identificador de usuario de Apple y tu correo, si decides compartirlo</td>
+      <td>Para iniciar sesión y sincronizar tus datos entre tus dispositivos</td>
+      <td>Firebase Authentication (Google)</td>
+    </tr>
+    <tr>
+      <td>Tus escaneos, favoritos, gimnasios, planes de entrenamiento e
+          historial de entrenamientos</td>
+      <td>Para mostrártelos y conservarlos entre dispositivos</td>
+      <td>Cloud Firestore (Google)</td>
+    </tr>
+    <tr>
+      <td>Altura, peso y objetivo de entrenamiento, si los introduces</td>
+      <td>Para elegir ejercicios y rangos de repeticiones para tus planes</td>
+      <td>En tu dispositivo, y en Cloud Firestore si has iniciado sesión</td>
+    </tr>
+    <tr>
+      <td>Fotos que escaneas o seleccionas</td>
+      <td>Para reconocer el equipo que aparece en ellas</td>
+      <td>Se envían para su análisis y luego se descartan (ver más abajo)</td>
+    </tr>
+    <tr>
+      <td>Preguntas que haces a Sensei, con los últimos mensajes de ese chat y
+          el nombre de la máquina o el ejercicio del que tratan</td>
+      <td>Para responder a tu pregunta con IA</td>
+      <td>Se envían para obtener una respuesta y luego se descartan (ver más
+          abajo). El chat solo se guarda en tu dispositivo</td>
+    </tr>
+    <tr>
+      <td>Contadores de preguntas de Pregunta a Sensei y un recuento diario de
+          análisis de entrenamientos</td>
+      <td>Para aplicar las preguntas gratuitas y los límites diarios de uso
+          razonable</td>
+      <td>Cloud Firestore (gestionado por nuestro servidor)</td>
+    </tr>
+    <tr>
+      <td>El análisis de Sensei de un entrenamiento, si lo pides: los
+          ejercicios, series y pesos del entrenamiento, los ejercicios de
+          entrenamientos recientes y tu objetivo de entrenamiento</td>
+      <td>Para redactar con IA una breve conclusión y los siguientes pasos</td>
+      <td>Se envía para obtener una respuesta y los proveedores de IA lo
+          descartan. La respuesta se guarda con el entrenamiento en Cloud
+          Firestore</td>
+    </tr>
+    <tr>
+      <td>Tus entrenamientos terminados (tipo, hora de inicio y fin, calorías
+          activas estimadas), si activas Salud de Apple</td>
+      <td>Para añadirlos a tu actividad en la app Salud</td>
+      <td>Salud de Apple en tu dispositivo. La app escribe ahí los
+          entrenamientos y nunca lee nada</td>
+    </tr>
+    <tr>
+      <td>Un contador diario de escaneos</td>
+      <td>Para aplicar el límite diario de escaneos gratuitos</td>
+      <td>El llavero de tu dispositivo y Cloud Firestore (gestionado por nuestro
+          servidor)</td>
+    </tr>
+    <tr>
+      <td>El estado de tu compra: si PRO está activo, el producto que compraste,
+          su ID de transacción de Apple y su fecha de caducidad</td>
+      <td>Para desbloquear las funciones PRO. Nuestro servidor verifica cada
+          compra con Apple, y el ID de transacción vincula cada compra a una
+          sola cuenta</td>
+      <td>Apple y Cloud Firestore</td>
+    </tr>
+  </table>
+
+  <p>Si nunca inicias sesión, tus datos se quedan en tu dispositivo y en un
+     registro anónimo que no está vinculado a tu nombre ni a tu correo.</p>
+
+  <h3>Qué no recogemos</h3>
+  <p>Ni identificadores publicitarios, ni ubicación, ni contactos, ni actividad
+     de navegación, ni analíticas sobre cómo usas la app. La app nunca lee
+     datos de Salud de Apple.</p>
+
+  <h2>Las fotos y el análisis con IA</h2>
+  <p>Cuando escaneas una máquina o usas «Plan a partir de una foto», esa única
+     imagen se envía por una conexión cifrada a <strong>OpenRouter</strong>,
+     que la pasa a <strong>Google Gemini</strong> para analizarla. Lo que
+     vuelve es un resultado breve, solo de texto: los nombres del equipo
+     reconocido o una lista de grupos musculares que priorizar.</p>
+  <p>La app no guarda la imagen y no se escribe en nuestra base de datos.
+     Hemos configurado OpenRouter para que no registre las solicitudes y las
+     envíe solo a proveedores que no entrenan con los datos que reciben. Cómo
+     tratan OpenRouter y Google una solicitud también se rige por sus propias
+     políticas, enlazadas más abajo.</p>
+  <p>La función «Plan a partir de una foto» solo devuelve indicaciones de
+     entrenamiento. No estima la grasa corporal, el peso, las medidas ni el
+     nivel de forma física, y no comenta tu aspecto.</p>
+
+  <h2>Pregunta a Sensei, el coach con IA</h2>
+  <p>Cuando haces una pregunta a Sensei, se envían por una conexión cifrada a
+     <strong>OpenRouter</strong> la pregunta, los últimos mensajes de ese chat,
+     el nombre de la máquina o el ejercicio y los músculos que trabaja, y el
+     idioma de la app; OpenRouter los pasa a <strong>Google Gemini</strong>
+     para redactar la respuesta. Se aplican los mismos ajustes de no registro
+     y no entrenamiento descritos arriba.</p>
+  <p>No guardamos tus preguntas ni las respuestas de Sensei en nuestro
+     servidor. El chat se guarda solo en tu dispositivo, para que puedas
+     retomarlo más tarde; se elimina cuando empiezas un chat nuevo, cierras
+     sesión o eliminas tu cuenta. Nuestro servidor solo cuenta cuántas
+     preguntas has hecho, para aplicar las preguntas gratuitas y el límite
+     diario.</p>
+  <p>Por favor, no incluyas datos personales, como información de salud, en
+     tus preguntas. Las respuestas de Sensei las genera una IA, pueden ser
+     incorrectas y no son consejo médico.</p>
+  <p><strong>El análisis de Sensei de un entrenamiento.</strong> Cuando tocas
+     «Ver análisis» después de un entrenamiento, se envían de la misma forma a
+     OpenRouter y Google Gemini los ejercicios con sus series, repeticiones y
+     pesos, los músculos que trabajan, los nuevos récords, los ejercicios de
+     tus entrenamientos de las dos semanas anteriores, tu objetivo de
+     entrenamiento, tu unidad de peso y el idioma de la app, para redactar una
+     breve conclusión y los siguientes pasos. No se envía nada hasta que tocas
+     el botón. La respuesta se guarda con ese entrenamiento en tu cuenta, para
+     que vuelva a aparecer en Historial; nuestro servidor solo cuenta cuántos
+     pides cada día.</p>
+
+  <h2>Salud de Apple</h2>
+  <p>Salud de Apple está desactivado a menos que lo actives, en la pantalla de
+     bienvenida o en <strong>Cuenta</strong>. Cuando está activado, cada
+     entrenamiento que terminas se guarda en la app Salud con su tipo, hora de
+     inicio y fin y calorías activas estimadas. GymSensei no lee ningún dato de
+     Salud de Apple.</p>
+  <p>Los datos guardados en Salud de Apple permanecen en la app Salud bajo tu
+     control. Nunca los usamos para publicidad, nunca los vendemos y nunca los
+     compartimos con nadie. Puedes desactivar la conexión o eliminar los
+     entrenamientos guardados en cualquier momento en la app Salud: toca tu
+     foto de perfil y luego Apps → GymSensei.</p>
+
+  <h2>Quién más trata tus datos</h2>
+  <ul>
+    <li><strong>Google (Firebase)</strong>: inicio de sesión, base de datos y
+        funciones del servidor. <a href="https://firebase.google.com/support/privacy">Privacidad de Firebase</a></li>
+    <li><strong>OpenRouter</strong> y <strong>Google Gemini</strong>: análisis
+        de imágenes y respuestas de Pregunta a Sensei, como se describe arriba.
+        <a href="https://openrouter.ai/privacy">Privacidad de OpenRouter</a></li>
+    <li><strong>Cloudflare (R2)</strong>: sirve los vídeos e imágenes de los
+        ejercicios. Los registros estándar del servidor pueden guardar tu
+        dirección IP.
+        <a href="https://www.cloudflare.com/privacypolicy/">Privacidad de Cloudflare</a></li>
+    <li><strong>Apple</strong>: gestiona todos los pagos. Nunca vemos los datos
+        de tu tarjeta. También se usa Apple App Attest, a través de Firebase App
+        Check, para confirmar que las solicitudes vienen de la app auténtica; no
+        te identifica. <a href="https://www.apple.com/legal/privacy/">Privacidad de Apple</a></li>
+  </ul>
+  <p>No vendemos tus datos ni los compartimos con nadie más allá de los
+     proveedores anteriores.</p>
+
+  <h2>Permisos que pide la app</h2>
+  <ul>
+    <li><strong>Cámara</strong>: solo para hacer una foto del equipo que
+        quieres escanear. No se graba ni se guarda nada.</li>
+    <li><strong>Fototeca</strong>: solo para que puedas elegir una foto
+        existente para escanear. La app solo ve la foto que eliges.</li>
+    <li><strong>Salud de Apple</strong>: solo para guardar tus entrenamientos
+        terminados, si lo activas. No se lee nada.</li>
+  </ul>
+  <p>Puedes denegar o retirar cualquier permiso en los Ajustes de iOS. La app
+     sigue funcionando; para la cámara y las fotos, simplemente usarás el otro
+     método.</p>
+
+  <h2>Cuánto tiempo se conservan los datos</h2>
+  <p>Los datos de tu cuenta se conservan mientras uses la app. Eliminar solo
+     la app no los borra; primero elimina tu cuenta (ver abajo) o escríbenos.
+     Las fotos nunca se conservan.</p>
+
+  <h2>Eliminar tu cuenta</h2>
+  <p>En la app, ve a <strong>Cuenta → Eliminar cuenta</strong>. Esto elimina al
+     instante tu inicio de sesión y todos tus datos en Cloud Firestore, y borra
+     los datos de la app en tu dispositivo, incluidos tus chats de Pregunta a
+     Sensei. Los entrenamientos ya guardados en Salud de Apple permanecen en la
+     app Salud; puedes eliminarlos allí. Si iniciaste sesión con Apple, también
+     se revoca el acceso de la app a tu cuenta de Apple. El contador de
+     escaneos del llavero de tu dispositivo se conserva, así que eliminar la
+     cuenta no reinicia el límite diario gratuito; solo contiene una fecha y un
+     número.</p>
+
+  <h2>Tus derechos</h2>
+  <p>Puedes pedirnos que te mostremos qué datos tenemos, que los corrijamos o
+     que los eliminemos todos. Escribe a
+     <a href="mailto:alisasadkovska@gmail.com">alisasadkovska@gmail.com</a> desde
+     la dirección vinculada a tu cuenta y actuaremos en un plazo de 30 días, sin
+     coste.</p>
+  <p>Si estás en la UE, el Reino Unido u otra región con normas equivalentes,
+     también tienes derecho a oponerte al tratamiento, a solicitar una copia
+     portable de tus datos y a presentar una reclamación ante tu autoridad
+     nacional de protección de datos.</p>
+
+  <h2>Menores</h2>
+  <p>GymSensei no está dirigida a menores de 13 años y no recogemos
+     conscientemente datos suyos. Si crees que un menor nos ha facilitado datos
+     personales, escríbenos y los eliminaremos.</p>
+
+  <h2>No es consejo médico</h2>
+  <p>GymSensei ofrece información general sobre ejercicios. No es consejo
+     médico, ni un diagnóstico, ni sustituye a un entrenador o profesional
+     sanitario cualificado. Esto incluye las respuestas de Pregunta a Sensei,
+     que genera una IA y pueden ser incorrectas. Entrena dentro de tus límites
+     y busca asesoramiento profesional si tienes dudas sobre un ejercicio o
+     tienes una lesión o un problema de salud.</p>
+
+  <h2>Cambios en esta política</h2>
+  <p>Si esta política cambia de una forma que te afecte, actualizaremos la
+     fecha de arriba y, si el cambio es importante, te lo diremos en la app.</p>
+
+  <div class="box">
+    <p><strong>Contacto</strong></p>
+    <p><a href="mailto:alisasadkovska@gmail.com">alisasadkovska@gmail.com</a></p>
+  </div>

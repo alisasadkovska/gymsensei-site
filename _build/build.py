@@ -3,9 +3,9 @@
 
     python3 build.py <site-root>
 
-Writes <site-root>/index.html (English), <site-root>/<lang>/index.html for the
-others, and <site-root>/sitemap.xml with hreflang alternates. Edit the copy in
-strings.py; edit the layout here.
+Writes the landing page, support.html and privacy.html for every language
+(English at the root, others under /<lang>/) and sitemap.xml with hreflang
+alternates. Landing copy: strings.py. Support/privacy copy: legal/<page>.<lang>.html.
 """
 import html, json, sys
 from pathlib import Path
@@ -62,6 +62,7 @@ PAGE = Template("""<!DOCTYPE html>
   <title>$title</title>
   <meta name="description" content="$description">
   <link rel="canonical" href="$url">
+  <script>(function(){var p=location.pathname,n=p.replace(/\\/index\\.html$$/,"/").replace(/\\.html$$/,"");if(n!==p)history.replaceState(null,"",n+location.search+location.hash)})();</script>
 $alternates
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0A0A0B" media="(prefers-color-scheme: dark)">
@@ -106,7 +107,7 @@ $jsonld
       <div class="nav-links">
         <a class="hide-sm" href="#how">$nav_how</a>
         <a class="hide-sm" href="#pricing">$nav_pricing</a>
-        <a class="hide-sm" href="/support.html">$nav_support</a>
+        <a class="hide-sm" href="$support_url">$nav_support</a>
         <details class="lang">
           <summary aria-label="$lang_label">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
@@ -219,8 +220,8 @@ $faq
     <div class="wrap">
       <div>
         <a href="$app">App Store</a>
-        <a href="/support.html">$f_support</a>
-        <a href="/privacy.html">$f_privacy</a>
+        <a href="$support_url">$f_support</a>
+        <a href="$privacy_url">$f_privacy</a>
         <a href="mailto:alisasadkovska@gmail.com">$f_contact</a>
       </div>
       <div>© 2026 GymSensei · $made</div>
@@ -306,8 +307,111 @@ def render(code):
         alternates=alternates, og_alternates=og_alternates, jsonld=jsonld,
         lang_menu=lang_menu, code_upper=code.upper(), steps=steps, shots=shots,
         features=features, free_items=items(t["free_items"]), pro_items=items(t["pro_items"]),
-        faq=faq,
+        faq=faq, support_url=path(code) + "support", privacy_url=path(code) + "privacy",
     )
+
+
+# ---------------------------------------------------------------- support / privacy
+LEGAL_DIR = Path(__file__).with_name("legal")
+LEGAL_UI = {
+    "en": dict(home="Home", support="Support", privacy="Privacy", privacy_policy="Privacy Policy"),
+    "es": dict(home="Inicio", support="Soporte", privacy="Privacidad", privacy_policy="Política de privacidad"),
+    "de": dict(home="Startseite", support="Support", privacy="Datenschutz", privacy_policy="Datenschutzerklärung"),
+    "fr": dict(home="Accueil", support="Assistance", privacy="Confidentialité", privacy_policy="Politique de confidentialité"),
+    "uk": dict(home="Головна", support="Підтримка", privacy="Конфіденційність", privacy_policy="Політика конфіденційності"),
+}
+LEGAL_MENU_CSS = """
+  .lang{position:relative}
+  .lang summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.35rem;
+    color:var(--dim);font-size:.88rem;padding:.2rem .65rem;border:1px solid var(--stroke);border-radius:999px}
+  .lang summary::-webkit-details-marker{display:none}
+  .lang summary svg{width:15px;height:15px}
+  .lang[open] summary,.lang summary:hover{color:var(--text)}
+  .lang ul{position:absolute;right:0;top:calc(100% + .5rem);z-index:10;list-style:none;margin:0;padding:.35rem;
+    min-width:10.5rem;background:var(--surface);border:1px solid var(--stroke);border-radius:.85rem;
+    box-shadow:0 16px 40px -12px rgba(0,0,0,.5)}
+  .lang li{margin:0}
+  .lang li a{display:block;padding:.45rem .75rem;border-radius:.55rem;color:var(--text);text-decoration:none;font-size:.92rem}
+  .lang li a:hover{background:var(--stroke)}
+  .lang li a[aria-current]{color:var(--accent-hi);font-weight:600}
+  nav{align-items:center}
+  @media (max-width:520px){nav{gap:.9rem}}
+  .table-scroll{overflow-x:auto}
+"""
+GLOBE = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+         'aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>')
+
+
+def legal_url(code, page):
+    return f"{BASE}{path(code)}{page}"
+
+
+def render_legal(code, page):
+    import re
+    src = (LEGAL_DIR / f"{page}.{code}.html").read_text()
+    title = re.search(r"<!--title: (.*?)-->", src).group(1)
+    desc = re.search(r"<!--description: (.*?)-->", src).group(1)
+    main = re.sub(r"<!--.*?-->\n", "", src).rstrip("\n")
+    main = main.replace('href="privacy.html"', 'href="privacy"').replace('href="/privacy.html"', 'href="/privacy"').replace('href="support.html"', 'href="support"')
+    main = main.replace("<table>", '<div class="table-scroll"><table>').replace("</table>", "</table></div>")
+    css = (LEGAL_DIR / f"{page}.css").read_text() + LEGAL_MENU_CSS
+    ui = LEGAL_UI[code]
+    home = path(code)
+    alternates = "\n".join(f'<link rel="alternate" hreflang="{c}" href="{legal_url(c, page)}">' for c in LANGS)
+    alternates += f'\n<link rel="alternate" hreflang="x-default" href="{legal_url("en", page)}">'
+    menu = "\n".join(
+        f'      <li><a href="{path(c)}{page}" hreflang="{c}" lang="{c}"'
+        + (' aria-current="page"' if c == code else "") + f'>{esc(T[c]["lang_name"])}</a></li>'
+        for c in LANGS)
+    other = ("privacy", ui["privacy_policy"]) if page == "support" else ("support", ui["support"])
+    return f"""<!DOCTYPE html>
+<html lang="{code}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-itunes-app" content="app-id=6793186992">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{legal_url(code, page)}">
+<script>(function(){{var p=location.pathname,n=p.replace(/\\/index\\.html$/,"/").replace(/\\.html$/,"");if(n!==p)history.replaceState(null,"",n+location.search+location.hash)}})();</script>
+{alternates}
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+{css}</style>
+</head>
+<body>
+
+<header><div class="wrap bar">
+  <a class="brand" href="{home}">GymSensei</a>
+  <nav>
+    <a href="{home}support">{esc(ui["support"])}</a>
+    <a href="{home}privacy">{esc(ui["privacy"])}</a>
+    <details class="lang">
+      <summary aria-label="{esc(T[code]["lang_label"])}">{GLOBE} {code.upper()}</summary>
+      <ul>
+{menu}
+      </ul>
+    </details>
+  </nav>
+</div></header>
+
+<main class="wrap">
+{main}
+</main>
+
+<footer class="wrap">
+  <a href="{APP}">App Store</a>
+  <a href="{home}">{esc(ui["home"])}</a>
+  <a href="{home}{other[0]}">{esc(other[1])}</a>
+  <a href="mailto:alisasadkovska@gmail.com">alisasadkovska@gmail.com</a>
+</footer>
+</body>
+</html>
+"""
 
 
 def sitemap():
@@ -318,10 +422,15 @@ def sitemap():
     <lastmod>2026-12-08</lastmod>
 {alts}
   </url>""" for c in LANGS)
-    extra = "\n".join(f"""  <url>
-    <loc>{BASE}/{p}</loc>
-    <lastmod>2026-12-08</lastmod>
-  </url>""" for p in ("support.html", "privacy.html"))
+    def group(page):
+        a = "\n".join(f'    <xhtml:link rel="alternate" hreflang="{c}" href="{legal_url(c, page)}"/>' for c in LANGS)
+        a += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{legal_url("en", page)}"/>'
+        return "\n".join(f"""  <url>
+    <loc>{legal_url(c, page)}</loc>
+    <lastmod>2026-12-09</lastmod>
+{a}
+  </url>""" for c in LANGS)
+    extra = group("support") + "\n" + group("privacy")
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 {urls}
@@ -336,5 +445,10 @@ if __name__ == "__main__":
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(render(c))
         print("wrote", out)
+    for c in LANGS:
+        for page in ("support", "privacy"):
+            out = ROOT / (f"{page}.html" if c == "en" else f"{c}/{page}.html")
+            out.write_text(render_legal(c, page))
+            print("wrote", out)
     (ROOT / "sitemap.xml").write_text(sitemap())
     print("wrote", ROOT / "sitemap.xml")

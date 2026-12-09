@@ -51,11 +51,103 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gymsensei.fitness/"/>
   </url>
   <url>
-    <loc>https://gymsensei.fitness/support.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://gymsensei.fitness/support</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gymsensei.fitness/support"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gymsensei.fitness/es/support"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gymsensei.fitness/de/support"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gymsensei.fitness/fr/support"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://gymsensei.fitness/uk/support"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymsensei.fitness/support"/>
   </url>
   <url>
-    <loc>https://gymsensei.fitness/privacy.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://gymsensei.fitness/es/support</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gymsensei.fitness/support"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gymsensei.fitness/es/support"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gymsensei.fitness/de/support"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gymsensei.fitness/fr/support"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://gymsensei.fitness/uk/support"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymsensei.fitness/support"/>
+  </url>
+  <url>
+    <loc>https://gymsensei.fitness/de/support</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gymsensei.fitness/support"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gymsensei.fitness/es/support"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gymsensei.fitness/de/support"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gymsensei.fitness/fr/support"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://gymsensei.fitness/uk/support"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymsensei.fitness/support"/>
+  </url>
+  <url>
+    <loc>https://gymsensei.fitness/fr/support</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gymsensei.fitness/support"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gymsensei.fitness/es/support"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gymsensei.fitness/de/support"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gymsensei.fitness/fr/support"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://gymsensei.fitness/uk/support"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymsensei.fitness/support"/>
+  </url>
+  <url>
+    <loc>https://gymsensei.fitness/uk/support</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gymsensei.fitness/support"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gymsensei.fitness/es/support"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gymsensei.fitness/de/support"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gymsensei.fitness/fr/support"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://gymsensei.fitness/uk/support"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymsensei.fitness/support"/>
+  </url>
+  <url>
+    <loc>https://gymsensei.fitness/privacy</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gymsensei.fitness/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gymsensei.fitness/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gymsensei.fitness/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gymsensei.fitness/fr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://gymsensei.fitness/uk/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymsensei.fitness/privacy"/>
+  </url>
+  <url>
+    <loc>https://gymsensei.fitness/es/privacy</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gymsensei.fitness/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gymsensei.fitness/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gymsensei.fitness/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gymsensei.fitness/fr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://gymsensei.fitness/uk/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymsensei.fitness/privacy"/>
+  </url>
+  <url>
+    <loc>https://gymsensei.fitness/de/privacy</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gymsensei.fitness/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gymsensei.fitness/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gymsensei.fitness/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gymsensei.fitness/fr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://gymsensei.fitness/uk/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymsensei.fitness/privacy"/>
+  </url>
+  <url>
+    <loc>https://gymsensei.fitness/fr/privacy</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gymsensei.fitness/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gymsensei.fitness/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gymsensei.fitness/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gymsensei.fitness/fr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://gymsensei.fitness/uk/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymsensei.fitness/privacy"/>
+  </url>
+  <url>
+    <loc>https://gymsensei.fitness/uk/privacy</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gymsensei.fitness/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gymsensei.fitness/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gymsensei.fitness/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gymsensei.fitness/fr/privacy"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://gymsensei.fitness/uk/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymsensei.fitness/privacy"/>
   </url>
 </urlset>

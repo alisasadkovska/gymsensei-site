@@ -1,0 +1,225 @@
+<!--title: Privacy Policy — GymSensei-->
+<!--description: What GymSensei collects, why, and how to have it deleted.-->
+  <h1>Privacy Policy</h1>
+  <p class="updated">Last updated 7 December 2026</p>
+
+  <p>GymSensei is an iPhone app that recognises gym equipment from a photo and
+     builds training plans around it. This policy explains what the app
+     collects, why, who it is shared with, and how to have it removed.</p>
+
+  <p>The app is published by <strong>GymSensei</strong>,
+     <strong>Ukraine</strong>. For any privacy question, write to
+     <a href="mailto:alisasadkovska@gmail.com">alisasadkovska@gmail.com</a>.</p>
+
+  <h2>The short version</h2>
+  <ul>
+    <li>You can use the app without an account.</li>
+    <li>Photos you scan are sent for analysis and are <strong>not stored</strong>
+        by us.</li>
+    <li>Questions you ask Sensei, our AI coach, are answered by AI and are
+        <strong>not stored</strong> by us; your chats stay on your device.</li>
+    <li>If you turn on Apple Health, the app only saves your workouts there.
+        It never reads your health data.</li>
+    <li>We do not show ads, we do not track you across other apps or websites,
+        and we do not sell or share your data for advertising.</li>
+    <li>You can delete your account and all of its data yourself, in the app,
+        at any time.</li>
+  </ul>
+
+  <h2>What the app collects</h2>
+
+  <table>
+    <tr><th>Data</th><th>Why</th><th>Where it is stored</th></tr>
+    <tr>
+      <td>Apple user identifier, and your email if you choose to share it</td>
+      <td>To sign you in and sync your data between your devices</td>
+      <td>Firebase Authentication (Google)</td>
+    </tr>
+    <tr>
+      <td>Your scans, favourites, gyms, training plans and workout history</td>
+      <td>To show them back to you and keep them across devices</td>
+      <td>Cloud Firestore (Google)</td>
+    </tr>
+    <tr>
+      <td>Height, weight and training goal, if you enter them</td>
+      <td>To choose exercises and rep ranges for your plans</td>
+      <td>On your device, and in Cloud Firestore if you are signed in</td>
+    </tr>
+    <tr>
+      <td>Photos you scan or select</td>
+      <td>To recognise the equipment in them</td>
+      <td>Sent for analysis, then discarded — see below</td>
+    </tr>
+    <tr>
+      <td>Questions you ask Sensei, with the last few messages of that chat
+          and the name of the machine or exercise it is about</td>
+      <td>To answer your question with AI</td>
+      <td>Sent for an answer, then discarded — see below. The chat itself is
+          saved only on your device</td>
+    </tr>
+    <tr>
+      <td>Ask Sensei question counters, and a daily count of workout reviews</td>
+      <td>To apply the free questions and daily fair-use limits</td>
+      <td>Cloud Firestore (kept by our server)</td>
+    </tr>
+    <tr>
+      <td>Sensei's take on a workout, if you ask for it: the workout's
+          exercises, sets and weights, recent workouts' exercises, your
+          training goal</td>
+      <td>To write a short conclusion and next steps with AI</td>
+      <td>Sent for an answer, then discarded by the AI providers. The answer
+          is saved with the workout in Cloud Firestore</td>
+    </tr>
+    <tr>
+      <td>Your finished workouts (type, start and end time, estimated active
+          calories), if you turn on Apple Health</td>
+      <td>To add them to your activity in the Health app</td>
+      <td>Apple Health on your device. The app writes workouts there and
+          never reads anything back</td>
+    </tr>
+    <tr>
+      <td>A daily scan counter</td>
+      <td>To apply the free daily scan limit</td>
+      <td>Your device keychain, and Cloud Firestore (kept by our server)</td>
+    </tr>
+    <tr>
+      <td>Your purchase status: PRO on or off, the product you bought, its
+          Apple transaction ID and expiry date</td>
+      <td>To unlock PRO features. Our server checks each purchase with Apple,
+          and the transaction ID keeps one purchase tied to one account</td>
+      <td>Apple, and Cloud Firestore</td>
+    </tr>
+  </table>
+
+  <p>If you never sign in, your data stays on your device and in an anonymous
+     record that is not linked to your name or email.</p>
+
+  <h3>What we do not collect</h3>
+  <p>No advertising identifiers, no location, no contacts, no browsing
+     activity, and no analytics about how you use the app. The app never reads
+     data from Apple Health.</p>
+
+  <h2>Photos and the AI analysis</h2>
+  <p>When you scan a machine, or use "Plan from a photo", that single image is
+     sent over an encrypted connection to <strong>OpenRouter</strong>, which
+     passes it to <strong>Google Gemini</strong> for analysis. What comes back
+     is a short, text-only result: the names of the equipment recognised, or a
+     list of muscle groups to prioritise.</p>
+  <p>The image is not saved by the app and is not written to our database. We
+     have set OpenRouter not to log requests and to send them only to providers
+     that do not train on the data they receive. How OpenRouter and Google handle
+     a request is also covered by their own policies, linked below.</p>
+  <p>The "Plan from a photo" feature returns training guidance only. It does
+     not estimate body fat, weight, measurements or fitness level, and does not
+     comment on your appearance.</p>
+
+  <h2>Ask Sensei, the AI coach</h2>
+  <p>When you ask Sensei a question, the question, the last few messages of
+     that chat, the name of the machine or exercise and the muscles it works,
+     and your app language are sent over an encrypted connection to
+     <strong>OpenRouter</strong>, which passes them to <strong>Google
+     Gemini</strong> to write the answer. The same no-logging and no-training
+     settings described above apply.</p>
+  <p>We do not save your questions or Sensei's answers on our server. The
+     chat is kept only on your device, so you can pick it up later; it is
+     removed when you start a new chat, sign out or delete your account. Our
+     server only counts how many questions you have asked, to apply the free
+     questions and the daily limit.</p>
+  <p>Please do not include personal details, such as health information, in
+     your questions. Sensei's answers are generated by AI, can be wrong, and
+     are not medical advice.</p>
+  <p><strong>Sensei's take on a workout.</strong> When you tap "Get feedback"
+     after a workout, the exercises with their sets, reps and weights, the
+     muscles they work, any new records, the exercises from your workouts of
+     the previous two weeks, your training goal, your weight unit and your
+     app language are sent the same way, to OpenRouter and Google Gemini, to
+     write a short conclusion and next steps. Nothing is sent until you tap
+     the button. The answer is saved with that workout in your account, so
+     it shows again in History; our server only counts how many you request
+     each day.</p>
+
+  <h2>Apple Health</h2>
+  <p>Apple Health is off unless you turn it on, on the welcome screen or in
+     <strong>Account</strong>. When it is on, each workout you finish is saved
+     to the Health app with its type, start and end time and estimated active
+     calories. GymSensei does not read any data from Apple Health.</p>
+  <p>Data saved to Apple Health stays in the Health app under your control. We
+     never use it for advertising, never sell it, and never share it with
+     anyone. You can turn the connection off or remove saved workouts at any
+     time in the Health app: tap your profile picture, then Apps → GymSensei.</p>
+
+  <h2>Who else processes your data</h2>
+  <ul>
+    <li><strong>Google (Firebase)</strong> — sign-in, database and server
+        functions. <a href="https://firebase.google.com/support/privacy">Firebase privacy</a></li>
+    <li><strong>OpenRouter</strong> and <strong>Google Gemini</strong> — image
+        analysis and Ask Sensei answers, as described above.
+        <a href="https://openrouter.ai/privacy">OpenRouter privacy</a></li>
+    <li><strong>Cloudflare (R2)</strong> — serves the exercise videos and
+        images. Standard server logs may record your IP address.
+        <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy</a></li>
+    <li><strong>Apple</strong> — handles all payments. We never see your card
+        details. Apple App Attest is also used, through Firebase App Check, to
+        confirm that requests come from the genuine app; it does not identify
+        you. <a href="https://www.apple.com/legal/privacy/">Apple privacy</a></li>
+  </ul>
+  <p>We do not sell your data, and we do not share it with anyone beyond the
+     providers above.</p>
+
+  <h2>Permissions the app asks for</h2>
+  <ul>
+    <li><strong>Camera</strong> — only to take a photo of equipment to scan.
+        Nothing is recorded or stored.</li>
+    <li><strong>Photo library</strong> — only to let you pick an existing photo
+        to scan. The app sees only the photo you choose.</li>
+    <li><strong>Apple Health</strong> — only to save your finished workouts,
+        if you turn it on. Nothing is read.</li>
+  </ul>
+  <p>You can refuse or withdraw any permission in iOS Settings. The app still
+     works; for the camera and photos you will just use the other input
+     method.</p>
+
+  <h2>How long data is kept</h2>
+  <p>Your account data is kept for as long as you use the app. Deleting the app
+     alone does not remove it; delete your account first (see below) or email
+     us. Photos are never kept.</p>
+
+  <h2>Deleting your account</h2>
+  <p>In the app, go to <strong>Account → Delete account</strong>. This removes
+     your sign-in and all of your data in Cloud Firestore straight away, and
+     clears the app's data on your device, including your Ask Sensei chats.
+     Workouts already saved to Apple Health stay in the Health app; you can
+     delete them there. If you signed in with Apple, the
+     app's access to your Apple ID is revoked too. The scan counter in your
+     device keychain is kept, so deleting an account does not reset the free
+     daily limit; it holds only a date and a number.</p>
+
+  <h2>Your rights</h2>
+  <p>You can ask us to show you what we hold, correct it, or delete all of it.
+     Email <a href="mailto:alisasadkovska@gmail.com">alisasadkovska@gmail.com</a> from
+     the address linked to your account and we will act within 30 days, free of
+     charge.</p>
+  <p>If you are in the EU, the UK or another region with equivalent rules, you
+     also have the right to object to processing, to request a portable copy of
+     your data, and to complain to your national data protection authority.</p>
+
+  <h2>Children</h2>
+  <p>GymSensei is not directed at children under 13, and we do not knowingly
+     collect data from them. If you believe a child has provided us with
+     personal data, email us and we will delete it.</p>
+
+  <h2>Not medical advice</h2>
+  <p>GymSensei provides general exercise information. It is not medical advice,
+     not a diagnosis, and not a substitute for a qualified trainer or
+     clinician. This includes answers from Ask Sensei, which are generated by
+     AI and can be wrong. Train within your limits and seek professional advice if you
+     are unsure about an exercise or have an injury or health condition.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If this policy changes in a way that affects you, we will update the date
+     at the top and, where the change is significant, tell you in the app.</p>
+
+  <div class="box">
+    <p><strong>Contact</strong></p>
+    <p><a href="mailto:alisasadkovska@gmail.com">alisasadkovska@gmail.com</a></p>
+  </div>

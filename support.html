@@ -6,6 +6,16 @@
 <meta name="apple-itunes-app" content="app-id=6793186992">
 <title>Support — GymSensei</title>
 <meta name="description" content="Help, FAQ and contact for GymSensei.">
+<link rel="canonical" href="https://gymsensei.fitness/support">
+<script>(function(){var p=location.pathname,n=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");if(n!==p)history.replaceState(null,"",n+location.search+location.hash)})();</script>
+<link rel="alternate" hreflang="en" href="https://gymsensei.fitness/support">
+<link rel="alternate" hreflang="es" href="https://gymsensei.fitness/es/support">
+<link rel="alternate" hreflang="de" href="https://gymsensei.fitness/de/support">
+<link rel="alternate" hreflang="fr" href="https://gymsensei.fitness/fr/support">
+<link rel="alternate" hreflang="uk" href="https://gymsensei.fitness/uk/support">
+<link rel="alternate" hreflang="x-default" href="https://gymsensei.fitness/support">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -44,13 +54,43 @@
     color:var(--dim);font-size:.9rem;display:flex;gap:1.4rem;flex-wrap:wrap}
   footer a{color:var(--dim);text-decoration:none}
   footer a:hover{color:var(--text)}
+
+  .lang{position:relative}
+  .lang summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.35rem;
+    color:var(--dim);font-size:.88rem;padding:.2rem .65rem;border:1px solid var(--stroke);border-radius:999px}
+  .lang summary::-webkit-details-marker{display:none}
+  .lang summary svg{width:15px;height:15px}
+  .lang[open] summary,.lang summary:hover{color:var(--text)}
+  .lang ul{position:absolute;right:0;top:calc(100% + .5rem);z-index:10;list-style:none;margin:0;padding:.35rem;
+    min-width:10.5rem;background:var(--surface);border:1px solid var(--stroke);border-radius:.85rem;
+    box-shadow:0 16px 40px -12px rgba(0,0,0,.5)}
+  .lang li{margin:0}
+  .lang li a{display:block;padding:.45rem .75rem;border-radius:.55rem;color:var(--text);text-decoration:none;font-size:.92rem}
+  .lang li a:hover{background:var(--stroke)}
+  .lang li a[aria-current]{color:var(--accent-hi);font-weight:600}
+  nav{align-items:center}
+  @media (max-width:520px){nav{gap:.9rem}}
+  .table-scroll{overflow-x:auto}
 </style>
 </head>
 <body>
 
 <header><div class="wrap bar">
-  <a class="brand" href="index.html">GymSensei</a>
-  <nav><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+  <a class="brand" href="/">GymSensei</a>
+  <nav>
+    <a href="/support">Support</a>
+    <a href="/privacy">Privacy</a>
+    <details class="lang">
+      <summary aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg> EN</summary>
+      <ul>
+      <li><a href="/support" hreflang="en" lang="en" aria-current="page">English</a></li>
+      <li><a href="/es/support" hreflang="es" lang="es">Español</a></li>
+      <li><a href="/de/support" hreflang="de" lang="de">Deutsch</a></li>
+      <li><a href="/fr/support" hreflang="fr" lang="fr">Français</a></li>
+      <li><a href="/uk/support" hreflang="uk" lang="uk">Українська</a></li>
+      </ul>
+    </details>
+  </nav>
 </div></header>
 
 <main class="wrap">
@@ -97,7 +137,7 @@
 
   <h2>Can I change the language?</h2>
   <p>Yes — Account tab → Language. GymSensei is available in English, Español,
-     Français and Українська, independently of your phone's language.</p>
+     Deutsch, Français and Українська, independently of your phone's language.</p>
 
   <h2>The voice coach isn't speaking</h2>
   <p>Check Account → Coach voice isn't set to Off, and that your phone isn't in
@@ -108,7 +148,7 @@
   <h2>How do I delete my data?</h2>
   <p>Email us from the address linked to your account and we'll delete
      everything we hold within 30 days. See the
-     <a href="privacy.html">Privacy Policy</a> for what's stored.</p>
+     <a href="privacy">Privacy Policy</a> for what's stored.</p>
 
   <h2>Is GymSensei a substitute for a trainer?</h2>
   <p>No. It gives general exercise information, not medical or professional
@@ -118,8 +158,8 @@
 
 <footer class="wrap">
   <a href="https://apps.apple.com/app/id6793186992">App Store</a>
-  <a href="index.html">Home</a>
-  <a href="privacy.html">Privacy Policy</a>
+  <a href="/">Home</a>
+  <a href="/privacy">Privacy Policy</a>
   <a href="mailto:alisasadkovska@gmail.com">alisasadkovska@gmail.com</a>
 </footer>
 </body>

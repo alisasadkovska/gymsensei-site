@@ -1,0 +1,38 @@
+  :root{--bg:#0A0A0B;--surface:#161618;--stroke:#2A2A2E;--accent:#E6392E;
+        --accent-hi:#FF5A4C;--text:#F2F2F4;--dim:#96969E}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    line-height:1.65;-webkit-font-smoothing:antialiased}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(60rem 40rem at 85% 0%, rgba(104,34,28,.45), transparent 70%)}
+  .wrap{max-width:46rem;margin:0 auto;padding:0 1.5rem}
+  header{padding:1.75rem 0;border-bottom:1px solid var(--stroke)}
+  .bar{display:flex;align-items:center;gap:.75rem}
+  .brand{font-weight:700;font-size:1.05rem;text-decoration:none;color:var(--text)}
+  nav{margin-left:auto;display:flex;gap:1.4rem;font-size:.92rem}
+  nav a{color:var(--dim);text-decoration:none}
+  nav a:hover{color:var(--text)}
+  h1{font-size:clamp(1.9rem,5vw,2.6rem);font-weight:800;letter-spacing:-.025em;
+    margin:3rem 0 .5rem}
+  .updated{color:var(--dim);font-size:.9rem;margin-bottom:2.5rem}
+  h2{font-size:1.15rem;font-weight:600;margin:2.5rem 0 .6rem}
+  h3{font-size:1rem;font-weight:600;margin:1.5rem 0 .4rem}
+  p,li{color:var(--dim)}
+  p{margin-bottom:.9rem}
+  ul{margin:0 0 1rem 1.25rem}
+  li{margin-bottom:.45rem}
+  a{color:var(--accent-hi)}
+  strong{color:var(--text);font-weight:600}
+  table{width:100%;border-collapse:collapse;margin:1rem 0 1.5rem;font-size:.93rem}
+  th,td{text-align:left;padding:.7rem .8rem;border-bottom:1px solid var(--stroke);
+    vertical-align:top}
+  th{color:var(--text);font-weight:600}
+  td{color:var(--dim)}
+  .box{background:var(--surface);border:1px solid var(--stroke);border-radius:1rem;
+    padding:1.4rem;margin:2rem 0}
+  .box p:last-child{margin-bottom:0}
+  footer{border-top:1px solid var(--stroke);margin-top:4rem;padding:2rem 0 3rem;
+    color:var(--dim);font-size:.9rem;display:flex;gap:1.4rem;flex-wrap:wrap}
+  footer a{color:var(--dim);text-decoration:none}
+  footer a:hover{color:var(--text)}
