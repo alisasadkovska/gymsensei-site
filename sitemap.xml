@@ -1,8 +1,54 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://gymsensei.fitness/</loc>
     <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gymsensei.fitness/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gymsensei.fitness/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gymsensei.fitness/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gymsensei.fitness/fr/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://gymsensei.fitness/uk/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymsensei.fitness/"/>
+  </url>
+  <url>
+    <loc>https://gymsensei.fitness/es/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gymsensei.fitness/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gymsensei.fitness/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gymsensei.fitness/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gymsensei.fitness/fr/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://gymsensei.fitness/uk/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymsensei.fitness/"/>
+  </url>
+  <url>
+    <loc>https://gymsensei.fitness/de/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gymsensei.fitness/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gymsensei.fitness/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gymsensei.fitness/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gymsensei.fitness/fr/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://gymsensei.fitness/uk/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymsensei.fitness/"/>
+  </url>
+  <url>
+    <loc>https://gymsensei.fitness/fr/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gymsensei.fitness/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gymsensei.fitness/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gymsensei.fitness/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gymsensei.fitness/fr/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://gymsensei.fitness/uk/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymsensei.fitness/"/>
+  </url>
+  <url>
+    <loc>https://gymsensei.fitness/uk/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gymsensei.fitness/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gymsensei.fitness/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gymsensei.fitness/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gymsensei.fitness/fr/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://gymsensei.fitness/uk/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymsensei.fitness/"/>
   </url>
   <url>
     <loc>https://gymsensei.fitness/support.html</loc>

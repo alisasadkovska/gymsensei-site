@@ -4,9 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-  <title>GymSensei — Gym Machine Scanner & Workout Planner for iPhone</title>
+  <title>GymSensei — Gym Machine Scanner &amp; Workout Planner for iPhone</title>
   <meta name="description" content="Point your iPhone at any gym machine and GymSensei tells you what it trains, how to set it up and which exercises to do. 90+ equipment types, workout plans and a voice coach.">
   <link rel="canonical" href="https://gymsensei.fitness/">
+  <link rel="alternate" hreflang="en" href="https://gymsensei.fitness/">
+  <link rel="alternate" hreflang="es" href="https://gymsensei.fitness/es/">
+  <link rel="alternate" hreflang="de" href="https://gymsensei.fitness/de/">
+  <link rel="alternate" hreflang="fr" href="https://gymsensei.fitness/fr/">
+  <link rel="alternate" hreflang="uk" href="https://gymsensei.fitness/uk/">
+  <link rel="alternate" hreflang="x-default" href="https://gymsensei.fitness/">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0A0A0B" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#F4F4F6" media="(prefers-color-scheme: light)">
@@ -17,6 +23,11 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="GymSensei">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="uk_UA">
   <meta property="og:title" content="GymSensei — Know every machine in your gym">
   <meta property="og:description" content="Point your iPhone at any gym machine. See what it trains and how to use it.">
   <meta property="og:url" content="https://gymsensei.fitness/">
@@ -35,6 +46,7 @@
     "@type": "MobileApplication",
     "name": "GymSensei: Gym Machine Scanner",
     "url": "https://gymsensei.fitness/",
+    "inLanguage": "en",
     "image": "https://gymsensei.fitness/assets/icon-512.png",
     "screenshot": [
       "https://gymsensei.fitness/assets/recognized.webp",
@@ -42,14 +54,22 @@
       "https://gymsensei.fitness/assets/workout.webp",
       "https://gymsensei.fitness/assets/gyms.webp"
     ],
-    "operatingSystem": "iOS 17.6 or later",
+    "operatingSystem": "iOS 17.6",
     "applicationCategory": "HealthApplication",
     "description": "Scan gym machines with your iPhone camera to learn what they train, how to set them up and which exercises to do. Build workout plans and train with a voice coach.",
     "downloadUrl": "https://apps.apple.com/app/id6793186992",
     "installUrl": "https://apps.apple.com/app/id6793186992",
-    "inLanguage": ["en", "fr", "es", "uk"],
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "publisher": { "@type": "Organization", "name": "GymSensei", "url": "https://gymsensei.fitness/", "logo": "https://gymsensei.fitness/assets/icon-512.png" }
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "GymSensei",
+      "url": "https://gymsensei.fitness/",
+      "logo": "https://gymsensei.fitness/assets/icon-512.png"
+    }
   }
   </script>
 
@@ -209,6 +229,27 @@
       .nav-links a.hide-sm { display: none; }
     }
     @media (min-width: 861px) and (max-width: 1000px) { .grid { grid-template-columns: 1fr 1fr; } }
+  
+    /* Language menu (resets the FAQ <details> styles) */
+    .lang { position: relative; background: none; border: 0; padding: 0; margin: 0; border-radius: 0; }
+    .lang summary::after, .lang[open] summary::after { content: none; }
+    h2 .red { white-space: nowrap; }
+    .lang summary {
+      list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px;
+      color: var(--text-2); font-size: .95rem; padding: 4px 10px; border: 1px solid var(--stroke); border-radius: 999px;
+    }
+    .lang summary::-webkit-details-marker { display: none; }
+    .lang summary svg { width: 16px; height: 16px; }
+    .lang[open] summary, .lang summary:hover { color: var(--text); }
+    .lang ul {
+      position: absolute; right: 0; top: calc(100% + 8px); z-index: 10; list-style: none; margin: 0; padding: 6px;
+      min-width: 170px; background: var(--surface); border: 1px solid var(--stroke); border-radius: 14px;
+      box-shadow: 0 16px 40px -12px rgba(0,0,0,.45);
+    }
+    .lang li a { display: block; padding: 8px 12px; border-radius: 9px; color: var(--text); text-decoration: none; font-size: .95rem; }
+    .lang li a:hover { background: var(--surface-high); }
+    .lang li a[aria-current] { color: var(--accent); font-weight: 700; }
+    .nav-links { align-items: center; }
   </style>
 </head>
 <body>
@@ -224,7 +265,20 @@
       <div class="nav-links">
         <a class="hide-sm" href="#how">How it works</a>
         <a class="hide-sm" href="#pricing">Pricing</a>
-        <a href="/support.html">Support</a>
+        <a class="hide-sm" href="/support.html">Support</a>
+        <details class="lang">
+          <summary aria-label="Language">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            EN
+          </summary>
+          <ul>
+            <li><a href="/" hreflang="en" lang="en" aria-current="page">English</a></li>
+            <li><a href="/es/" hreflang="es" lang="es">Español</a></li>
+            <li><a href="/de/" hreflang="de" lang="de">Deutsch</a></li>
+            <li><a href="/fr/" hreflang="fr" lang="fr">Français</a></li>
+            <li><a href="/uk/" hreflang="uk" lang="uk">Українська</a></li>
+          </ul>
+        </details>
       </div>
     </nav>
   </header>
@@ -378,7 +432,7 @@
         </details>
         <details>
           <summary>Is GymSensei good for beginners?</summary>
-          <p>Yes. It was made for people who walk into a gym and don't know what half the machines do. Every exercise has an animation, setup steps and form cues.</p>
+          <p>Yes. It was made for people who walk into a gym and don&#x27;t know what half the machines do. Every exercise has an animation, setup steps and form cues.</p>
         </details>
         <details>
           <summary>Is it free?</summary>
@@ -386,7 +440,7 @@
         </details>
         <details>
           <summary>Which devices and languages are supported?</summary>
-          <p>iPhone with iOS 17.6 or later. The app is in English, French, Spanish and Ukrainian.</p>
+          <p>iPhone with iOS 17.6 or later. The app is in English, Spanish, German, French and Ukrainian.</p>
         </details>
       </div>
     </section>
