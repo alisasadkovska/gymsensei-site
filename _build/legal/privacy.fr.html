@@ -1,7 +1,7 @@
 <!--title: Politique de confidentialité — GymSensei-->
 <!--description: Ce que GymSensei collecte, pourquoi et comment le faire supprimer.-->
   <h1>Politique de confidentialité</h1>
-  <p class="updated">Dernière mise à jour&nbsp;: 7&nbsp;décembre 2026<br>
+  <p class="updated">Dernière mise à jour&nbsp;: 15&nbsp;décembre 2026<br>
      Ceci est une traduction. En cas de divergence, la
      <a href="/privacy" hreflang="en">version anglaise</a> prévaut.</p>
 
@@ -71,7 +71,7 @@
     </tr>
     <tr>
       <td>Compteurs de questions de Demandez à Sensei, et nombre quotidien de
-          bilans de séance</td>
+          bilans de séance et de progression</td>
       <td>Pour appliquer les questions gratuites et les limites quotidiennes
           d’usage raisonnable</td>
       <td>Cloud Firestore (géré par notre serveur)</td>
@@ -85,6 +85,15 @@
       <td>Envoyé pour obtenir une réponse, puis supprimé par les fournisseurs
           d’IA. La réponse est enregistrée avec la séance dans Cloud
           Firestore</td>
+    </tr>
+    <tr>
+      <td>Le bilan de progression de Sensei, si vous le demandez&nbsp;: totaux
+          hebdomadaires de séances, séries, volume et calories estimées,
+          séries par muscle, première, meilleure et dernière série de vos
+          exercices principaux, votre objectif d’entraînement</td>
+      <td>Pour résumer par IA vos progrès au regard de votre objectif</td>
+      <td>Envoyé pour obtenir une réponse, puis supprimé par les fournisseurs
+          d’IA. La réponse n’est enregistrée que sur votre appareil</td>
     </tr>
     <tr>
       <td>Vos séances terminées (type, heures de début et de fin, calories
@@ -136,6 +145,13 @@
      poids, ni les mensurations, ni le niveau de forme, et ne commente pas
      votre apparence.</p>
 
+  <p><strong>Corrections.</strong> Si un scan identifie la mauvaise machine et
+     que vous choisissez la bonne («&nbsp;Ressemble aussi à&nbsp;» ou
+     «&nbsp;Mauvaise machine&nbsp;?&nbsp;»), nous enregistrons les deux noms de
+     machine et la version de l’app dans votre compte, pour voir quelles
+     machines sont confondues et améliorer la reconnaissance. Aucune photo
+     n’est enregistrée.</p>
+
   <h2>Demandez à Sensei, le coach IA</h2>
   <p>Lorsque vous posez une question à Sensei, la question, les derniers
      messages de la discussion, le nom de la machine ou de l’exercice et les
@@ -164,6 +180,17 @@
      cette séance dans votre compte, pour réapparaître dans
      l’Historique&nbsp;; notre serveur compte seulement le nombre de bilans
      demandés chaque jour.</p>
+  <p><strong>Le bilan de progression de Sensei.</strong> Lorsque vous
+     touchez «&nbsp;Résumer mes progrès&nbsp;» dans l’écran Progrès, un
+     résumé de votre entraînement est envoyé de la même manière&nbsp;: séances,
+     séries, volume et calories estimées par semaine sur les 8 dernières
+     semaines, séries par muscle sur les 4 dernières semaines, première,
+     meilleure et dernière série de vos exercices les plus pratiqués, votre
+     série de semaines, votre objectif d’entraînement, votre unité de poids et
+     la langue de l’app. Rien n’est envoyé avant que vous ne touchiez le
+     bouton. La réponse n’est enregistrée que sur votre appareil et est
+     remplacée dès que vous enregistrez une nouvelle séance&nbsp;; elle compte
+     dans la même limite quotidienne que les bilans de séance.</p>
 
   <h2>Santé d’Apple</h2>
   <p>Santé d’Apple est désactivé tant que vous ne l’activez pas, sur l’écran

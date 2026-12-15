@@ -99,7 +99,7 @@
 
 <main class="wrap">
   <h1>Política de privacidad</h1>
-  <p class="updated">Última actualización: 7 de diciembre de 2026<br>
+  <p class="updated">Última actualización: 15 de diciembre de 2026<br>
      Esta es una traducción. Si hay alguna diferencia, prevalece la
      <a href="/privacy" hreflang="en">versión en inglés</a>.</p>
 
@@ -162,7 +162,7 @@
     </tr>
     <tr>
       <td>Contadores de preguntas de Pregunta a Sensei y un recuento diario de
-          análisis de entrenamientos</td>
+          análisis de entrenamientos y de progreso</td>
       <td>Para aplicar las preguntas gratuitas y los límites diarios de uso
           razonable</td>
       <td>Cloud Firestore (gestionado por nuestro servidor)</td>
@@ -175,6 +175,15 @@
       <td>Se envía para obtener una respuesta y los proveedores de IA lo
           descartan. La respuesta se guarda con el entrenamiento en Cloud
           Firestore</td>
+    </tr>
+    <tr>
+      <td>La revisión de progreso de Sensei, si la pides: totales semanales de
+          entrenamientos, series, volumen y calorías estimadas, series por
+          músculo, la primera, la mejor y la última serie de tus ejercicios
+          principales y tu objetivo de entrenamiento</td>
+      <td>Para resumir con IA tu progreso según tu objetivo</td>
+      <td>Se envía para obtener una respuesta y los proveedores de IA lo
+          descartan. La respuesta solo se guarda en tu dispositivo</td>
     </tr>
     <tr>
       <td>Tus entrenamientos terminados (tipo, hora de inicio y fin, calorías
@@ -222,6 +231,12 @@
      entrenamiento. No estima la grasa corporal, el peso, las medidas ni el
      nivel de forma física, y no comenta tu aspecto.</p>
 
+  <p><strong>Correcciones.</strong> Si un escaneo identifica la máquina
+     equivocada y eliges la correcta («También se parece a» o «¿Máquina
+     equivocada?»), guardamos los dos nombres de máquina y la versión de la app
+     en tu cuenta, para ver qué máquinas se confunden y mejorar el
+     reconocimiento. No se guarda ninguna foto.</p>
+
   <h2>Pregunta a Sensei, el coach con IA</h2>
   <p>Cuando haces una pregunta a Sensei, se envían por una conexión cifrada a
      <strong>OpenRouter</strong> la pregunta, los últimos mensajes de ese chat,
@@ -248,6 +263,16 @@
      el botón. La respuesta se guarda con ese entrenamiento en tu cuenta, para
      que vuelva a aparecer en Historial; nuestro servidor solo cuenta cuántos
      pides cada día.</p>
+  <p><strong>La revisión de progreso de Sensei.</strong> Cuando tocas
+     «Resumir mi progreso» en la pantalla Progreso, se envía de la misma forma
+     un resumen de tu entrenamiento: entrenamientos, series, volumen y
+     calorías estimadas por semana de las últimas 8 semanas, series por
+     músculo de las últimas 4 semanas, la primera, la mejor y la última serie
+     de tus ejercicios más entrenados, tu racha semanal, tu objetivo de
+     entrenamiento, tu unidad de peso y el idioma de la app. No se envía nada
+     hasta que tocas el botón. La respuesta solo se guarda en tu dispositivo y
+     se sustituye cuando registras un nuevo entrenamiento; cuenta para el
+     mismo límite diario que los análisis de entrenamientos.</p>
 
   <h2>Salud de Apple</h2>
   <p>Salud de Apple está desactivado a menos que lo actives, en la pantalla de

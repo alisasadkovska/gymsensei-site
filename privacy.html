@@ -99,7 +99,7 @@
 
 <main class="wrap">
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated 7 December 2026</p>
+  <p class="updated">Last updated 15 December 2026</p>
 
   <p>GymSensei is an iPhone app that recognises gym equipment from a photo and
      builds training plans around it. This policy explains what the app
@@ -156,7 +156,7 @@
           saved only on your device</td>
     </tr>
     <tr>
-      <td>Ask Sensei question counters, and a daily count of workout reviews</td>
+      <td>Ask Sensei question counters, and a daily count of workout and progress reviews</td>
       <td>To apply the free questions and daily fair-use limits</td>
       <td>Cloud Firestore (kept by our server)</td>
     </tr>
@@ -167,6 +167,15 @@
       <td>To write a short conclusion and next steps with AI</td>
       <td>Sent for an answer, then discarded by the AI providers. The answer
           is saved with the workout in Cloud Firestore</td>
+    </tr>
+    <tr>
+      <td>Sensei's progress check, if you ask for it: weekly totals of
+          workouts, sets, volume and estimated calories, sets per muscle,
+          first, best and latest sets of your main exercises, your training
+          goal</td>
+      <td>To summarise your progress against your goal with AI</td>
+      <td>Sent for an answer, then discarded by the AI providers. The answer
+          is saved only on your device</td>
     </tr>
     <tr>
       <td>Your finished workouts (type, start and end time, estimated active
@@ -211,6 +220,11 @@
      not estimate body fat, weight, measurements or fitness level, and does not
      comment on your appearance.</p>
 
+  <p><strong>Corrections.</strong> If a scan names the wrong machine and you
+     pick the right one ("Also looks like" or "Wrong machine?"), we save the two
+     machine names and the app version with your account, so we can see which
+     machines get mixed up and improve recognition. No photo is saved.</p>
+
   <h2>Ask Sensei, the AI coach</h2>
   <p>When you ask Sensei a question, the question, the last few messages of
      that chat, the name of the machine or exercise and the muscles it works,
@@ -235,6 +249,15 @@
      the button. The answer is saved with that workout in your account, so
      it shows again in History; our server only counts how many you request
      each day.</p>
+  <p><strong>Sensei's progress check.</strong> When you tap "Summarize my
+     progress" on the Progress screen, a summary of your training is sent the
+     same way: workouts, sets, volume and estimated calories per week for the
+     last 8 weeks, sets per muscle for the last 4 weeks, the first, best and
+     latest sets of your most trained exercises, your week streak, your
+     training goal, your weight unit and your app language. Nothing is sent
+     until you tap the button. The answer is saved only on your device and is
+     replaced when you log a new workout; it counts towards the same daily
+     limit as workout reviews.</p>
 
   <h2>Apple Health</h2>
   <p>Apple Health is off unless you turn it on, on the welcome screen or in
