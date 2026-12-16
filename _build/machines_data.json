@@ -1,0 +1,1847 @@
+{
+ "leg_press_45": {
+  "name": {
+   "en": "45° Leg Press (plate-loaded)",
+   "es": "Prensa de Piernas 45° (cargada con discos)",
+   "de": "45°-Beinpresse (Plate-Loaded)",
+   "fr": "Presse à cuisses 45° (à charges)",
+   "uk": "Жим ногами під кутом 45°"
+  },
+  "main": {
+   "slug": "machine-leg-press",
+   "name": {
+    "en": "Machine Leg Press",
+    "es": "Prensa de Piernas en Máquina",
+    "de": "Beinpresse",
+    "fr": "Presse à cuisses à la machine",
+    "uk": "Жим ногами в тренажері"
+   },
+   "steps": {
+    "en": [
+     "Sit in the machine with your back fully against the pad and feet shoulder-width on the platform.",
+     "Release the safety handles and grip the side bars to keep your torso and hips locked in place.",
+     "Lower the platform slowly toward your chest over 2 to 3 seconds until your knees reach about 90 degrees.",
+     "Keep your lower back flat against the pad and your knees tracking in line with your toes.",
+     "Drive the platform back up by pressing through the heels and the middle of the foot.",
+     "Stop just short of locking the knees at the top, then control the next rep down without resting the stack."
+    ],
+    "es": [
+     "Siéntate en la máquina con la espalda completamente apoyada en la almohadilla y los pies al ancho de los hombros en la plataforma.",
+     "Suelta los seguros y agarra las barras laterales para mantener el torso y las caderas fijos en su lugar.",
+     "Baja la plataforma lentamente hacia tu pecho en 2 o 3 segundos hasta que tus rodillas alcancen aproximadamente 90 grados.",
+     "Mantén la parte baja de la espalda plana contra la almohadilla y las rodillas alineadas con los dedos de los pies.",
+     "Empuja la plataforma hacia arriba presionando a través de los talones y la parte media del pie.",
+     "Detente justo antes de bloquear las rodillas en la parte superior, luego controla la siguiente repetición hacia abajo sin apoyar la pila."
+    ],
+    "de": [
+     "Setze dich in die Maschine, sodass dein Rücken vollständig am Polster anliegt und deine Füße schulterbreit auf der Plattform stehen.",
+     "Löse die Sicherheitsgriffe und halte dich an den seitlichen Griffen fest, um deinen Oberkörper und deine Hüfte stabil in Position zu halten.",
+     "Senke die Plattform langsam über 2 bis 3 Sekunden in Richtung deiner Brust ab, bis deine Knie einen Winkel von etwa 90 Grad erreichen.",
+     "Halte deinen unteren Rücken flach am Polster gedrückt und achte darauf, dass deine Knie in einer Linie mit deinen Zehen bleiben.",
+     "Drücke die Plattform wieder nach oben, indem du die Kraft aus den Fersen und dem Mittelfuß holst.",
+     "Stoppe kurz vor der vollständigen Streckung der Knie am obersten Punkt und leite kontrolliert die nächste Wiederholung ein, ohne das Gewicht ganz abzusetzen."
+    ],
+    "fr": [
+     "Asseyez-vous dans la machine, le dos entièrement contre le dossier et les pieds à largeur d'épaules sur la plateforme.",
+     "Relâchez les poignées de sécurité et saisissez les barres latérales pour maintenir votre torse et vos hanches en place.",
+     "Abaissez lentement la plateforme vers votre poitrine sur 2 à 3 secondes jusqu'à ce que vos genoux atteignent environ 90 degrés.",
+     "Gardez le bas de votre dos plat contre le dossier et vos genoux alignés avec vos orteils.",
+     "Remontez la plateforme en poussant à travers les talons et le milieu du pied.",
+     "Arrêtez-vous juste avant de verrouiller les genoux en haut, puis contrôlez la descente de la répétition suivante sans reposer la pile de poids."
+    ],
+    "uk": [
+     "Сядьте в тренажер, повністю притиснувши спину до спинки, і поставте ноги на платформу на ширині плечей.",
+     "Зніміть запобіжні ручки та візьміться за бічні поручні, щоб зафіксувати тулуб і стегна.",
+     "Повільно опускайте платформу до грудей протягом 2-3 секунд, поки коліна не досягнуть приблизно 90 градусів.",
+     "Тримайте поперек притиснутим до спинки, а коліна – на одній лінії з пальцями ніг.",
+     "Підніміть платформу вгору, відштовхуючись п'ятами та серединою стопи.",
+     "Зупиніться трохи до того, як повністю випрямити коліна у верхній точці, потім контролюйте наступне опускання без відпочинку."
+    ]
+   },
+   "primary": [
+    "Glutes",
+    "Quadriceps"
+   ],
+   "secondary": [],
+   "difficulty": "beginner",
+   "seconds": 8.27
+  },
+  "more": [
+   {
+    "slug": "single-leg-press",
+    "name": {
+     "en": "Single-Leg Press",
+     "es": "Prensa a Una Pierna",
+     "de": "Einbeinige Beinpresse",
+     "fr": "Presse à Cuisses sur une Jambe",
+     "uk": "Жим однією ногою"
+    }
+   }
+  ]
+ },
+ "machine_lat_pulldown": {
+  "name": {
+   "en": "Lat Pulldown Machine",
+   "es": "Máquina de jalón al pecho",
+   "de": "Latzug-Maschine",
+   "fr": "Tirage vertical",
+   "uk": "Тяга зверху"
+  },
+  "main": {
+   "slug": "machine-pulldown",
+   "name": {
+    "en": "Machine Pulldown",
+    "es": "Jalón en Máquina",
+    "de": "Latzug-Maschine",
+    "fr": "Tirage poitrine à la machine",
+    "uk": "Тяга верхнього блоку в тренажері"
+   },
+   "steps": {
+    "en": [
+     "Sit on the machine and lock your thighs under the pad with feet flat on the floor.",
+     "Grip the bar slightly wider than shoulder width with palms facing forward.",
+     "Lean your torso back about 10 to 15 degrees and pull your shoulder blades down to set the lats.",
+     "Pull the bar down to the upper chest by driving the elbows down and back, not by yanking with the arms.",
+     "Pause briefly at the bottom with the bar at your collarbones, squeezing the lats hard.",
+     "Let the bar travel slowly back up over 2 to 3 seconds until your arms are fully extended overhead."
+    ],
+    "es": [
+     "Siéntate en la máquina y bloquea tus muslos debajo de la almohadilla con los pies planos en el suelo.",
+     "Agarra la barra un poco más ancha que el ancho de los hombros con las palmas hacia adelante.",
+     "Inclina el torso hacia atrás unos 10 a 15 grados y tira de los omóplatos hacia abajo para activar los dorsales.",
+     "Tira de la barra hacia la parte superior del pecho llevando los codos hacia abajo y hacia atrás, no tirando con los brazos.",
+     "Haz una breve pausa en la parte inferior con la barra a la altura de las clavículas, apretando fuerte los dorsales.",
+     "Deja que la barra suba lentamente en 2 o 3 segundos hasta que tus brazos estén completamente extendidos por encima de la cabeza."
+    ],
+    "de": [
+     "Setze dich an die Maschine und klemme deine Oberschenkel unter das Polster, während deine Füße flach auf dem Boden stehen.",
+     "Greife die Stange etwas breiter als schulterbreit im Obergriff (Handflächen zeigen nach vorne).",
+     "Neige deinen Oberkörper um etwa 10 bis 15 Grad nach hinten und ziehe deine Schulterblätter nach unten, um den Latissimus zu aktivieren.",
+     "Ziehe die Stange zur oberen Brust, indem du die Ellbogen nach unten und hinten führst, anstatt mit den Armen zu reißen.",
+     "Halte am tiefsten Punkt kurz inne, wenn sich die Stange auf Höhe deines Schlüsselbeins befindet, und spanne den Latissimus fest an.",
+     "Lasse die Stange langsam über 2 bis 3 Sekunden wieder nach oben gleiten, bis deine Arme über dem Kopf vollständig gestreckt sind."
+    ],
+    "fr": [
+     "Asseyez-vous sur la machine et bloquez vos cuisses sous le coussin, pieds à plat sur le sol.",
+     "Saisissez la barre légèrement plus large que la largeur des épaules, paumes vers l'avant.",
+     "Penchez votre torse en arrière d'environ 10 à 15 degrés et abaissez vos omoplates pour engager les dorsaux.",
+     "Tirez la barre vers le haut de la poitrine en ramenant les coudes vers le bas et l'arrière, sans tirer avec les bras.",
+     "Marquez une brève pause en bas, la barre au niveau des clavicules, en contractant fortement les dorsaux.",
+     "Laissez la barre remonter lentement sur 2 à 3 secondes jusqu'à ce que vos bras soient complètement tendus au-dessus de la tête."
+    ],
+    "uk": [
+     "Сядьте в тренажер і зафіксуйте стегна під валиком, поставивши ноги на підлогу.",
+     "Візьміться за гриф трохи ширше плечей долонями вперед.",
+     "Нахиліть тулуб назад приблизно на 10-15 градусів і опустіть лопатки, щоб задіяти найширші м'язи спини.",
+     "Тягніть гриф до верхньої частини грудей, відводячи лікті вниз і назад, а не смикаючи руками.",
+     "Короткочасно затримайтеся в нижній точці, коли гриф знаходиться на рівні ключиць, сильно стискаючи найширші м'язи спини.",
+     "Дозвольте грифу повільно піднятися вгору протягом 2-3 секунд, поки руки не будуть повністю витягнуті над головою."
+    ]
+   },
+   "primary": [
+    "Back"
+   ],
+   "secondary": [
+    "Biceps"
+   ],
+   "difficulty": "beginner",
+   "seconds": 9.33
+  },
+  "more": [
+   {
+    "slug": "narrow-pulldown",
+    "name": {
+     "en": "Narrow Pulldown",
+     "es": "Jalón Cerrado",
+     "de": "Enger Latzug",
+     "fr": "Tirage prise serrée",
+     "uk": "Тяга верхнього блоку вузьким хватом"
+    }
+   },
+   {
+    "slug": "lat-pulldown",
+    "name": {
+     "en": "Lat Pulldown",
+     "es": "Jalón al Pecho",
+     "de": "Latzug",
+     "fr": "Lat Pulldown",
+     "uk": "Тяга верхнього блоку широким хватом"
+    }
+   },
+   {
+    "slug": "wide-grip-lat-pulldown",
+    "name": {
+     "en": "Wide-Grip Lat Pulldown",
+     "es": "Jalón al pecho con agarre ancho",
+     "de": "Latzug mit breitem Griff",
+     "fr": "Tirage Poitrine Prise Large",
+     "uk": "Тяга верхнього блоку широким хватом"
+    }
+   },
+   {
+    "slug": "neutral-grip-lat-pulldown",
+    "name": {
+     "en": "Neutral-Grip Lat Pulldown",
+     "es": "Jalón al Pecho Agarre Neutro",
+     "de": "Latzug mit neutralem Griff",
+     "fr": "Tirage poitrine prise neutre",
+     "uk": "Тяга верхнього блоку нейтральним хватом"
+    }
+   },
+   {
+    "slug": "single-arm-lat-pulldown",
+    "name": {
+     "en": "Single-Arm Lat Pulldown",
+     "es": "Jalón Lateral a Una Mano",
+     "de": "Einarmiger Latzug",
+     "fr": "Tirage vertical à un bras",
+     "uk": "Тяга верхнього блоку однією рукою"
+    }
+   },
+   {
+    "slug": "straight-arm-lat-pulldown",
+    "name": {
+     "en": "Straight-Arm Lat Pulldown",
+     "es": "Jalón al Pecho con Brazos Rectos",
+     "de": "Latzug mit gestreckten Armen",
+     "fr": "Pulldown bras tendus",
+     "uk": "Тяга прямою рукою на широчайші"
+    }
+   }
+  ]
+ },
+ "machine_seated_row": {
+  "name": {
+   "en": "Seated Row Machine",
+   "es": "Máquina de remo sentado",
+   "de": "Rudermaschine sitzend",
+   "fr": "Rameur assis",
+   "uk": "Горизонтальна тяга"
+  },
+  "main": {
+   "slug": "machine-neutral-row",
+   "name": {
+    "en": "Machine Neutral Row",
+    "es": "Remo Neutro en Máquina",
+    "de": "Rudermaschine (neutraler Griff)",
+    "fr": "Tirage neutre à la machine",
+    "uk": "Тяга в тренажері нейтральним хватом"
+   },
+   "steps": {
+    "en": [
+     "Set the chest pad so it sits across your upper chest with your shoulders just above the handle position.",
+     "Grip both neutral handles with palms facing each other and let your arms hang fully extended.",
+     "Brace your core and press your chest firmly into the pad to lock your torso in place.",
+     "Pull the handles toward your ribs by driving the elbows back and squeezing the shoulder blades together.",
+     "Pause at the top of the pull with the elbows behind the body, feeling the mid-back contract hard.",
+     "Lower the handles slowly over 2 to 3 seconds back to a full stretch, then repeat without losing chest contact."
+    ],
+    "es": [
+     "Ajusta la almohadilla del pecho para que quede sobre la parte superior de tu pecho, con los hombros justo por encima de la posición de los agarres.",
+     "Agarra ambos mangos neutros con las palmas enfrentadas y deja que tus brazos cuelguen completamente extendidos.",
+     "Contrae el abdomen y presiona tu pecho firmemente contra la almohadilla para fijar tu torso en su lugar.",
+     "Tira de los mangos hacia tus costillas llevando los codos hacia atrás y apretando los omóplatos.",
+     "Haz una pausa en la parte superior del tirón con los codos detrás del cuerpo, sintiendo la contracción fuerte de la parte media de la espalda.",
+     "Baja los mangos lentamente en 2 o 3 segundos hasta un estiramiento completo, luego repite sin perder el contacto con el pecho."
+    ],
+    "de": [
+     "Stelle das Brustpolster so ein, dass es an deiner oberen Brust anliegt und deine Schultern sich knapp über der Griffposition befinden.",
+     "Greife beide neutralen Griffe so, dass die Handflächen zueinander zeigen, und lass deine Arme vollständig gestreckt hängen.",
+     "Spanne deinen Rumpf an und drücke deine Brust fest gegen das Polster, um deinen Oberkörper zu fixieren.",
+     "Ziehe die Griffe in Richtung deiner Rippen, indem du die Ellbogen nach hinten führst und die Schulterblätter zusammenziehst.",
+     "Halte die Position am höchsten Punkt kurz, wenn die Ellbogen hinter dem Körper sind, und spüre die starke Kontraktion im mittleren Rücken.",
+     "Lasse die Griffe langsam über 2 bis 3 Sekunden wieder in die volle Dehnung zurück, ohne dabei den Kontakt zur Bruststütze zu verlieren."
+    ],
+    "fr": [
+     "Réglez le coussin de poitrine de manière à ce qu'il repose sur le haut de votre poitrine, vos épaules étant juste au-dessus de la position des poignées.",
+     "Saisissez les deux poignées neutres paumes face à face et laissez vos bras pendre entièrement étendus.",
+     "Gainer votre tronc et appuyez fermement votre poitrine contre le coussin pour bloquer la position de votre torse.",
+     "Tirez les poignées vers vos côtes en ramenant les coudes en arrière et en serrant les omoplates.",
+     "Faites une pause en haut du tirage, les coudes derrière le corps, en sentant le milieu du dos se contracter fortement.",
+     "Abaissez lentement les poignées sur 2 à 3 secondes jusqu'à un étirement complet, puis répétez sans perdre le contact avec la poitrine."
+    ],
+    "uk": [
+     "Встановіть грудну подушку так, щоб вона знаходилася на верхній частині грудей, а плечі були трохи вище положення ручок.",
+     "Візьміться за обидві нейтральні ручки долонями одна до одної і дайте рукам повністю витягнутися.",
+     "Напружте корпус і щільно притисніть груди до подушки, щоб зафіксувати тулуб.",
+     "Тягніть ручки до ребер, відводячи лікті назад і зводячи лопатки разом.",
+     "Зробіть паузу у верхній точці тяги, коли лікті знаходяться за тілом, відчуваючи сильне скорочення середньої частини спини.",
+     "Повільно опускайте ручки протягом 2-3 секунд назад до повного розтягування, потім повторіть, не втрачаючи контакту грудей."
+    ]
+   },
+   "primary": [
+    "Back"
+   ],
+   "secondary": [],
+   "difficulty": "beginner",
+   "seconds": 6.13
+  },
+  "more": [
+   {
+    "slug": "machine-seated-cable-row",
+    "name": {
+     "en": "Machine Seated Cable Row",
+     "es": "Remo Sentado en Cable",
+     "de": "Kabelrudern im Sitzen an der Maschine",
+     "fr": "Tirage assis à la machine",
+     "uk": "Тяга горизонтального блоку сидячи"
+    }
+   },
+   {
+    "slug": "machine-underhand-row",
+    "name": {
+     "en": "Machine Underhand Row",
+     "es": "Remo en Máquina con Agarre Supino",
+     "de": "Rudern im Untergriff an der Maschine",
+     "fr": "Rameur inversé à la machine",
+     "uk": "Тяга знизу зворотнім хватом в тренажері"
+    }
+   },
+   {
+    "slug": "wide-grip-seated-cable-row",
+    "name": {
+     "en": "Wide-Grip Seated Cable Row",
+     "es": "Remo Sentado en Cable con Agarre Ancho",
+     "de": "Rudern am Kabelzug mit breitem Griff",
+     "fr": "Tirage assis à la poulie prise large",
+     "uk": "Тяга широким хватом сидячи"
+    }
+   },
+   {
+    "slug": "seal-row",
+    "name": {
+     "en": "Seal Row",
+     "es": "Remo Seal",
+     "de": "Seal Row",
+     "fr": "Seal Row",
+     "uk": "Тяга штанги лежачи (Seal Row)"
+    }
+   }
+  ]
+ },
+ "machine_chest_press": {
+  "name": {
+   "en": "Chest Press Machine",
+   "es": "Máquina de press de pecho",
+   "de": "Brustpresse",
+   "fr": "Presse à pectoraux",
+   "uk": "Жим від грудей"
+  },
+  "main": {
+   "slug": "machine-chest-press",
+   "name": {
+    "en": "Machine Chest Press",
+    "es": "Press de Pecho en Máquina",
+    "de": "Brustpresse (Maschine)",
+    "fr": "Machine Chest Press",
+    "uk": "Жим від грудей в тренажері"
+   },
+   "steps": {
+    "en": [
+     "Adjust the seat height so the handles line up with the middle of your chest.",
+     "Sit with your back flat against the pad and your feet planted firmly on the floor.",
+     "Grip the handles with a neutral or pronated grip, depending on the machine setup.",
+     "Brace your core and press the handles forward until your arms are nearly locked out.",
+     "Pause briefly at the top with a chest squeeze, then bring the handles back under control.",
+     "Stop when the handles reach a deep stretch at chest height, then press for the next rep."
+    ],
+    "es": [
+     "Ajusta la altura del asiento para que los agarres se alineen con la mitad de tu pecho.",
+     "Siéntate con la espalda plana contra el respaldo y los pies firmemente apoyados en el suelo.",
+     "Agarra los mangos con un agarre neutro o pronado, dependiendo de la configuración de la máquina.",
+     "Contrae el abdomen y presiona los mangos hacia adelante hasta que tus brazos estén casi bloqueados.",
+     "Haz una breve pausa en la parte superior con un apretón del pecho, luego regresa los mangos bajo control.",
+     "Detente cuando los mangos alcancen un estiramiento profundo a la altura del pecho, luego presiona para la siguiente repetición."
+    ],
+    "de": [
+     "Stelle die Sitzhöhe so ein, dass sich die Griffe auf Höhe deiner Brustmitte befinden.",
+     "Setze dich mit dem Rücken flach an das Polster und stelle deine Füße fest auf den Boden.",
+     "Greife die Griffe je nach Geräteeinstellung im neutralen Griff oder im Obergriff.",
+     "Spanne deinen Rumpf an und drücke die Griffe nach vorne, bis deine Arme fast vollständig gestreckt sind.",
+     "Halte kurz am vordersten Punkt inne, spanne die Brust an und führe die Griffe dann kontrolliert zurück.",
+     "Stoppe, sobald die Griffe eine tiefe Dehnung auf Brusthöhe erreichen, und drücke sie dann für die nächste Wiederholung wieder nach vorne."
+    ],
+    "fr": [
+     "Ajustez la hauteur du siège de manière à ce que les poignées soient alignées avec le milieu de votre poitrine.",
+     "Asseyez-vous, le dos à plat contre le dossier et les pieds fermement posés au sol.",
+     "Saisissez les poignées avec une prise neutre ou pronation, selon la configuration de la machine.",
+     "Contractez votre tronc et poussez les poignées vers l'avant jusqu'à ce que vos bras soient presque tendus.",
+     "Faites une brève pause en haut avec une contraction de la poitrine, puis ramenez les poignées sous contrôle.",
+     "Arrêtez-vous lorsque les poignées atteignent un étirement profond à hauteur de poitrine, puis poussez pour la prochaine répétition."
+    ],
+    "uk": [
+     "Відрегулюйте висоту сидіння так, щоб рукоятки знаходилися на рівні середини грудей.",
+     "Сядьте, притиснувши спину до подушки, а ноги міцно поставте на підлогу.",
+     "Візьміться за рукоятки нейтральним або пронованим хватом, залежно від налаштування тренажера.",
+     "Напружте корпус і витисніть рукоятки вперед, поки руки майже не будуть повністю випрямлені.",
+     "Коротко затримайтеся у верхній точці, стискаючи груди, потім повільно поверніть рукоятки назад.",
+     "Зупиніться, коли рукоятки досягнуть глибокого розтягнення на рівні грудей, потім витисніть для наступного повторення."
+    ]
+   },
+   "primary": [
+    "Chest"
+   ],
+   "secondary": [
+    "Triceps"
+   ],
+   "difficulty": "beginner",
+   "seconds": 9.6
+  },
+  "more": [
+   {
+    "slug": "decline-machine-chest-press",
+    "name": {
+     "en": "Decline Machine Chest Press",
+     "es": "Decline Machine Chest Press",
+     "de": "Negativ-Brustpresse an der Maschine",
+     "fr": "Développé couché décliné à la machine",
+     "uk": "Жим від грудей на тренажері вниз головою"
+    }
+   }
+  ]
+ },
+ "machine_pec_fly": {
+  "name": {
+   "en": "Pec Deck / Fly Machine",
+   "es": "Máquina de contractor / Pec Fly",
+   "de": "Butterfly-Maschine",
+   "fr": "Pec Deck / Papillon",
+   "uk": "Метелик / Зведення рук"
+  },
+  "main": {
+   "slug": "machine-pec-fly",
+   "name": {
+    "en": "Machine Pec Fly",
+    "es": "Pec Fly en Máquina",
+    "de": "Pec Fly Maschine",
+    "fr": "Écarté couché à la machine (Pec Fly)",
+    "uk": "Зведення рук в тренажері (Pec Fly)"
+   },
+   "steps": {
+    "en": [
+     "Adjust the seat so the handles sit at chest height with your elbows roughly in line with your shoulders.",
+     "Grip both handles with a slight bend in the elbows and press your back firmly into the pad.",
+     "Brace your core and pull your shoulder blades back and down to set a stable chest position.",
+     "Sweep the handles together in a wide arc by squeezing the chest, keeping the elbow angle fixed.",
+     "Pause at the middle when the handles meet, holding a hard chest squeeze for a full beat.",
+     "Let the handles open back out slowly over 2 to 3 seconds until you feel a controlled chest stretch."
+    ],
+    "es": [
+     "Ajusta el asiento para que los agarres queden a la altura del pecho, con los codos aproximadamente alineados con los hombros.",
+     "Agarra ambos mangos con una ligera flexión en los codos y presiona tu espalda firmemente contra la almohadilla.",
+     "Contrae el abdomen y tira de los omóplatos hacia atrás y hacia abajo para establecer una posición estable del pecho.",
+     "Junta los mangos en un arco amplio apretando el pecho, manteniendo el ángulo del codo fijo.",
+     "Haz una pausa en el medio cuando los mangos se junten, manteniendo una fuerte contracción del pecho por un instante.",
+     "Deja que los mangos se abran lentamente en 2 o 3 segundos hasta que sientas un estiramiento controlado en el pecho."
+    ],
+    "de": [
+     "Stelle den Sitz so ein, dass sich die Griffe auf Brusthöhe befinden und deine Ellbogen in etwa auf einer Linie mit deinen Schultern sind.",
+     "Greife beide Griffe mit einer leichten Beugung in den Ellbogen und drücke deinen Rücken fest gegen das Polster.",
+     "Spanne deinen Rumpf an und ziehe deine Schulterblätter nach hinten und unten, um eine stabile Brustposition einzunehmen.",
+     "Führe die Griffe in einem weiten Bogen zusammen, indem du die Brust anspannst, während der Ellbogenwinkel unverändert bleibt.",
+     "Halte kurz inne, wenn sich die Griffe in der Mitte treffen, und spanne die Brust für einen Moment maximal an.",
+     "Lasse die Griffe langsam über 2 bis 3 Sekunden wieder nach außen gleiten, bis du eine kontrollierte Dehnung in der Brust spürst."
+    ],
+    "fr": [
+     "Ajustez le siège de manière à ce que les poignées soient à hauteur de poitrine, vos coudes étant à peu près alignés avec vos épaules.",
+     "Saisissez les deux poignées avec une légère flexion des coudes et appuyez fermement votre dos contre le dossier.",
+     "Gainer votre tronc et tirez vos omoplates vers l'arrière et vers le bas pour établir une position de poitrine stable.",
+     "Rapprochez les poignées en un large arc en contractant la poitrine, en gardant l'angle du coude fixe.",
+     "Faites une pause au milieu lorsque les poignées se rencontrent, en maintenant une forte contraction de la poitrine pendant un instant.",
+     "Laissez les poignées s'ouvrir lentement sur 2 à 3 secondes jusqu'à ce que vous ressentiez un étirement contrôlé de la poitrine."
+    ],
+    "uk": [
+     "Відрегулюйте сидіння так, щоб ручки знаходилися на рівні грудей, а лікті були приблизно на одній лінії з плечима.",
+     "Візьміться за обидві ручки з легким згинанням у ліктях і щільно притисніть спину до спинки.",
+     "Напружте корпус і відведіть лопатки назад і вниз, щоб зафіксувати стабільне положення грудей.",
+     "Зведіть ручки разом широкою дугою, стискаючи груди, зберігаючи кут згинання ліктів фіксованим.",
+     "Зробіть паузу посередині, коли ручки зустрінуться, утримуючи сильне стискання грудей протягом повної секунди.",
+     "Дозвольте ручкам повільно розійтися протягом 2-3 секунд, поки не відчуєте контрольоване розтягування грудей."
+    ]
+   },
+   "primary": [
+    "Chest"
+   ],
+   "secondary": [],
+   "difficulty": "beginner",
+   "seconds": 6.67
+  },
+  "more": []
+ },
+ "machine_shoulder_press": {
+  "name": {
+   "en": "Shoulder Press Machine",
+   "es": "Máquina de press de hombros",
+   "de": "Schulterpresse",
+   "fr": "Presse à épaules",
+   "uk": "Жим від плечей"
+  },
+  "main": {
+   "slug": "machine-front-military-press",
+   "name": {
+    "en": "Machine Plate Loaded Front Military Press",
+    "es": "Press Militar Frontal en Máquina de Placas",
+    "de": "Military Press an der Maschine (plate-loaded)",
+    "fr": "Développé militaire avant à la machine à charges libres",
+    "uk": "Жим від плечей в тренажері з обтяженням"
+   },
+   "steps": {
+    "en": [
+     "Set the seat so the handles sit just above shoulder height when your arms are bent and ready to press.",
+     "Grip both handles with palms facing forward and press your back firmly into the pad.",
+     "Brace your core and press the handles straight up overhead, exhaling as you drive.",
+     "Lock out softly at the top with the arms extended, keeping the shoulders down away from the ears.",
+     "Lower the handles slowly over 2 to 3 seconds until they return to shoulder level.",
+     "Reset the breath and repeat for 8 to 12 reps, keeping the chest proud the whole set."
+    ],
+    "es": [
+     "Ajusta el asiento para que los agarres queden justo por encima de la altura de los hombros cuando tus brazos estén flexionados y listos para presionar.",
+     "Agarra ambos mangos con las palmas hacia adelante y presiona tu espalda firmemente contra la almohadilla.",
+     "Contrae el abdomen y presiona los mangos directamente hacia arriba, exhalando mientras empujas.",
+     "Bloquea suavemente en la parte superior con los brazos extendidos, manteniendo los hombros hacia abajo, lejos de las orejas.",
+     "Baja los mangos lentamente en 2 o 3 segundos hasta que regresen al nivel de los hombros.",
+     "Reajusta la respiración y repite de 8 a 12 repeticiones, manteniendo el pecho erguido durante toda la serie."
+    ],
+    "de": [
+     "Stelle den Sitz so ein, dass sich die Griffe knapp über Schulterhöhe befinden, wenn deine Arme gebeugt und bereit zum Drücken sind.",
+     "Greife beide Griffe so, dass die Handflächen nach vorne zeigen, und drücke deinen Rücken fest gegen das Polster.",
+     "Spanne deinen Rumpf an, drücke die Griffe gerade nach oben über den Kopf und atme dabei aus.",
+     "Strecke die Arme oben sanft durch, während du die Schultern unten und weg von den Ohren hältst.",
+     "Senke die Griffe über 2 bis 3 Sekunden langsam ab, bis sie wieder auf Schulterhöhe sind.",
+     "Atme kurz durch und wiederhole die Bewegung für 8 bis 12 Wiederholungen, wobei du die Brust während des gesamten Satzes stolz aufgerichtet hältst."
+    ],
+    "fr": [
+     "Réglez le siège de manière à ce que les poignées soient juste au-dessus de la hauteur des épaules lorsque vos bras sont pliés et prêts à pousser.",
+     "Saisissez les deux poignées paumes vers l'avant et appuyez fermement votre dos contre le dossier.",
+     "Gainer votre tronc et poussez les poignées droit au-dessus de votre tête, en expirant pendant la poussée.",
+     "Verrouillez doucement en haut avec les bras tendus, en gardant les épaules basses, éloignées des oreilles.",
+     "Abaissez les poignées lentement sur 2 à 3 secondes jusqu'à ce qu'elles reviennent au niveau des épaules.",
+     "Reprenez votre souffle et répétez pour 8 à 12 répétitions, en gardant la poitrine fière tout au long de la série."
+    ],
+    "uk": [
+     "Встановіть сидіння так, щоб рукоятки знаходилися трохи вище рівня плечей, коли ваші руки зігнуті та готові до жиму.",
+     "Візьміться за обидві рукоятки долонями вперед і міцно притисніть спину до подушки.",
+     "Напружте корпус і витисніть рукоятки прямо над головою, видихаючи під час руху.",
+     "М'яко зафіксуйтеся у верхній точці з випрямленими руками, тримаючи плечі опущеними від вух.",
+     "Повільно опустіть рукоятки протягом 2-3 секунд, поки вони не повернуться до рівня плечей.",
+     "Відновіть дихання і повторіть 8-12 разів, тримаючи груди гордо протягом усього підходу."
+    ]
+   },
+   "primary": [
+    "Shoulders"
+   ],
+   "secondary": [],
+   "difficulty": "beginner",
+   "seconds": 7.2
+  },
+  "more": []
+ },
+ "machine_leg_extension": {
+  "name": {
+   "en": "Leg Extension Machine",
+   "es": "Máquina de extensión de piernas",
+   "de": "Beinstrecker",
+   "fr": "Extension de jambes",
+   "uk": "Розгинання ніг"
+  },
+  "main": {
+   "slug": "machine-leg-extension",
+   "name": {
+    "en": "Machine Leg Extension",
+    "es": "Extensión de Piernas en Máquina",
+    "de": "Beinstrecken an der Maschine",
+    "fr": "Extension de jambes à la machine",
+    "uk": "Розгинання ніг в тренажері"
+   },
+   "steps": {
+    "en": [
+     "Sit on the machine and adjust the back pad so your knees line up with the machine's pivot point.",
+     "Place your shins behind the roller pad with the pad sitting just above the ankle joint, not on the foot.",
+     "Grip the side handles, brace your core, and press your back firmly into the pad.",
+     "Extend your knees smoothly until the legs are straight, squeezing the quads hard at the top.",
+     "Hold the lockout for a beat, keeping the toes pulled up toward the shins for max quad engagement.",
+     "Lower the pad slowly over 2 to 3 seconds back to the start, never letting the stack slam down."
+    ],
+    "es": [
+     "Siéntate en la máquina y ajusta la almohadilla trasera para que tus rodillas se alineen con el punto de pivote de la máquina.",
+     "Coloca tus espinillas detrás de la almohadilla del rodillo, con la almohadilla justo por encima de la articulación del tobillo, no en el pie.",
+     "Agarra los mangos laterales, contrae el abdomen y presiona tu espalda firmemente contra la almohadilla.",
+     "Extiende las rodillas suavemente hasta que las piernas estén rectas, apretando fuerte los cuádriceps en la parte superior.",
+     "Mantén el bloqueo por un instante, manteniendo los dedos de los pies hacia arriba para una máxima activación del cuádriceps.",
+     "Baja la almohadilla lentamente en 2 o 3 segundos de vuelta al inicio, sin dejar que la pila golpee."
+    ],
+    "de": [
+     "Setze dich an das Gerät und stelle das Rückenpolster so ein, dass deine Knie auf einer Höhe mit dem Drehpunkt der Maschine sind.",
+     "Platziere deine Schienbeine hinter dem Rollenpolster, sodass das Polster knapp über dem Fußgelenk und nicht auf dem Fuß aufliegt.",
+     "Greife die seitlichen Griffe, spanne deine Rumpfmuskulatur an und drücke deinen Rücken fest in das Polster.",
+     "Strecke deine Knie gleichmäßig, bis die Beine gerade sind, und spanne den Quadrizeps am höchsten Punkt fest an.",
+     "Halte die Streckung für einen Moment und ziehe die Zehen in Richtung der Schienbeine, um den Quadrizeps maximal zu aktivieren.",
+     "Senke das Polster langsam über 2 bis 3 Sekunden wieder in die Ausgangsposition ab, ohne dass die Gewichtsplatten aufeinanderschlagen."
+    ],
+    "fr": [
+     "Asseyez-vous sur la machine et ajustez le dossier de manière à ce que vos genoux s'alignent avec le point de pivot de la machine.",
+     "Placez vos tibias derrière le rouleau, le rouleau étant juste au-dessus de l'articulation de la cheville, pas sur le pied.",
+     "Saisissez les poignées latérales, gainez votre tronc et appuyez fermement votre dos contre le dossier.",
+     "Étendez vos genoux en douceur jusqu'à ce que vos jambes soient droites, en contractant fortement les quadriceps en haut.",
+     "Maintenez le verrouillage un instant, en gardant les orteils tirés vers les tibias pour une activation maximale des quadriceps.",
+     "Abaissez lentement le rouleau sur 2 à 3 secondes pour revenir à la position de départ, sans jamais laisser la pile de poids s'écraser."
+    ],
+    "uk": [
+     "Сядьте в тренажер і відрегулюйте спинку так, щоб коліна були на одній лінії з точкою обертання тренажера.",
+     "Розташуйте гомілки за валиком так, щоб валик знаходився трохи вище гомілковостопного суглоба, а не на стопі.",
+     "Візьміться за бічні ручки, напружте корпус і щільно притисніть спину до спинки.",
+     "Плавно розігніть коліна до повного випрямлення ніг, сильно напружуючи квадрицепси у верхній точці.",
+     "Затримайтеся у верхній точці на мить, тримаючи пальці ніг підтягнутими до гомілок для максимального залучення квадрицепсів.",
+     "Повільно опускайте валик протягом 2-3 секунд назад до початкового положення, не дозволяючи вантажу вдарятися."
+    ]
+   },
+   "primary": [
+    "Quadriceps"
+   ],
+   "secondary": [],
+   "difficulty": "beginner",
+   "seconds": 9.6
+  },
+  "more": [
+   {
+    "slug": "machine-plate-loaded-leg-extension",
+    "name": {
+     "en": "Machine Plate Loaded Leg Extension",
+     "es": "Extensión de Piernas en Máquina de Placas",
+     "de": "Beinstrecker-Maschine (scheibenbeladen)",
+     "fr": "Extension de jambes à la machine à charges libres",
+     "uk": "Розгинання ніг в тренажері з обтяженням"
+    }
+   }
+  ]
+ },
+ "machine_seated_leg_curl": {
+  "name": {
+   "en": "Seated Leg Curl Machine",
+   "es": "Máquina de curl de piernas sentado",
+   "de": "Beinbeuger sitzend",
+   "fr": "Flexion de jambes assise",
+   "uk": "Згинання ніг сидячи"
+  },
+  "main": {
+   "slug": "seated-leg-curl",
+   "name": {
+    "en": "Seated Leg Curl",
+    "es": "Curl de Piernas Sentado",
+    "de": "Beinbeuger sitzend",
+    "fr": "Leg curl assis",
+    "uk": "Згинання ніг сидячи"
+   },
+   "steps": {
+    "en": [
+     "Set the seat and back pad so your knees line up with the machine's pivot.",
+     "Sit back with your thighs flat and the lap pad locked down over them.",
+     "Rest your lower legs on top of the roller, contact just above the ankles.",
+     "Grip the side handles and press your hips into the seat.",
+     "Curl your heels down and back toward the seat as far as the machine allows.",
+     "Return slowly until your knees are almost straight, then repeat."
+    ],
+    "es": [
+     "Ajusta el asiento y el respaldo para que tus rodillas se alineen con el pivote de la máquina.",
+     "Siéntate con los muslos planos y la almohadilla de regazo asegurada sobre ellos.",
+     "Apoya la parte inferior de las piernas sobre el rodillo, el contacto justo por encima de los tobillos.",
+     "Agarra las asas laterales y presiona las caderas contra el asiento.",
+     "Flexiona los talones hacia abajo y hacia atrás, hacia el asiento, tan lejos como la máquina lo permita.",
+     "Regresa lentamente hasta que tus rodillas estén casi rectas, luego repite."
+    ],
+    "de": [
+     "Stelle den Sitz und das Rückenpolster so ein, dass deine Knie auf einer Höhe mit dem Drehpunkt der Maschine sind.",
+     "Lehne dich zurück, sodass deine Oberschenkel flach aufliegen, und fixiere das Oberschenkelpolster fest über ihnen.",
+     "Lege deine Unterschenkel auf die Polsterrolle, sodass der Kontakt knapp oberhalb der Knöchel liegt.",
+     "Greife die seitlichen Griffe und drücke deine Hüfte fest in den Sitz.",
+     "Beuge deine Beine, indem du deine Fersen so weit wie möglich nach unten und hinten in Richtung des Sitzes ziehst.",
+     "Führe die Beine langsam zurück, bis deine Knie fast vollständig gestreckt sind, und wiederhole die Bewegung."
+    ],
+    "fr": [
+     "Réglez le siège et le dossier de manière à ce que vos genoux soient alignés avec le pivot de la machine.",
+     "Asseyez-vous, les cuisses à plat et le coussin de maintien des cuisses verrouillé par-dessus.",
+     "Reposez le bas de vos jambes sur le rouleau, le contact juste au-dessus des chevilles.",
+     "Saisissez les poignées latérales et appuyez vos hanches dans le siège.",
+     "Ramenez vos talons vers le bas et l'arrière en direction du siège aussi loin que la machine le permet.",
+     "Revenez lentement jusqu'à ce que vos genoux soient presque droits, puis répétez."
+    ],
+    "uk": [
+     "Відрегулюйте сидіння та спинку так, щоб ваші коліна були на одній лінії з віссю обертання тренажера.",
+     "Сядьте, притиснувши стегна до сидіння, і зафіксуйте верхню подушку над ними.",
+     "Покладіть гомілки на валик, так щоб він торкався трохи вище щиколоток.",
+     "Візьміться за бічні ручки і притисніть стегна до сидіння.",
+     "Зігніть п'яти вниз і назад до сидіння настільки, наскільки дозволяє тренажер.",
+     "Повільно поверніться, доки коліна не будуть майже прямими, потім повторіть."
+    ]
+   },
+   "primary": [
+    "Hamstrings"
+   ],
+   "secondary": [
+    "Glutes"
+   ],
+   "difficulty": "beginner",
+   "seconds": 9.07
+  },
+  "more": [
+   {
+    "slug": "dumbbell-leg-curl",
+    "name": {
+     "en": "Dumbbell Leg Curl",
+     "es": "Curl de Piernas con Mancuerna",
+     "de": "Beinbeugen mit der Kurzhantel",
+     "fr": "Leg Curl avec Haltère",
+     "uk": "Згинання ніг з гантеллю"
+    }
+   }
+  ]
+ },
+ "machine_lying_leg_curl": {
+  "name": {
+   "en": "Lying Leg Curl Machine",
+   "es": "Máquina de curl de piernas acostado",
+   "de": "Beinbeuger liegend",
+   "fr": "Flexion de jambes allongée",
+   "uk": "Згинання ніг лежачи"
+  },
+  "main": {
+   "slug": "lying-leg-curl",
+   "name": {
+    "en": "Lying Leg Curl",
+    "es": "Curl de Piernas Acostado",
+    "de": "Beinbeuger liegend",
+    "fr": "Leg Curl Allongé",
+    "uk": "Згинання ніг лежачи"
+   },
+   "steps": {
+    "en": [
+     "Set the ankle pad so it rests just above your heels and adjust the machine to your height.",
+     "Lie face down with your torso flat and your knees at the edge of the bench.",
+     "Position your feet under the pad and grip the handles.",
+     "Brace your abs and press your hips into the bench.",
+     "Curl your heels toward your glutes by contracting the hamstrings.",
+     "Pause at the top, then lower slowly until the knees are almost straight."
+    ],
+    "es": [
+     "Ajusta la almohadilla del tobillo para que descanse justo encima de tus talones y ajusta la máquina a tu altura.",
+     "Acuéstate boca abajo con el torso plano y las rodillas al borde del banco.",
+     "Coloca los pies debajo de la almohadilla y agarra los mangos.",
+     "Contrae los abdominales y presiona las caderas contra el banco.",
+     "Flexiona los talones hacia los glúteos contrayendo los isquiotibiales.",
+     "Haz una pausa en la parte superior, luego baja lentamente hasta que las rodillas estén casi rectas."
+    ],
+    "de": [
+     "Stelle das Fußpolster so ein, dass es knapp über deinen Fersen aufliegt, und passe das Gerät an deine Körpergröße an.",
+     "Lege dich auf den Bauch, sodass dein Oberkörper flach aufliegt und sich deine Knie am Rand der Bank befinden.",
+     "Positioniere deine Füße unter dem Polster und greife die Griffe.",
+     "Spanne deine Bauchmuskeln an und drücke deine Hüfte in die Bank.",
+     "Beuge deine Fersen in Richtung deines Gesäßes, indem du die Oberschenkelrückseite anspannst.",
+     "Halte kurz am höchsten Punkt inne und senke das Gewicht dann langsam ab, bis die Knie fast gestreckt sind."
+    ],
+    "fr": [
+     "Ajustez le coussinet de cheville de manière à ce qu'il repose juste au-dessus de vos talons et réglez la machine à votre taille.",
+     "Allongez-vous face contre terre, le torse à plat et les genoux au bord du banc.",
+     "Positionnez vos pieds sous le coussinet et agrippez les poignées.",
+     "Contractez vos abdominaux et pressez vos hanches dans le banc.",
+     "Ramenez vos talons vers vos fessiers en contractant les ischio-jambiers.",
+     "Marquez une pause en haut, puis redescendez lentement jusqu'à ce que les genoux soient presque droits."
+    ],
+    "uk": [
+     "Відрегулюйте валик так, щоб він знаходився трохи вище п'ят, і налаштуйте тренажер під свій зріст.",
+     "Ляжте обличчям вниз, тулуб рівно, коліна на краю лави.",
+     "Розташуйте стопи під валиком і візьміться за рукоятки.",
+     "Напружте прес і притисніть стегна до лави.",
+     "Зігніть ноги, підтягуючи п'яти до сідниць, скорочуючи біцепси стегна.",
+     "Зробіть паузу у верхній точці, потім повільно опустіть ноги, поки коліна не будуть майже прямими."
+    ]
+   },
+   "primary": [
+    "Hamstrings"
+   ],
+   "secondary": [
+    "Calves"
+   ],
+   "difficulty": "beginner",
+   "seconds": 7.47
+  },
+  "more": [
+   {
+    "slug": "hamstring-curl",
+    "name": {
+     "en": "Hamstring Curl",
+     "es": "Curl de Isquiotibiales",
+     "de": "Hamstring Curl",
+     "fr": "Hamstring Curl",
+     "uk": "Згинання ніг лежачи"
+    }
+   },
+   {
+    "slug": "dumbbell-leg-curl",
+    "name": {
+     "en": "Dumbbell Leg Curl",
+     "es": "Curl de Piernas con Mancuerna",
+     "de": "Beinbeugen mit der Kurzhantel",
+     "fr": "Leg Curl avec Haltère",
+     "uk": "Згинання ніг з гантеллю"
+    }
+   }
+  ]
+ },
+ "smith_machine": {
+  "name": {
+   "en": "Smith Machine",
+   "es": "Máquina Smith",
+   "de": "Multipresse (Smith Machine)",
+   "fr": "Machine Smith",
+   "uk": "Машина Сміта"
+  },
+  "main": {
+   "slug": "smith-machine-squat",
+   "name": {
+    "en": "Smith Machine Squat",
+    "es": "Sentadilla en Smith Machine",
+    "de": "Kniebeuge an der Multipresse",
+    "fr": "Squat à la Smith Machine",
+    "uk": "Присідання в Smith Machine"
+   },
+   "steps": {
+    "en": [
+     "Set the Smith bar just below shoulder height with the safety stops above knee level.",
+     "Step under the bar so it rests at the base of your traps and grip the bar evenly.",
+     "Place your feet slightly ahead of the bar at about shoulder width.",
+     "Rotate your wrists to unrack the bar and brace your trunk.",
+     "Push your hips back and bend your knees together until your thighs reach parallel.",
+     "Drive through the whole foot and extend your hips and knees to return to standing."
+    ],
+    "es": [
+     "Ajusta la barra Smith justo debajo de la altura de los hombros con los topes de seguridad por encima del nivel de la rodilla.",
+     "Ponte debajo de la barra para que descanse en la base de tus trapecios y agarra la barra de manera uniforme.",
+     "Coloca los pies ligeramente delante de la barra, a la altura de los hombros.",
+     "Gira las muñecas para sacar la barra del soporte y contrae el tronco.",
+     "Empuja las caderas hacia atrás y dobla las rodillas al mismo tiempo hasta que los muslos queden paralelos al suelo.",
+     "Impúlsate con todo el pie y extiende las caderas y las rodillas para volver a la posición de pie."
+    ],
+    "de": [
+     "Stelle die Stange der Multipresse knapp unter Schulterhöhe ein und positioniere die Sicherheitsablagen oberhalb der Kniehöhe.",
+     "Tritt unter die Stange, sodass sie auf dem unteren Teil deines Nackens aufliegt, und greife die Stange gleichmäßig.",
+     "Platziere deine Füße etwas vor der Stange und etwa schulterbreit auseinander.",
+     "Drehe deine Handgelenke, um die Stange auszuheben, und spanne deinen Rumpf an.",
+     "Schiebe deine Hüfte nach hinten und beuge deine Knie, bis deine Oberschenkel parallel zum Boden sind.",
+     "Drücke dich über den gesamten Fuß nach oben und strecke Hüfte und Knie, um wieder in den Stand zurückzukehren."
+    ],
+    "fr": [
+     "Réglez la barre Smith juste en dessous de la hauteur des épaules avec les butées de sécurité au-dessus du niveau des genoux.",
+     "Passez sous la barre de manière à ce qu'elle repose à la base de vos trapèzes et saisissez la barre uniformément.",
+     "Placez vos pieds légèrement en avant de la barre, à peu près à la largeur des épaules.",
+     "Faites pivoter vos poignets pour décrocher la barre et contractez votre tronc.",
+     "Poussez vos hanches en arrière et pliez vos genoux ensemble jusqu'à ce que vos cuisses soient parallèles au sol.",
+     "Poussez sur tout le pied et étendez vos hanches et vos genoux pour revenir à la position debout."
+    ],
+    "uk": [
+     "Встановіть гриф Smith Machine трохи нижче рівня плечей, а запобіжні стопори – вище рівня колін.",
+     "Станьте під гриф так, щоб він лежав біля основи трапецієподібних м'язів, і рівномірно візьміться за гриф.",
+     "Поставте ноги трохи попереду грифа, приблизно на ширині плечей.",
+     "Поверніть зап'ястя, щоб зняти гриф зі стійок, і напружте корпус.",
+     "Відведіть стегна назад і зігніть коліна разом, доки стегна не стануть паралельними підлозі.",
+     "Відштовхніться всією стопою і випряміть стегна та коліна, щоб повернутися у вихідне положення."
+    ]
+   },
+   "primary": [
+    "Quadriceps"
+   ],
+   "secondary": [
+    "Glutes",
+    "Hamstrings",
+    "Core",
+    "Calves"
+   ],
+   "difficulty": "beginner",
+   "seconds": 8.4
+  },
+  "more": [
+   {
+    "slug": "smith-machine-close-grip-bench-press",
+    "name": {
+     "en": "Smith Machine Close Grip Bench Press",
+     "es": "Press de Banca con Agarre Cerrado en Smith",
+     "de": "Enges Bankdrücken an der Smith-Maschine",
+     "fr": "Développé couché prise serrée à la Smith Machine",
+     "uk": "Жим лежачи вузьким хватом у Smith Machine"
+    }
+   },
+   {
+    "slug": "smith-machine-incline-bench-press",
+    "name": {
+     "en": "Smith Machine Incline Bench Press",
+     "es": "Press de Banca Inclinado en Smith",
+     "de": "Schrägbankdrücken an der Multipresse",
+     "fr": "Développé incliné à la Smith Machine",
+     "uk": "Жим лежачи на похилій лаві у Smith Machine"
+    }
+   },
+   {
+    "slug": "smith-machine-standing-shrugs",
+    "name": {
+     "en": "Smith Machine Standing Shrugs",
+     "es": "Encogimientos de Hombros de Pie en Smith",
+     "de": "Shrugs stehend an der Multipresse",
+     "fr": "Shrugs debout à la Smith Machine",
+     "uk": "Шраги стоячи у Smith Machine"
+    }
+   },
+   {
+    "slug": "smith-machine-sumo-romanian-deadlift",
+    "name": {
+     "en": "Smith Machine Sumo Romanian Deadlift",
+     "es": "Peso Muerto Rumano Sumo en Smith",
+     "de": "Sumo-Rumänisches Kreuzheben an der Multipresse",
+     "fr": "Soulevé de terre roumain sumo à la Smith Machine",
+     "uk": "Сумо румунська тяга у Smith Machine"
+    }
+   },
+   {
+    "slug": "smith-machine-bench-press",
+    "name": {
+     "en": "Smith Machine Bench Press",
+     "es": "Press de Banca en Smith Machine",
+     "de": "Bankdrücken an der Smith-Maschine",
+     "fr": "Développé couché à la Smith Machine",
+     "uk": "Жим лежачи в Smith Machine"
+    }
+   },
+   {
+    "slug": "smith-machine-bent-over-row",
+    "name": {
+     "en": "Smith Machine Bent-Over Row",
+     "es": "Remo con Barra Inclinado en Smith Machine",
+     "de": "Vorgebeugtes Rudern an der Smith-Maschine",
+     "fr": "Rowing penché à la Smith Machine",
+     "uk": "Тяга в нахилі в Smith Machine"
+    }
+   }
+  ]
+ },
+ "cable_crossover": {
+  "name": {
+   "en": "Cable Crossover / Functional Trainer",
+   "es": "Cruce de Cables / Entrenador Funcional",
+   "de": "Kabelzugstation / Functional Trainer",
+   "fr": "Vis-à-vis / Entraîneur fonctionnel",
+   "uk": "Кросовер / Функціональний тренажер"
+  },
+  "main": {
+   "slug": "cable-pec-fly",
+   "name": {
+    "en": "Cable Pec Fly",
+    "es": "Aperturas de Pectorales en Cable",
+    "de": "Cable Pec Fly",
+    "fr": "Écarté couché à la poulie",
+    "uk": "Зведення рук у кросовері"
+   },
+   "steps": {
+    "en": [
+     "Set both cable pulleys to chest height and grip a single handle in each hand with a slight elbow bend.",
+     "Step forward into a staggered stance and lean slightly forward at the hips with a tall chest.",
+     "Start with the arms stretched out wide in line with your chest, palms facing forward.",
+     "Bring both handles together in a wide arc by squeezing the chest, finishing with hands meeting in front of you.",
+     "Pause at the top with a hard chest squeeze, keeping the elbow bend locked the whole way.",
+     "Open the arms back out slowly over 2 to 3 seconds and repeat for 12 to 15 reps."
+    ],
+    "es": [
+     "Ajusta ambas poleas a la altura del pecho y agarra una manija en cada mano con una ligera flexión de codo.",
+     "Da un paso hacia adelante en una postura escalonada e inclínate ligeramente hacia adelante desde las caderas con el pecho erguido.",
+     "Comienza con los brazos estirados ampliamente en línea con tu pecho, las palmas mirando hacia adelante.",
+     "Junta ambas manijas en un arco amplio apretando el pecho, terminando con las manos uniéndose frente a ti.",
+     "Haz una pausa en la parte superior con una fuerte contracción del pecho, manteniendo la flexión del codo fija durante todo el movimiento.",
+     "Abre los brazos lentamente durante 2 o 3 segundos y repite de 12 a 15 repeticiones."
+    ],
+    "de": [
+     "Stelle beide Kabelzüge auf Brusthöhe ein und greife in jede Hand einen Einzelgriff mit leicht gebeugten Ellbogen.",
+     "Tritt mit einem Ausfallschritt nach vorne, lehne dich an der Hüfte leicht nach vorne und halte die Brust aufrecht.",
+     "Beginne mit weit nach außen gestreckten Armen auf Brusthöhe, wobei die Handflächen nach vorne zeigen.",
+     "Führe beide Griffe in einem weiten Bogen zusammen, indem du die Brust anspannst, bis sich die Hände vor dir treffen.",
+     "Pausiere am Umkehrpunkt mit einer starken Kontraktion der Brust, während die Beugung der Ellbogen über die gesamte Bewegung unverändert bleibt.",
+     "Öffne die Arme über 2 bis 3 Sekunden langsam wieder nach außen und wiederhole die Bewegung für 12 bis 15 Wiederholungen."
+    ],
+    "fr": [
+     "Réglez les deux poulies à hauteur de poitrine et prenez une poignée dans chaque main avec une légère flexion des coudes.",
+     "Avancez en position décalée et penchez-vous légèrement en avant au niveau des hanches, la poitrine haute.",
+     "Commencez avec les bras tendus sur les côtés, alignés avec votre poitrine, paumes vers l'avant.",
+     "Rapprochez les deux poignées en un large arc en contractant la poitrine, en terminant avec les mains se rejoignant devant vous.",
+     "Marquez une pause en haut avec une forte contraction de la poitrine, en gardant la flexion des coudes verrouillée tout au long du mouvement.",
+     "Ouvrez lentement les bras sur 2 à 3 secondes et répétez pour 12 à 15 répétitions."
+    ],
+    "uk": [
+     "Встановіть обидва блоки кросовера на висоту грудей і візьміть по одній ручці в кожну руку з легким згинанням ліктів.",
+     "Зробіть крок вперед у розставлену стійку і трохи нахиліться вперед від стегон з високо піднятими грудьми.",
+     "Почніть з широко розведеними руками на одній лінії з грудьми, долоні дивляться вперед.",
+     "Зведіть обидві ручки разом по широкій дузі, стискаючи груди, закінчуючи з руками, що зустрічаються перед вами.",
+     "Затримайтесь у верхній точці з сильним стисненням грудей, зберігаючи згинання ліктів протягом усього руху.",
+     "Повільно розведіть руки назад протягом 2-3 секунд і повторіть 12-15 разів."
+    ]
+   },
+   "primary": [
+    "Chest"
+   ],
+   "secondary": [],
+   "difficulty": "beginner",
+   "seconds": 6.93
+  },
+  "more": [
+   {
+    "slug": "cable-chest-press",
+    "name": {
+     "en": "Cable Chest Press",
+     "es": "Press de Pecho en Cable",
+     "de": "Cable Chest Press",
+     "fr": "Développé Poitrine à la Poulie",
+     "uk": "Жим від грудей у кросовері"
+    }
+   },
+   {
+    "slug": "cable-side-bend",
+    "name": {
+     "en": "Cable Side Bend",
+     "es": "Inclinación Lateral en Polea",
+     "de": "Seitbeugen am Kabelzug",
+     "fr": "Flexion latérale à la poulie",
+     "uk": "Нахили вбік на блоці"
+    }
+   },
+   {
+    "slug": "cable-standing-low-to-high-wood-chopper",
+    "name": {
+     "en": "Cable Standing Low To High Wood Chopper",
+     "es": "Leñador de Pie de Abajo a Arriba en Polea",
+     "de": "Wood Chopper von unten nach oben am Kabelzug",
+     "fr": "Wood Chopper debout à la poulie, de bas en haut",
+     "uk": "Дроворуб на блоці стоячи (знизу вгору)"
+    }
+   },
+   {
+    "slug": "cable-standing-single-arm-chest-press",
+    "name": {
+     "en": "Cable Standing Single Arm Chest Press",
+     "es": "Press de Pecho de Pie a Una Mano en Polea",
+     "de": "Einarmiges Brustdrücken im Stehen am Kabelzug",
+     "fr": "Développé couché unilatéral debout à la poulie",
+     "uk": "Жим однією рукою стоячи в кросовері"
+    }
+   },
+   {
+    "slug": "cable-wood-chopper",
+    "name": {
+     "en": "Cable Wood Chopper",
+     "es": "Leñador en Polea",
+     "de": "Cable Wood Chopper",
+     "fr": "Wood Chopper à la poulie",
+     "uk": "Дроворуб в кросовері"
+    }
+   },
+   {
+    "slug": "cable-high-to-low-fly",
+    "name": {
+     "en": "Cable High-to-Low Fly",
+     "es": "Aperturas en Cable de Arriba a Abajo",
+     "de": "Cable High-to-Low Fly",
+     "fr": "Écarté Poulie Haute-Basse",
+     "uk": "Зведення рук у кросовері зверху вниз"
+    }
+   }
+  ]
+ },
+ "hack_squat": {
+  "name": {
+   "en": "Hack Squat Machine",
+   "es": "Máquina Hack Squat",
+   "de": "Hackenschmidt-Maschine",
+   "fr": "Machine à hack squat",
+   "uk": "Гакк-присід"
+  },
+  "main": {
+   "slug": "machine-hack-squat",
+   "name": {
+    "en": "Machine Hack Squat",
+    "es": "Sentadilla Hack en Máquina",
+    "de": "Hackenschmidt-Kniebeuge",
+    "fr": "Hack Squat à la Machine",
+    "uk": "Гакк-присідання в тренажері"
+   },
+   "steps": {
+    "en": [
+     "Load the machine and step onto the platform under the shoulder pads.",
+     "Set your feet at shoulder width with your back flat against the pad.",
+     "Extend your legs, release the safety handles and take the load.",
+     "Bend the knees and lower until your thighs reach about 90 degrees.",
+     "Drive through the platform and extend the knees just short of lockout.",
+     "Finish your reps, then re-engage the safeties before stepping out."
+    ],
+    "es": [
+     "Carga la máquina y sube a la plataforma bajo las almohadillas de los hombros.",
+     "Coloca los pies al ancho de los hombros con la espalda plana contra la almohadilla.",
+     "Extiende las piernas, suelta los seguros y toma la carga.",
+     "Dobla las rodillas y baja hasta que los muslos alcancen aproximadamente 90 grados.",
+     "Impúlsate a través de la plataforma y extiende las rodillas justo antes del bloqueo.",
+     "Termina tus repeticiones, luego vuelve a activar los seguros antes de salir."
+    ],
+    "de": [
+     "Belade die Maschine mit Gewicht und stelle dich unter den Schulterpolstern auf die Plattform.",
+     "Platziere deine Füße schulterbreit und lege deinen Rücken flach an das Polster an.",
+     "Strecke deine Beine, löse die Sicherheitsgriffe und nimm das Gewicht auf.",
+     "Beuge die Knie und senke dich ab, bis deine Oberschenkel einen Winkel von etwa 90 Grad erreichen.",
+     "Drücke dich über die Plattform nach oben und strecke die Knie, kurz vor dem vollständigen Durchstrecken.",
+     "Beende deine Wiederholungen und raste die Sicherungen wieder ein, bevor du von der Plattform steigst."
+    ],
+    "fr": [
+     "Chargez la machine et montez sur la plateforme sous les coussinets d'épaule.",
+     "Placez vos pieds à largeur d'épaules, le dos à plat contre le coussin.",
+     "Tendez vos jambes, relâchez les poignées de sécurité et prenez la charge.",
+     "Pliez les genoux et descendez jusqu'à ce que vos cuisses atteignent environ 90 degrés.",
+     "Poussez à travers la plateforme et tendez les genoux juste avant le verrouillage.",
+     "Terminez vos répétitions, puis réengagez les sécurités avant de sortir."
+    ],
+    "uk": [
+     "Завантажте тренажер і станьте на платформу під плечові упори.",
+     "Поставте ноги на ширині плечей, спина рівно притиснута до спинки.",
+     "Випряміть ноги, звільніть запобіжні ручки та візьміть на себе навантаження.",
+     "Зігніть коліна і опустіться, поки стегна не досягнуть приблизно 90 градусів.",
+     "Відштовхніться від платформи і випряміть коліна, не доводячи до повного блокування.",
+     "Завершіть повторення, потім знову зафіксуйте запобіжники, перш ніж вийти."
+    ]
+   },
+   "primary": [
+    "Quadriceps"
+   ],
+   "secondary": [
+    "Glutes",
+    "Hamstrings",
+    "Calves",
+    "Core",
+    "Adductors"
+   ],
+   "difficulty": "beginner",
+   "seconds": 8
+  },
+  "more": [
+   {
+    "slug": "reverse-hack-squat",
+    "name": {
+     "en": "Reverse Hack Squat",
+     "es": "Hack Squat Invertida",
+     "de": "Reverse Hack Squat",
+     "fr": "Hack Squat Inversé",
+     "uk": "Зворотний гакк-присід"
+    }
+   },
+   {
+    "slug": "barbell-squat",
+    "name": {
+     "en": "Barbell Squat",
+     "es": "Sentadilla con Barra",
+     "de": "Langhantel-Kniebeuge",
+     "fr": "Squat avec barre",
+     "uk": "Присідання зі штангою"
+    }
+   }
+  ]
+ },
+ "machine_hip_abduction": {
+  "name": {
+   "en": "Hip Abduction Machine",
+   "es": "Máquina de abducción de cadera",
+   "de": "Abduktorenmaschine",
+   "fr": "Abduction de hanches",
+   "uk": "Відведення стегна"
+  },
+  "main": {
+   "slug": "machine-hip-abduction",
+   "name": {
+    "en": "Machine Hip Abduction",
+    "es": "Abducción de Cadera en Máquina",
+    "de": "Abduktionsmaschine",
+    "fr": "Abduction de la Hanche à la Machine",
+    "uk": "Відведення стегна в тренажері"
+   },
+   "steps": {
+    "en": [
+     "Set the starting width so your knees begin just inside neutral.",
+     "Sit upright with your back flat against the pad.",
+     "Place the outside of each thigh against the pads and grip the handles.",
+     "Press the legs apart until the hips reach the end of comfortable range.",
+     "Hold the open position for a beat and keep the pelvis still.",
+     "Return slowly to the start without letting the stack touch down."
+    ],
+    "es": [
+     "Ajusta el ancho inicial para que tus rodillas comiencen justo dentro de la posición neutra.",
+     "Siéntate erguido con la espalda plana contra la almohadilla.",
+     "Coloca la parte exterior de cada muslo contra las almohadillas y agarra los mangos.",
+     "Separa las piernas hasta que las caderas alcancen el final del rango cómodo.",
+     "Mantén la posición abierta por un momento y mantén la pelvis inmóvil.",
+     "Regresa lentamente al inicio sin dejar que la pila toque fondo."
+    ],
+    "de": [
+     "Stelle die Startbreite so ein, dass deine Knie knapp innerhalb der neutralen Position beginnen.",
+     "Setze dich aufrecht hin, mit dem Rücken flach an das Polster gelehnt.",
+     "Platziere die Außenseite deiner Oberschenkel an den Polstern und greife die Haltegriffe.",
+     "Drücke die Beine auseinander, bis deine Hüften das Ende des angenehmen Bewegungsumfangs erreichen.",
+     "Halte die geöffnete Position für einen kurzen Moment und halte das Becken dabei ruhig.",
+     "Führe die Beine langsam in die Ausgangsposition zurück, ohne dass die Gewichtsplatten ganz aufsetzen."
+    ],
+    "fr": [
+     "Réglez la largeur de départ de manière à ce que vos genoux commencent juste à l'intérieur de la position neutre.",
+     "Asseyez-vous droit, le dos à plat contre le coussin.",
+     "Placez l'extérieur de chaque cuisse contre les coussinets et agrippez les poignées.",
+     "Écartez les jambes jusqu'à ce que les hanches atteignent la fin de l'amplitude confortable.",
+     "Maintenez la position ouverte un instant et gardez le bassin immobile.",
+     "Revenez lentement à la position de départ sans laisser la colonne de poids toucher."
+    ],
+    "uk": [
+     "Встановіть початкову ширину так, щоб ваші коліна починалися трохи всередині нейтрального положення.",
+     "Сядьте прямо, спина рівно притиснута до спинки.",
+     "Розташуйте зовнішню сторону кожного стегна проти валиків і візьміться за рукоятки.",
+     "Розведіть ноги в сторони, поки стегна не досягнуть кінця комфортного діапазону.",
+     "Затримайтеся в розведеному положенні на мить і тримайте таз нерухомо.",
+     "Повільно поверніться у вихідне положення, не дозволяючи стеку торкнутися."
+    ]
+   },
+   "primary": [
+    "Glutes"
+   ],
+   "secondary": [
+    "Core"
+   ],
+   "difficulty": "beginner",
+   "seconds": 4.53
+  },
+  "more": [
+   {
+    "slug": "standing-cable-hip-abduction",
+    "name": {
+     "en": "Standing Cable Hip Abduction",
+     "es": "Abducción de Cadera de Pie en Cable",
+     "de": "Hüftabduktion am Kabelzug im Stand",
+     "fr": "Standing Cable Hip Abduction",
+     "uk": "Відведення стегна стоячи в кросовері"
+    }
+   },
+   {
+    "slug": "band-hip-abduction",
+    "name": {
+     "en": "Band Hip Abduction",
+     "es": "Abducción de Cadera con Banda",
+     "de": "Hüftabduktion mit Band",
+     "fr": "Abduction de la hanche avec bande",
+     "uk": "Відведення стегна з еспандером"
+    }
+   }
+  ]
+ },
+ "machine_hip_adduction": {
+  "name": {
+   "en": "Hip Adduction Machine",
+   "es": "Máquina de aducción de cadera",
+   "de": "Adduktorenmaschine",
+   "fr": "Adduction de hanches",
+   "uk": "Зведення стегна"
+  },
+  "main": {
+   "slug": "machine-hip-adduction",
+   "name": {
+    "en": "Machine Hip Adduction",
+    "es": "Aducción de Cadera en Máquina",
+    "de": "Adduktionsmaschine",
+    "fr": "Adduction des hanches à la machine",
+    "uk": "Зведення стегон у тренажері"
+   },
+   "steps": {
+    "en": [
+     "Set the machine so your legs start comfortably apart, without forcing the stretch.",
+     "Sit upright with your back flat against the pad and grip the handles.",
+     "Place the inside of each thigh against the pads.",
+     "Draw your legs together until the pads meet.",
+     "Squeeze briefly at the closed position without letting the pelvis rotate.",
+     "Open the legs slowly back to the start and repeat."
+    ],
+    "es": [
+     "Ajusta la máquina para que tus piernas comiencen cómodamente separadas, sin forzar el estiramiento.",
+     "Siéntate erguido con la espalda plana contra el respaldo y agarra las manijas.",
+     "Coloca la parte interna de cada muslo contra las almohadillas.",
+     "Junta las piernas hasta que las almohadillas se toquen.",
+     "Aprieta brevemente en la posición cerrada sin permitir que la pelvis rote.",
+     "Abre las piernas lentamente de regreso al inicio y repite."
+    ],
+    "de": [
+     "Stelle die Maschine so ein, dass deine Beine angenehm weit auseinander sind, ohne die Dehnung zu erzwingen.",
+     "Setze dich aufrecht hin, mit dem Rücken flach an das Polster gelehnt, und greife die Haltegriffe.",
+     "Platziere die Innenseite deiner Oberschenkel an den Polstern.",
+     "Führe deine Beine zusammen, bis sich die Polster berühren.",
+     "Spanne die Muskeln in der geschlossenen Position kurz an, ohne dass sich dein Becken verdreht.",
+     "Öffne die Beine langsam wieder in die Ausgangsposition und wiederhole den Vorgang."
+    ],
+    "fr": [
+     "Réglez la machine de manière à ce que vos jambes soient confortablement écartées, sans forcer l'étirement.",
+     "Asseyez-vous droit, le dos à plat contre le coussin et agrippez les poignées.",
+     "Placez l'intérieur de chaque cuisse contre les coussins.",
+     "Rapprochez vos jambes jusqu'à ce que les coussins se touchent.",
+     "Serrez brièvement en position fermée sans laisser le bassin tourner.",
+     "Ouvrez lentement les jambes pour revenir à la position de départ et répétez."
+    ],
+    "uk": [
+     "Налаштуйте тренажер так, щоб ноги були комфортно розставлені, без примусового розтягування.",
+     "Сядьте прямо, спиною притулившись до спинки, і візьміться за ручки.",
+     "Притуліть внутрішню частину кожного стегна до подушок.",
+     "Зведіть ноги разом, доки подушки не торкнуться.",
+     "Коротко стисніть у закритому положенні, не дозволяючи тазу обертатися.",
+     "Повільно розведіть ноги назад до початкового положення і повторіть."
+    ]
+   },
+   "primary": [
+    "Adductors"
+   ],
+   "secondary": [
+    "Glutes",
+    "Hamstrings"
+   ],
+   "difficulty": "beginner",
+   "seconds": 5.04
+  },
+  "more": [
+   {
+    "slug": "gen-machine-hip-adduction",
+    "name": {
+     "en": "Seated Hip Adduction",
+     "es": "Aducción de Cadera Sentado",
+     "de": "Adduktoren-Maschine",
+     "fr": "Adduction des hanches assise à la machine",
+     "uk": "Зведення стегон сидячи"
+    }
+   }
+  ]
+ },
+ "machine_seated_calf": {
+  "name": {
+   "en": "Seated Calf Raise Machine",
+   "es": "Máquina de Gemelos Sentado",
+   "de": "Wadenheben sitzend",
+   "fr": "Machine à mollets assis",
+   "uk": "Тренажер для підйому на носки сидячи"
+  },
+  "main": {
+   "slug": "seated-calf-raise",
+   "name": {
+    "en": "Seated Calf Raise",
+    "es": "Elevación de Gemelos Sentado",
+    "de": "Wadenheben sitzend",
+    "fr": "Mollets assis",
+    "uk": "Підйоми на носки сидячи"
+   },
+   "steps": {
+    "en": [
+     "Sit on a bench or box with your feet flat and your knees bent to about 90 degrees.",
+     "Rest a dumbbell vertically on each thigh, close to the knee.",
+     "Hold the dumbbells steady with your hands and sit tall.",
+     "Place the balls of your feet on a low block if you have one.",
+     "Let your heels drop until the calves are fully stretched.",
+     "Push through the balls of your feet, squeeze at the top and lower slowly."
+    ],
+    "es": [
+     "Siéntate en un banco o cajón con los pies planos y las rodillas flexionadas a unos 90 grados.",
+     "Coloca una mancuerna verticalmente en cada muslo, cerca de la rodilla.",
+     "Sostén las mancuernas firmemente con las manos y siéntate erguido.",
+     "Coloca la parte delantera de tus pies en un bloque bajo si tienes uno.",
+     "Deja caer los talones hasta que los gemelos estén completamente estirados.",
+     "Empuja con la parte delantera de los pies, aprieta en la parte superior y baja lentamente."
+    ],
+    "de": [
+     "Setze dich auf eine Bank oder Box, sodass deine Füße flach aufstehen und deine Knie um etwa 90 Grad gebeugt sind.",
+     "Platziere eine Kurzhantel vertikal auf jedem Oberschenkel, nah am Knie.",
+     "Halte die Kurzhanteln mit den Händen stabil und sitze aufrecht.",
+     "Platziere deine Fußballen auf einem niedrigen Block, falls vorhanden.",
+     "Lass deine Fersen absinken, bis deine Waden vollständig gedehnt sind.",
+     "Drücke dich über die Fußballen nach oben, spanne die Waden am höchsten Punkt an und senke sie langsam wieder ab."
+    ],
+    "fr": [
+     "Asseyez-vous sur un banc ou une boîte, les pieds à plat et les genoux pliés à environ 90 degrés.",
+     "Posez un haltère verticalement sur chaque cuisse, près du genou.",
+     "Tenez les haltères fermement avec vos mains et asseyez-vous droit.",
+     "Placez la pointe de vos pieds sur un petit bloc si vous en avez un.",
+     "Laissez vos talons descendre jusqu'à ce que les mollets soient complètement étirés.",
+     "Poussez sur la pointe de vos pieds, contractez en haut et abaissez lentement."
+    ],
+    "uk": [
+     "Сядьте на лаву або ящик, стопи на підлозі, коліна зігнуті приблизно під 90 градусів.",
+     "Покладіть по гантелі вертикально на кожне стегно, близько до коліна.",
+     "Тримайте гантелі руками і сидіть прямо.",
+     "Поставте подушечки стоп на низький блок, якщо він є.",
+     "Дозвольте п'ятам опуститися, доки литкові м'язи повністю не розтягнуться.",
+     "Відштовхніться подушечками стоп, стисніть м'язи вгорі та повільно опустіть."
+    ]
+   },
+   "primary": [
+    "Calves"
+   ],
+   "secondary": [],
+   "difficulty": "beginner",
+   "seconds": 9.6
+  },
+  "more": [
+   {
+    "slug": "dumbbell-single-leg-calf-raise",
+    "name": {
+     "en": "Dumbbell Single Leg Calf Raise",
+     "es": "Elevación de Gemelos a una Pierna con Mancuerna",
+     "de": "Einbeiniges Wadenheben mit Kurzhantel",
+     "fr": "Dumbbell Single Leg Calf Raise",
+     "uk": "Підйоми на носки на одній нозі з гантеллю"
+    }
+   }
+  ]
+ },
+ "machine_assisted_pullup_dip": {
+  "name": {
+   "en": "Assisted Pull-up/Dip Machine",
+   "es": "Máquina de dominadas/fondos asistidos",
+   "de": "Klimmzug-/Dip-Maschine mit Unterstützung",
+   "fr": "Tractions/Dips assistés",
+   "uk": "Підтягування/віджимання з підтримкою"
+  },
+  "main": {
+   "slug": "machine-assisted-pull-up",
+   "name": {
+    "en": "Machine Assisted Pull Up",
+    "es": "Dominadas Asistidas en Máquina",
+    "de": "Unterstützter Klimmzug (Maschine)",
+    "fr": "Tractions Assistées à la Machine",
+    "uk": "Підтягування в гравітроні"
+   },
+   "steps": {
+    "en": [
+     "Select a counterweight on the stack; more weight means more assistance.",
+     "Step onto the platform and take the overhead handles with an overhand grip.",
+     "Kneel or stand on the assist pad and let your arms straighten.",
+     "Brace your core and pull your shoulder blades down.",
+     "Drive your elbows down and back until your chin clears the handles.",
+     "Lower yourself under control to a full hang and repeat."
+    ],
+    "es": [
+     "Selecciona un contrapeso en la pila; más peso significa más asistencia.",
+     "Sube a la plataforma y agarra los mangos superiores con un agarre por encima.",
+     "Arrodíllate o ponte de pie en la almohadilla de asistencia y deja que tus brazos se estiren.",
+     "Contrae el core y baja los omóplatos.",
+     "Dirige los codos hacia abajo y hacia atrás hasta que tu barbilla supere los mangos.",
+     "Baja controladamente hasta una extensión completa y repite."
+    ],
+    "de": [
+     "Wähle ein Gegengewicht am Steckgewicht; mehr Gewicht bedeutet mehr Unterstützung.",
+     "Stelle dich auf die Plattform und greife die oberen Griffe im Obergriff.",
+     "Knie oder stelle dich auf das Unterstützungspolster und lasse deine Arme ganz durchstrecken.",
+     "Spanne deinen Rumpf an und ziehe deine Schulterblätter nach unten.",
+     "Ziehe deine Ellbogen nach unten und hinten, bis dein Kinn über den Griffen ist.",
+     "Senke dich kontrolliert wieder in den vollen Hang ab und wiederhole die Bewegung."
+    ],
+    "fr": [
+     "Sélectionnez un contrepoids sur la colonne ; plus de poids signifie plus d'assistance.",
+     "Montez sur la plateforme et prenez les poignées supérieures en prise pronation.",
+     "Agenouillez-vous ou tenez-vous debout sur le coussin d'assistance et laissez vos bras se tendre.",
+     "Contractez votre tronc et abaissez vos omoplates.",
+     "Tirez vos coudes vers le bas et l'arrière jusqu'à ce que votre menton dépasse les poignées.",
+     "Redescendez lentement et de manière contrôlée jusqu'à une extension complète et répétez."
+    ],
+    "uk": [
+     "Виберіть противагу на стеку; чим більша вага, тим більше допомоги.",
+     "Станьте на платформу і візьміться за верхні рукоятки прямим хватом.",
+     "Станьте на коліна або стійте на підставці для допомоги і дозвольте рукам випрямитися.",
+     "Напружте корпус і опустіть лопатки вниз.",
+     "Тягніть лікті вниз і назад, поки ваше підборіддя не опиниться над рукоятками.",
+     "Опустіться під контролем до повного вису і повторіть."
+    ]
+   },
+   "primary": [
+    "Back"
+   ],
+   "secondary": [
+    "Biceps",
+    "Trapezius",
+    "Shoulders"
+   ],
+   "difficulty": "beginner",
+   "seconds": 5.33
+  },
+  "more": [
+   {
+    "slug": "band-assisted-pull-up",
+    "name": {
+     "en": "Band Assisted Pull-Up",
+     "es": "Band Assisted Pull-Up",
+     "de": "Klimmzug mit Bandunterstützung",
+     "fr": "Tractions assistées par bande",
+     "uk": "Підтягування з гумовою стрічкою"
+    }
+   },
+   {
+    "slug": "pull-ups",
+    "name": {
+     "en": "Pull Ups",
+     "es": "Dominadas",
+     "de": "Klimmzüge",
+     "fr": "Tractions",
+     "uk": "Підтягування"
+    }
+   },
+   {
+    "slug": "parralel-bar-dips",
+    "name": {
+     "en": "Parallel Bar Dips",
+     "es": "Fondos en Barras Paralelas",
+     "de": "Dips am Barren",
+     "fr": "Dips aux barres parallèles",
+     "uk": "Віджимання на паралельних брусах"
+    }
+   }
+  ]
+ },
+ "machine_preacher_curl": {
+  "name": {
+   "en": "Preacher Curl Machine",
+   "es": "Máquina de curl de bíceps predicador",
+   "de": "Scottcurl-Maschine",
+   "fr": "Pupitre à biceps",
+   "uk": "Згинання рук на лаві Скотта"
+  },
+  "main": {
+   "slug": "machine-preacher-curl",
+   "name": {
+    "en": "Machine Preacher Curl",
+    "es": "Curl Predicador en Máquina",
+    "de": "Preacher Curl Maschine",
+    "fr": "Curl pupitre à la machine",
+    "uk": "Згинання рук на біцепс в тренажері"
+   },
+   "steps": {
+    "en": [
+     "Set the seat height so your armpits rest against the top of the pad.",
+     "Sit with your chest against the support and your feet flat on the floor.",
+     "Take the handles with an underhand grip and lay your upper arms flat on the pad.",
+     "Straighten your arms to the start position without fully locking the elbows.",
+     "Curl the handles toward your shoulders and squeeze at the top.",
+     "Lower under control back to the stretched position and repeat."
+    ],
+    "es": [
+     "Ajusta la altura del asiento para que tus axilas descansen contra la parte superior de la almohadilla.",
+     "Siéntate con el pecho contra el soporte y los pies planos en el suelo.",
+     "Toma las asas con un agarre supino y apoya la parte superior de tus brazos planos sobre la almohadilla.",
+     "Estira los brazos hasta la posición inicial sin bloquear completamente los codos.",
+     "Lleva las asas hacia tus hombros y aprieta en la parte superior.",
+     "Baja de forma controlada de regreso a la posición estirada y repite."
+    ],
+    "de": [
+     "Stelle die Sitzhöhe so ein, dass deine Achselhöhlen am oberen Rand des Polsters anliegen.",
+     "Setze dich mit der Brust gegen die Stütze und stelle deine Füße flach auf den Boden.",
+     "Greife die Griffe im Untergriff und lege deine Oberarme flach auf das Polster.",
+     "Strecke deine Arme in die Ausgangsposition, ohne die Ellbogen vollständig durchzudrücken.",
+     "Beuge die Griffe in Richtung deiner Schultern und spanne die Muskeln am höchsten Punkt fest an.",
+     "Senke das Gewicht kontrolliert wieder in die gedehnte Position ab und wiederhole die Bewegung."
+    ],
+    "fr": [
+     "Ajustez la hauteur du siège de manière à ce que vos aisselles reposent contre le haut du coussin.",
+     "Asseyez-vous, la poitrine contre le support et les pieds à plat sur le sol.",
+     "Prenez les poignées en prise supination et posez vos bras à plat sur le coussin.",
+     "Tendez vos bras jusqu'à la position de départ sans verrouiller complètement les coudes.",
+     "Ramenez les poignées vers vos épaules et contractez en haut.",
+     "Redescendez sous contrôle jusqu'à la position étirée et répétez."
+    ],
+    "uk": [
+     "Відрегулюйте висоту сидіння так, щоб ваші пахви спиралися на верхню частину подушки.",
+     "Сядьте грудьми до опори, а стопи поставте на підлогу.",
+     "Візьміться за ручки зворотним хватом і покладіть верхні частини рук на подушку.",
+     "Випряміть руки у вихідне положення, не блокуючи повністю лікті.",
+     "Підтягніть ручки до плечей і стисніть у верхній точці.",
+     "Повільно опустіть руки назад у розтягнуте положення і повторіть."
+    ]
+   },
+   "primary": [
+    "Biceps"
+   ],
+   "secondary": [
+    "Forearms"
+   ],
+   "difficulty": "beginner",
+   "seconds": 6.4
+  },
+  "more": [
+   {
+    "slug": "spider-curl",
+    "name": {
+     "en": "Spider Curl",
+     "es": "Curl Araña",
+     "de": "Spider Curl",
+     "fr": "Spider Curl",
+     "uk": "Згинання рук на лаві Скотта (Spider Curl)"
+    }
+   },
+   {
+    "slug": "dumbbell-preacher-curl",
+    "name": {
+     "en": "Dumbbell Preacher Curl",
+     "es": "Curl Predicador con Mancuerna",
+     "de": "Dumbbell Preacher Curl",
+     "fr": "Curl Pupitre avec Haltère",
+     "uk": "Згинання рук з гантеллю на лаві Скотта"
+    }
+   },
+   {
+    "slug": "ez-bar-preacher-curl",
+    "name": {
+     "en": "EZ Bar Preacher Curl",
+     "es": "Curl Predicador con Barra EZ",
+     "de": "SZ-Stangen Preacher Curl",
+     "fr": "Curl Pupitre Barre EZ",
+     "uk": "Підйом штанги EZ-bar на лаві Скотта"
+    }
+   }
+  ]
+ },
+ "machine_ab_crunch": {
+  "name": {
+   "en": "Ab Crunch Machine",
+   "es": "Máquina de crunch abdominal",
+   "de": "Bauchmaschine (Crunch)",
+   "fr": "Crunch abdominal",
+   "uk": "Скручування на прес"
+  },
+  "main": {
+   "slug": "machine-crunch",
+   "name": {
+    "en": "Machine Crunch",
+    "es": "Crunch en Máquina",
+    "de": "Bauchpresse (Maschine)",
+    "fr": "Machine Crunch",
+    "uk": "Скручування в тренажері"
+   },
+   "steps": {
+    "en": [
+     "Sit on the machine and adjust the seat so the chest pad sits across your upper chest, not your throat.",
+     "Hook your hands or arms into the handles and plant your feet firmly on the floor or foot pads.",
+     "Brace your core and curl your ribcage down toward your hips, keeping the motion in the abs.",
+     "Pause briefly at the bottom of the curl, squeezing the abs hard before reversing the motion.",
+     "Return slowly to the start over 2 to 3 seconds, keeping tension on the abs the entire way up.",
+     "Repeat for 10 to 15 controlled reps, never letting the weight stack slam back to rest between reps."
+    ],
+    "es": [
+     "Siéntate en la máquina y ajusta el asiento para que la almohadilla del pecho quede sobre la parte superior de tu pecho, no en tu garganta.",
+     "Engancha tus manos o brazos en los agarres y apoya firmemente los pies en el suelo o en las almohadillas para los pies.",
+     "Contrae el abdomen y curva la caja torácica hacia tus caderas, manteniendo el movimiento en los abdominales.",
+     "Haz una breve pausa en la parte inferior de la flexión, apretando fuerte los abdominales antes de revertir el movimiento.",
+     "Regresa lentamente al inicio en 2 o 3 segundos, manteniendo la tensión en los abdominales durante todo el ascenso.",
+     "Repite de 10 a 15 repeticiones controladas, sin dejar que la pila de pesas golpee y descanse entre repeticiones."
+    ],
+    "de": [
+     "Setze dich an das Gerät und stelle den Sitz so ein, dass das Brustpolster auf deiner oberen Brust und nicht am Hals anliegt.",
+     "Lege deine Hände oder Arme in die Griffe und stelle deine Füße fest auf den Boden oder die Fußstützen.",
+     "Spanne deinen Rumpf an und rolle deinen Brustkorb nach unten in Richtung Hüfte, wobei die Bewegung rein aus den Bauchmuskeln kommen sollte.",
+     "Halte am tiefsten Punkt kurz inne, spanne die Bauchmuskeln fest an und kehre dann die Bewegung um.",
+     "Kehre über einen Zeitraum von 2 bis 3 Sekunden langsam in die Ausgangsposition zurück und halte dabei die Spannung im Bauch aufrecht.",
+     "Wiederhole dies für 10 bis 15 kontrollierte Wiederholungen und lasse den Gewichtsblock zwischen den Wiederholungen niemals unsanft aufprallen."
+    ],
+    "fr": [
+     "Asseyez-vous sur la machine et ajustez le siège de manière à ce que le coussin de poitrine repose sur le haut de votre poitrine, pas sur votre gorge.",
+     "Accrochez vos mains ou vos bras aux poignées et posez fermement vos pieds sur le sol ou les repose-pieds.",
+     "Contractez votre tronc et enroulez votre cage thoracique vers vos hanches, en gardant le mouvement dans les abdominaux.",
+     "Faites une brève pause en bas de l'enroulement, en contractant fortement les abdominaux avant d'inverser le mouvement.",
+     "Revenez lentement à la position de départ sur 2 à 3 secondes, en maintenant la tension sur les abdominaux tout au long de la remontée.",
+     "Répétez pour 10 à 15 répétitions contrôlées, sans jamais laisser la pile de poids retomber brutalement entre les répétitions."
+    ],
+    "uk": [
+     "Сядьте в тренажер і відрегулюйте сидіння так, щоб грудна подушка знаходилася на верхній частині грудей, а не на горлі.",
+     "Зачепіть руки за рукоятки і міцно поставте ноги на підлогу або підставки для ніг.",
+     "Напружте корпус і скрутіть грудну клітку до стегон, зберігаючи рух в пресі.",
+     "Коротко затримайтеся в нижній точці скручування, сильно стискаючи прес, перш ніж змінити рух.",
+     "Повільно поверніться у вихідне положення протягом 2-3 секунд, зберігаючи напругу в пресі протягом усього руху вгору.",
+     "Повторіть 10-15 контрольованих повторень, ніколи не дозволяючи вантажу падати назад до упору між повтореннями."
+    ]
+   },
+   "primary": [
+    "Core"
+   ],
+   "secondary": [],
+   "difficulty": "beginner",
+   "seconds": 6.67
+  },
+  "more": []
+ },
+ "machine_rear_delt_fly": {
+  "name": {
+   "en": "Rear Delt Fly Machine",
+   "es": "Máquina de deltoides posterior",
+   "de": "Reverse-Butterfly-Maschine",
+   "fr": "Élévation arrière deltoïdes",
+   "uk": "Зворотний метелик"
+  },
+  "main": {
+   "slug": "reverse-pec-deck",
+   "name": {
+    "en": "Reverse Pec Deck",
+    "es": "Pec Deck Inverso",
+    "de": "Reverse Pec Deck",
+    "fr": "Pec Deck Inversé",
+    "uk": "Зворотний Pec Deck"
+   },
+   "steps": {
+    "en": [
+     "Set the seat height so the handles sit level with your shoulders and select a light load.",
+     "Sit facing the machine with your chest against the pad and your feet flat on the floor.",
+     "Take a handle in each hand with a pronated or neutral grip and hold a fixed bend in the elbows.",
+     "Sweep both arms out and back until they reach roughly shoulder height in line with your torso.",
+     "Hold the end position for a beat without shrugging or pushing your head forward.",
+     "Return the handles slowly to the start under control, then repeat."
+    ],
+    "es": [
+     "Ajusta la altura del asiento para que los agarres queden a la altura de tus hombros y selecciona una carga ligera.",
+     "Siéntate mirando la máquina con el pecho contra la almohadilla y los pies apoyados en el suelo.",
+     "Toma un agarre en cada mano con un agarre pronado o neutro y mantén una flexión fija en los codos.",
+     "Extiende ambos brazos hacia afuera y hacia atrás hasta que alcancen aproximadamente la altura de los hombros en línea con tu torso.",
+     "Mantén la posición final por un instante sin encoger los hombros ni empujar la cabeza hacia adelante.",
+     "Regresa los agarres lentamente al inicio de forma controlada, luego repite."
+    ],
+    "de": [
+     "Stelle die Sitzhöhe so ein, dass sich die Griffe auf Schulterhöhe befinden, und wähle ein leichtes Gewicht.",
+     "Setze dich mit dem Gesicht zum Gerät hin, drücke die Brust gegen das Polster und stelle die Füße flach auf den Boden.",
+     "Nimm in jede Hand einen Griff im Obergriff oder neutralen Griff und halte die Ellbogen leicht gebeugt.",
+     "Führe beide Arme in einem weiten Bogen nach außen und hinten, bis sie etwa auf Schulterhöhe auf einer Linie mit deinem Oberkörper sind.",
+     "Halte die Endposition für einen kurzen Moment, ohne die Schultern hochzuziehen oder den Kopf nach vorne zu schieben.",
+     "Führe die Griffe langsam und kontrolliert in die Ausgangsposition zurück und wiederhole die Bewegung."
+    ],
+    "fr": [
+     "Réglez la hauteur du siège de manière à ce que les poignées soient au niveau de vos épaules et sélectionnez une charge légère.",
+     "Asseyez-vous face à la machine, la poitrine contre le coussin et les pieds à plat sur le sol.",
+     "Prenez une poignée dans chaque main avec une prise pronation ou neutre et maintenez une légère flexion des coudes.",
+     "Écartez les deux bras vers l'extérieur et l'arrière jusqu'à ce qu'ils atteignent environ la hauteur des épaules, alignés avec votre torse.",
+     "Maintenez la position finale un instant sans hausser les épaules ni pousser la tête en avant.",
+     "Ramenez lentement les poignées à la position de départ sous contrôle, puis répétez."
+    ],
+    "uk": [
+     "Встановіть висоту сидіння так, щоб ручки були на рівні ваших плечей, і виберіть легке навантаження.",
+     "Сядьте обличчям до тренажера, притулившись грудьми до подушки, а ступнями – до підлоги.",
+     "Візьміть по ручці в кожну руку пронованим або нейтральним хватом і зафіксуйте згин у ліктях.",
+     "Відведіть обидві руки в сторони та назад, поки вони не досягнуть приблизно рівня плечей, на одній лінії з вашим тулубом.",
+     "Затримайтеся в кінцевому положенні на мить, не знизуючи плечима і не висуваючи голову вперед.",
+     "Повільно і контрольовано поверніть ручки у вихідне положення, потім повторіть."
+    ]
+   },
+   "primary": [
+    "Shoulders"
+   ],
+   "secondary": [
+    "Trapezius",
+    "Back"
+   ],
+   "difficulty": "beginner",
+   "seconds": 9.6
+  },
+  "more": [
+   {
+    "slug": "gen-machine-rear-delt-fly",
+    "name": {
+     "en": "Machine Rear Delt Fly",
+     "es": "Máquina de Deltoides Posteriores (Rear Delt Fly)",
+     "de": "Rear Delt Fly an der Maschine",
+     "fr": "Élévations arrière à la machine",
+     "uk": "Розведення рук в тренажері на задню дельту"
+    }
+   }
+  ]
+ },
+ "t_bar_row": {
+  "name": {
+   "en": "T-Bar Row Machine",
+   "es": "Remo en T",
+   "de": "T-Bar-Rudermaschine",
+   "fr": "Machine à rowing barre en T",
+   "uk": "Тяга Т-грифа"
+  },
+  "main": {
+   "slug": "chest-supported-t-bar-row",
+   "name": {
+    "en": "Chest-Supported T-Bar Row",
+    "es": "Remo T-Bar con Apoyo en el Pecho",
+    "de": "Brustgestütztes T-Bar-Rudern",
+    "fr": "Chest-Supported T-Bar Row",
+    "uk": "Тяга Т-грифа з опорою грудьми Chest-Supported T-Bar Row"
+   },
+   "steps": {
+    "en": [
+     "Load plates onto the T-bar row post and set the chest pad height.",
+     "Lie chest down on the pad with your feet flat on the platform.",
+     "Take the handles with a neutral or overhand grip and straighten your arms.",
+     "Brace your abdominals and pull your shoulder blades together.",
+     "Row the handles back until your elbows pass the line of your torso.",
+     "Lower the load under control to a full stretch and repeat."
+    ],
+    "es": [
+     "Carga discos en el poste de la máquina de remo T-Bar y ajusta la altura de la almohadilla para el pecho.",
+     "Acuéstate boca abajo en la almohadilla con los pies planos en la plataforma.",
+     "Agarra los mangos con un agarre neutro o prono y estira los brazos.",
+     "Contrae los abdominales y junta los omóplatos.",
+     "Remo los mangos hacia atrás hasta que tus codos pasen la línea de tu torso.",
+     "Baja la carga bajo control hasta un estiramiento completo y repite."
+    ],
+    "de": [
+     "Belade die T-Bar-Ruderstation mit Hantelscheiben und stelle die Höhe des Brustpolsters ein.",
+     "Lege dich mit der Brust nach unten auf das Polster und stelle deine Füße flach auf die Plattform.",
+     "Greife die Griffe im neutralen Griff oder Obergriff und strecke deine Arme.",
+     "Spanne deine Bauchmuskeln an und ziehe deine Schulterblätter zusammen.",
+     "Rudere die Griffe nach hinten, bis deine Ellbogen die Linie deines Oberkörpers passieren.",
+     "Senke das Gewicht kontrolliert ab, bis die Arme vollständig gestreckt sind, und wiederhole den Vorgang."
+    ],
+    "fr": [
+     "Chargez des disques sur le support de la T-bar row et ajustez la hauteur du coussin de poitrine.",
+     "Allongez-vous poitrine contre le coussin, pieds à plat sur la plateforme.",
+     "Saisissez les poignées avec une prise neutre ou pronation et tendez vos bras.",
+     "Gainer vos abdominaux et rapprochez vos omoplates.",
+     "Tirez les poignées vers l'arrière jusqu'à ce que vos coudes dépassent la ligne de votre torse.",
+     "Redescendez la charge sous contrôle jusqu'à un étirement complet et répétez."
+    ],
+    "uk": [
+     "Завантажте диски на стійку для Т-грифа і відрегулюйте висоту грудної подушки.",
+     "Ляжте грудьми вниз на подушку, ноги рівно на платформі.",
+     "Візьміться за ручки нейтральним або прямим хватом і випряміть руки.",
+     "Напружте м'язи живота і зведіть лопатки.",
+     "Тягніть ручки назад, доки лікті не пройдуть лінію тулуба.",
+     "Повільно опустіть вагу під контролем до повного розтягнення і повторіть."
+    ]
+   },
+   "primary": [
+    "Back",
+    "Trapezius"
+   ],
+   "secondary": [
+    "Biceps",
+    "Shoulders"
+   ],
+   "difficulty": "beginner",
+   "seconds": 9.33
+  },
+  "more": [
+   {
+    "slug": "landmine-t-bar-rows",
+    "name": {
+     "en": "Landmine T Bar Rows",
+     "es": "Remo T-Bar en Landmine",
+     "de": "Landmine T-Bar-Rudern",
+     "fr": "Landmine T Bar Rows",
+     "uk": "Тяга Т-грифа в Landmine"
+    }
+   },
+   {
+    "slug": "machine-plate-loaded-t-bar-row",
+    "name": {
+     "en": "Machine Plate Loaded T Bar Row",
+     "es": "Remo T-Bar en Máquina de Placas",
+     "de": "T-Bar-Ruder-Maschine (scheibenbeladen)",
+     "fr": "Tirage T-Bar à la machine à charges libres",
+     "uk": "Тяга Т-грифа в тренажері з обтяженням"
+    }
+   }
+  ]
+ }
+}

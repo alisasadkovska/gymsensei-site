@@ -251,6 +251,8 @@
     .lang li a:hover { background: var(--surface-high); }
     .lang li a[aria-current] { color: var(--accent); font-weight: 700; }
     .nav-links { align-items: center; }
+    /* Bigger tap targets for footer links on phones */
+    @media (max-width: 860px) { footer a { display: inline-block; padding: 10px 0; } }
   </style>
 </head>
 <body>
@@ -264,6 +266,7 @@
         GymSensei
       </a>
       <div class="nav-links">
+        <a href="/de/machines/">Geräte</a>
         <a class="hide-sm" href="#how">So funktioniert es</a>
         <a class="hide-sm" href="#pricing">Preise</a>
         <a class="hide-sm" href="/de/support">Support</a>
@@ -462,6 +465,7 @@
     <div class="wrap">
       <div>
         <a href="https://apps.apple.com/app/id6793186992">App Store</a>
+        <a href="/de/machines/">Geräte</a>
         <a href="/de/support">Support</a>
         <a href="/de/privacy">Datenschutz</a>
         <a href="mailto:alisasadkovska@gmail.com">Kontakt</a>

@@ -38,6 +38,8 @@ STYLE = STYLE.replace("</style>", """
     .lang li a:hover { background: var(--surface-high); }
     .lang li a[aria-current] { color: var(--accent); font-weight: 700; }
     .nav-links { align-items: center; }
+    /* Bigger tap targets for footer links on phones */
+    @media (max-width: 860px) { footer a { display: inline-block; padding: 10px 0; } }
   </style>""")
 
 
@@ -105,6 +107,7 @@ $jsonld
         GymSensei
       </a>
       <div class="nav-links">
+        <a href="$machines_url">$nav_machines</a>
         <a class="hide-sm" href="#how">$nav_how</a>
         <a class="hide-sm" href="#pricing">$nav_pricing</a>
         <a class="hide-sm" href="$support_url">$nav_support</a>
@@ -220,6 +223,7 @@ $faq
     <div class="wrap">
       <div>
         <a href="$app">App Store</a>
+        <a href="$machines_url">$nav_machines</a>
         <a href="$support_url">$f_support</a>
         <a href="$privacy_url">$f_privacy</a>
         <a href="mailto:alisasadkovska@gmail.com">$f_contact</a>
@@ -308,6 +312,7 @@ def render(code):
         lang_menu=lang_menu, code_upper=code.upper(), steps=steps, shots=shots,
         features=features, free_items=items(t["free_items"]), pro_items=items(t["pro_items"]),
         faq=faq, support_url=path(code) + "support", privacy_url=path(code) + "privacy",
+        machines_url=MACHINE_PATH(code), nav_machines=esc(MACHINES_NAV[code]),
     )
 
 
@@ -336,6 +341,7 @@ LEGAL_MENU_CSS = """
   .lang li a[aria-current]{color:var(--accent-hi);font-weight:600}
   nav{align-items:center}
   @media (max-width:520px){nav{gap:.9rem}}
+  @media (max-width:380px){nav{gap:.6rem}nav a,.lang summary{font-size:.84rem}.lang summary{padding:.2rem .5rem}}
   .table-scroll{overflow-x:auto}
 """
 GLOBE = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
@@ -406,6 +412,7 @@ def render_legal(code, page):
 <footer class="wrap">
   <a href="{APP}">App Store</a>
   <a href="{home}">{esc(ui["home"])}</a>
+  <a href="{home}machines/">{esc(MACHINES_NAV[code])}</a>
   <a href="{home}{other[0]}">{esc(other[1])}</a>
   <a href="mailto:alisasadkovska@gmail.com">alisasadkovska@gmail.com</a>
 </footer>
@@ -419,7 +426,7 @@ def sitemap():
     alts += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{url("en")}"/>'
     urls = "\n".join(f"""  <url>
     <loc>{url(c)}</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-16</lastmod>
 {alts}
   </url>""" for c in LANGS)
     def group(page):
@@ -430,7 +437,7 @@ def sitemap():
     <lastmod>2026-12-09</lastmod>
 {a}
   </url>""" for c in LANGS)
-    extra = group("support") + "\n" + group("privacy")
+    extra = group("support") + "\n" + group("privacy") + "\n" + MACHINE_SITEMAP()
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 {urls}
@@ -439,7 +446,14 @@ def sitemap():
 """
 
 
+import machines_page
+MACHINE_WRITE, MACHINE_SITEMAP, MACHINE_PATH = machines_page.make(
+    dict(STYLE=STYLE, T=T, LANGS=LANGS, BASE=BASE, APP=APP, esc=esc, path=path))
+MACHINES_NAV = {c: machines_page.UI[c]["nav"] for c in LANGS}
+
 if __name__ == "__main__":
+    for out in MACHINE_WRITE(ROOT):
+        print("wrote", out)
     for c in LANGS:
         out = ROOT / ("index.html" if c == "en" else f"{c}/index.html")
         out.parent.mkdir(parents=True, exist_ok=True)
