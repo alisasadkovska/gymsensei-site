@@ -1,0 +1,14 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["B9B46HG78P.com.alisa.GymSensei"],
+        "components": [
+          { "/": "/new-year", "comment": "New Year In-App Event" },
+          { "/": "/*/new-year", "comment": "New Year In-App Event, other languages" },
+          { "/": "/open/*", "comment": "Links that should always open the app" }
+        ]
+      }
+    ]
+  }
+}

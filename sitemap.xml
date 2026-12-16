@@ -1200,4 +1200,54 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://gymsensei.fitness/uk/machines/t-bar-row"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gymsensei.fitness/machines/t-bar-row"/>
   </url>
+  <url>
+    <loc>https://gymsensei.fitness/new-year</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gymsensei.fitness/new-year"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gymsensei.fitness/es/new-year"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gymsensei.fitness/de/new-year"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gymsensei.fitness/fr/new-year"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://gymsensei.fitness/uk/new-year"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymsensei.fitness/new-year"/>
+  </url>
+  <url>
+    <loc>https://gymsensei.fitness/es/new-year</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gymsensei.fitness/new-year"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gymsensei.fitness/es/new-year"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gymsensei.fitness/de/new-year"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gymsensei.fitness/fr/new-year"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://gymsensei.fitness/uk/new-year"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymsensei.fitness/new-year"/>
+  </url>
+  <url>
+    <loc>https://gymsensei.fitness/de/new-year</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gymsensei.fitness/new-year"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gymsensei.fitness/es/new-year"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gymsensei.fitness/de/new-year"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gymsensei.fitness/fr/new-year"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://gymsensei.fitness/uk/new-year"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymsensei.fitness/new-year"/>
+  </url>
+  <url>
+    <loc>https://gymsensei.fitness/fr/new-year</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gymsensei.fitness/new-year"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gymsensei.fitness/es/new-year"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gymsensei.fitness/de/new-year"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gymsensei.fitness/fr/new-year"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://gymsensei.fitness/uk/new-year"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymsensei.fitness/new-year"/>
+  </url>
+  <url>
+    <loc>https://gymsensei.fitness/uk/new-year</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gymsensei.fitness/new-year"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gymsensei.fitness/es/new-year"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gymsensei.fitness/de/new-year"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gymsensei.fitness/fr/new-year"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://gymsensei.fitness/uk/new-year"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gymsensei.fitness/new-year"/>
+  </url>
 </urlset>

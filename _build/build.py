@@ -437,7 +437,7 @@ def sitemap():
     <lastmod>2026-12-09</lastmod>
 {a}
   </url>""" for c in LANGS)
-    extra = group("support") + "\n" + group("privacy") + "\n" + MACHINE_SITEMAP()
+    extra = group("support") + "\n" + group("privacy") + "\n" + MACHINE_SITEMAP() + "\n" + EVENT_SITEMAP()
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 {urls}
@@ -450,9 +450,12 @@ import machines_page
 MACHINE_WRITE, MACHINE_SITEMAP, MACHINE_PATH = machines_page.make(
     dict(STYLE=STYLE, T=T, LANGS=LANGS, BASE=BASE, APP=APP, esc=esc, path=path))
 MACHINES_NAV = {c: machines_page.UI[c]["nav"] for c in LANGS}
+import event_page
+EVENT_WRITE, EVENT_SITEMAP = event_page.make(
+    dict(STYLE=STYLE, T=T, LANGS=LANGS, BASE=BASE, APP=APP, esc=esc, path=path))
 
 if __name__ == "__main__":
-    for out in MACHINE_WRITE(ROOT):
+    for out in MACHINE_WRITE(ROOT) + EVENT_WRITE(ROOT):
         print("wrote", out)
     for c in LANGS:
         out = ROOT / ("index.html" if c == "en" else f"{c}/index.html")
