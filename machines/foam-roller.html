@@ -329,6 +329,26 @@
     .m-cta { margin-top: 24px; }
     .m-cta .btn { max-width: 100%; justify-content: center; text-align: center; }
     .disclaimer { color: var(--text-2); font-size: .85rem; margin: 18px 0 0; }
+    /* Search and filters (machines index) */
+    .finder { padding: 4px 0 8px; margin-bottom: 4px; }
+    .finder-search { position: relative; }
+    .finder-search svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--text-2); pointer-events: none; }
+    .finder input[type=search] { width: 100%; font: 16px var(--sans); color: var(--text); background: var(--surface);
+      border: 1px solid var(--stroke); border-radius: 14px; padding: 13px 14px 13px 42px; outline: none; -webkit-appearance: none; }
+    .finder input[type=search]:focus { border-color: var(--accent); }
+    .chiprow { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 10px 0 0; -webkit-overflow-scrolling: touch;
+      /* Fade at the right edge: there's more to scroll. */
+      -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+    .chiprow > :last-child { margin-right: 24px; }
+    .chiprow::-webkit-scrollbar { display: none; }
+    .chiprow .lbl { flex: none; align-self: center; font: 700 .75rem var(--rounded); letter-spacing: .05em; text-transform: uppercase; color: var(--text-2); }
+    .chiprow button { flex: none; font: 600 .9rem var(--sans); color: var(--text); background: var(--surface); border: 1px solid var(--stroke);
+      border-radius: 999px; padding: 8px 14px; min-height: 38px; cursor: pointer; }
+    .chiprow button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .finder-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 10px; font-size: .9rem; color: var(--text-2); min-height: 28px; }
+    .finder-meta button { background: none; border: 0; color: var(--accent); font: 600 .9rem var(--sans); cursor: pointer; padding: 4px 0; }
+    .finder-empty { text-align: center; color: var(--text-2); padding: 40px 0; }
+    [hidden] { display: none !important; }
     @media (max-width: 860px) {
       .m-hero { grid-template-columns: 1fr; gap: 20px; padding-bottom: 24px; }
       .m-hero .media { order: -1; }
@@ -402,9 +422,9 @@
     <section class="m-sec">
       <h2>Similar machines</h2>
       <div class="cards">
-          <a class="mcard" href="/machines/jump-rope"><img src="https://pub-3447d4dd2f624b1b9edc3070fd781b52.r2.dev/posters/jump-rope.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><div><h3>Jump Rope</h3><p>Calves</p></div></a>
-          <a class="mcard" href="/machines/sandbag"><img src="https://pub-3447d4dd2f624b1b9edc3070fd781b52.r2.dev/posters/gen-sandbag.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><div><h3>Sandbag</h3><p>Quadriceps, Glutes</p></div></a>
-          <a class="mcard" href="/machines/resistance-bands"><img src="https://pub-3447d4dd2f624b1b9edc3070fd781b52.r2.dev/posters/band-curl.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><div><h3>Resistance Bands</h3><p>Biceps</p></div></a>
+          <a class="mcard" href="/machines/jump-rope" data-cat="functional" data-muscles="Calves" data-terms="jump rope jump rope calves calves"><img src="https://pub-3447d4dd2f624b1b9edc3070fd781b52.r2.dev/posters/jump-rope.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><div><h3>Jump Rope</h3><p>Calves</p></div></a>
+          <a class="mcard" href="/machines/sandbag" data-cat="functional" data-muscles="Quadriceps Glutes" data-terms="sandbag sandbag quadriceps glutes quadriceps glutes"><img src="https://pub-3447d4dd2f624b1b9edc3070fd781b52.r2.dev/posters/gen-sandbag.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><div><h3>Sandbag</h3><p>Quadriceps, Glutes</p></div></a>
+          <a class="mcard" href="/machines/resistance-bands" data-cat="functional" data-muscles="Biceps Shoulders Glutes Back Hamstrings Trapezius Core" data-terms="resistance bands resistance bands biceps shoulders glutes back hamstrings trapezius core biceps shoulders glutes back hamstrings trapezius core"><img src="https://pub-3447d4dd2f624b1b9edc3070fd781b52.r2.dev/posters/band-curl.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><div><h3>Resistance Bands</h3><p>Biceps</p></div></a>
       </div>
     </section>
     <section class="m-sec">

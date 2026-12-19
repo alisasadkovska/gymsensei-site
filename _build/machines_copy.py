@@ -322,3 +322,25 @@ AUTO_INTRO = dict(
 AND = dict(en="and", de="und", es="y", fr="et", uk="і")
 # After the first, muscle names are lowercase in running text (not in German).
 LOWER_IN_TEXT = {"en", "es", "fr", "uk"}
+
+# Search and filters on the machines index.
+FILTER_UI = {
+    "en": dict(search="Search machines", placeholder="Search: leg press, cable, chest…", all="All",
+               type="Type", muscle="Muscle", empty="No machines match. Try another word or clear the filters.",
+               clear="Clear filters", count="{n} machines"),
+    "de": dict(search="Geräte suchen", placeholder="Suche: Beinpresse, Kabelzug, Brust…", all="Alle",
+               type="Art", muscle="Muskel", empty="Keine Geräte gefunden. Versuche ein anderes Wort oder setze die Filter zurück.",
+               clear="Filter zurücksetzen", count="{n} Geräte"),
+    "es": dict(search="Buscar máquinas", placeholder="Busca: prensa, polea, pecho…", all="Todas",
+               type="Tipo", muscle="Músculo", empty="No hay máquinas que coincidan. Prueba otra palabra o borra los filtros.",
+               clear="Borrar filtros", count="{n} máquinas"),
+    "fr": dict(search="Rechercher une machine", placeholder="Recherche : presse, poulie, pectoraux…", all="Toutes",
+               type="Type", muscle="Muscle", empty="Aucune machine trouvée. Essayez un autre mot ou effacez les filtres.",
+               clear="Effacer les filtres", count="{n} machines"),
+    "uk": dict(search="Пошук тренажерів", placeholder="Пошук: жим ногами, блок, груди…", all="Усі",
+               type="Тип", muscle="Мʼяз", empty="Нічого не знайдено. Спробуй інше слово або скинь фільтри.",
+               clear="Скинути фільтри", count="Тренажерів: {n}"),
+}
+# Muscle chips, in body order.
+FILTER_MUSCLES = ["Chest", "Back", "Shoulders", "Biceps", "Triceps", "Core",
+                  "Glutes", "Quadriceps", "Hamstrings", "Calves"]

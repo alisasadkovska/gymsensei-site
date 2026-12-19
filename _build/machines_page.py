@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import re
 from machines_copy import (MACHINES, MUSCLES, NAMES, UI, AUTO_IDS, CATEGORY_LABEL,
-                           CATEGORY_PHRASE, AUTO_INTRO, AND, LOWER_IN_TEXT)
+                           CATEGORY_PHRASE, AUTO_INTRO, AND, LOWER_IN_TEXT, FILTER_UI, FILTER_MUSCLES)
 
 MEDIA = "https://pub-3447d4dd2f624b1b9edc3070fd781b52.r2.dev"
 DATA = json.loads(Path(__file__).with_name("machines_data.json").read_text())
@@ -99,6 +99,26 @@ CSS = """
     .m-cta { margin-top: 24px; }
     .m-cta .btn { max-width: 100%; justify-content: center; text-align: center; }
     .disclaimer { color: var(--text-2); font-size: .85rem; margin: 18px 0 0; }
+    /* Search and filters (machines index) */
+    .finder { padding: 4px 0 8px; margin-bottom: 4px; }
+    .finder-search { position: relative; }
+    .finder-search svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--text-2); pointer-events: none; }
+    .finder input[type=search] { width: 100%; font: 16px var(--sans); color: var(--text); background: var(--surface);
+      border: 1px solid var(--stroke); border-radius: 14px; padding: 13px 14px 13px 42px; outline: none; -webkit-appearance: none; }
+    .finder input[type=search]:focus { border-color: var(--accent); }
+    .chiprow { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 10px 0 0; -webkit-overflow-scrolling: touch;
+      /* Fade at the right edge: there's more to scroll. */
+      -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+    .chiprow > :last-child { margin-right: 24px; }
+    .chiprow::-webkit-scrollbar { display: none; }
+    .chiprow .lbl { flex: none; align-self: center; font: 700 .75rem var(--rounded); letter-spacing: .05em; text-transform: uppercase; color: var(--text-2); }
+    .chiprow button { flex: none; font: 600 .9rem var(--sans); color: var(--text); background: var(--surface); border: 1px solid var(--stroke);
+      border-radius: 999px; padding: 8px 14px; min-height: 38px; cursor: pointer; }
+    .chiprow button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .finder-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 10px; font-size: .9rem; color: var(--text-2); min-height: 28px; }
+    .finder-meta button { background: none; border: 0; color: var(--accent); font: 600 .9rem var(--sans); cursor: pointer; padding: 4px 0; }
+    .finder-empty { text-align: center; color: var(--text-2); padding: 40px 0; }
+    [hidden] { display: none !important; }
     @media (max-width: 860px) {
       .m-hero { grid-template-columns: 1fr; gap: 20px; padding-bottom: 24px; }
       .m-hero .media { order: -1; }
@@ -241,7 +261,11 @@ def make(ctx):
     def card(code, slug):
         m = BY_SLUG[slug]
         d = DATA[m["id"]]["main"]
-        return (f'          <a class="mcard" href="{page_path(code, slug)}">'
+        # Search text: name in this language and English, plus muscles.
+        all_muscles = DATA[m["id"]].get("muscles") or d["primary"]
+        terms = " ".join([name(slug, code), m["names"]["en"], *muscles(code, all_muscles), *all_muscles]).lower()
+        return (f'          <a class="mcard" href="{page_path(code, slug)}" data-cat="{m["category"]}"'
+                f' data-muscles="{esc(" ".join(x.replace(" ", "_") for x in all_muscles))}" data-terms="{esc(terms)}">'
                 f'<img src="{MEDIA}/posters/{d["slug"]}.jpg" alt="" width="640" height="360" loading="lazy" decoding="async">'
                 f'<div><h3>{esc(name(slug, code))}</h3><p>{esc(", ".join(muscles(code, d["primary"])))}</p></div></a>')
 
@@ -345,11 +369,98 @@ def make(ctx):
             del jsonld["@graph"][0]["video"]
         return shell(code, slug, title, description, poster, "article", jsonld, body)
 
+    def finder(code):
+        f = FILTER_UI[code]
+        cats = [c for c in CATEGORY_ORDER if any(m["category"] == c for m in CATALOG)]
+        cat_chips = "".join(f'<button type="button" data-cat="{c}" aria-pressed="false">{esc(CATEGORY_LABEL[c][code])}</button>'
+                            for c in cats)
+        muscle_chips = "".join(f'<button type="button" data-muscle="{m.replace(" ", "_")}" aria-pressed="false">{esc(MUSCLES[m][code])}</button>'
+                               for m in FILTER_MUSCLES)
+        return f"""    <div class="finder" role="search">
+      <label class="finder-search">
+        <span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">{esc(f["search"])}</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="q" placeholder="{esc(f["placeholder"])}" autocomplete="off" enterkeyhint="search">
+      </label>
+      <div class="chiprow" aria-label="{esc(f["type"])}"><span class="lbl">{esc(f["type"])}</span><button type="button" data-cat="" aria-pressed="true">{esc(f["all"])}</button>{cat_chips}</div>
+      <div class="chiprow" aria-label="{esc(f["muscle"])}"><span class="lbl">{esc(f["muscle"])}</span><button type="button" data-muscle="" aria-pressed="true">{esc(f["all"])}</button>{muscle_chips}</div>
+      <div class="finder-meta"><span id="count" aria-live="polite"></span><button type="button" id="clear" hidden>{esc(f["clear"])}</button></div>
+    </div>
+    <p class="finder-empty" id="empty" hidden>{esc(f["empty"])}</p>"""
+
+    def finder_script(code):
+        count = json.dumps(FILTER_UI[code]["count"], ensure_ascii=False)
+        return """    <script>
+(function () {
+  var q = document.getElementById("q"), countEl = document.getElementById("count"),
+      clearBtn = document.getElementById("clear"), empty = document.getElementById("empty"),
+      cards = [].slice.call(document.querySelectorAll(".mcard[data-terms]")),
+      sections = [].slice.call(document.querySelectorAll("section[data-group]")),
+      state = { cat: "", muscle: "" }, tpl = """ + count + """;
+  function norm(s) { return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+  cards.forEach(function (c) { c._t = norm(c.dataset.terms); c._m = " " + c.dataset.muscles + " "; });
+  function apply(push) {
+    var words = norm(q.value.trim()).split(/\s+/).filter(Boolean), shown = 0;
+    cards.forEach(function (c) {
+      var ok = (!state.cat || c.dataset.cat === state.cat) &&
+               (!state.muscle || c._m.indexOf(" " + state.muscle + " ") >= 0) &&
+               words.every(function (w) { return c._t.indexOf(w) >= 0; });
+      c.hidden = !ok; if (ok) shown++;
+    });
+    sections.forEach(function (s) { s.hidden = !s.querySelector(".mcard:not([hidden])"); });
+    countEl.textContent = tpl.replace("{n}", shown);
+    empty.hidden = shown > 0;
+    var filtered = words.length || state.cat || state.muscle;
+    clearBtn.hidden = !filtered;
+    if (push && window.history.replaceState) {
+      var p = new URLSearchParams();
+      if (q.value.trim()) p.set("q", q.value.trim());
+      if (state.cat) p.set("type", state.cat);
+      if (state.muscle) p.set("muscle", state.muscle);
+      var s = p.toString();
+      history.replaceState(null, "", location.pathname + (s ? "?" + s : ""));
+    }
+  }
+  function select(row, attr, value) {
+    state[attr] = value;
+    [].forEach.call(row.querySelectorAll("button"), function (b) {
+      b.setAttribute("aria-pressed", String((b.dataset[attr] || "") === value));
+    });
+  }
+  [].forEach.call(document.querySelectorAll(".chiprow"), function (row) {
+    row.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      var attr = "cat" in b.dataset ? "cat" : "muscle";
+      var value = b.dataset[attr] || "";
+      if (state[attr] === value && value) value = "";
+      select(row, attr, value); apply(true);
+    });
+  });
+  q.addEventListener("input", function () { apply(true); });
+  clearBtn.addEventListener("click", function () {
+    q.value = "";
+    [].forEach.call(document.querySelectorAll(".chiprow"), function (row, i) { select(row, i === 0 ? "cat" : "muscle", ""); });
+    apply(true); q.focus();
+  });
+  // Shared links keep their filters: ?q=…&type=…&muscle=…
+  var params = new URLSearchParams(location.search), rows = document.querySelectorAll(".chiprow");
+  if (params.get("q")) q.value = params.get("q");
+  if (params.get("type")) select(rows[0], "cat", params.get("type"));
+  if (params.get("muscle")) select(rows[1], "muscle", params.get("muscle"));
+  // A chip picked by the link may sit past the edge of its scrolling row.
+  [].forEach.call(rows, function (row) {
+    var on = row.querySelector('button[aria-pressed="true"]');
+    if (on && on.offsetLeft + on.offsetWidth > row.clientWidth) row.scrollLeft = on.offsetLeft - 60;
+  });
+  apply(false);
+})();
+    </script>"""
+
     def section(code, category):
         items = [m for m in CATALOG if m["category"] == category]
         if not items:
             return ""
-        return f"""    <section class="m-sec" id="{category}">
+        return f"""    <section class="m-sec" id="{category}" data-group="{category}">
       <h2>{esc(CATEGORY_LABEL[category][code])}</h2>
       <div class="cards">
 {chr(10).join(card(code, m["slug"]) for m in items)}
@@ -365,8 +476,10 @@ def make(ctx):
       <h1>{esc(u["index_h1a"])} <span class="red">{esc(u["index_h1b"])}</span></h1>
       <p class="lead" style="margin:0">{esc(u["index_lead"])}</p>
     </div>
+{finder(code)}
 {chr(10).join(section(code, cat) for cat in CATEGORY_ORDER)}
-{cta(code, None)}"""
+{cta(code, None)}
+{finder_script(code)}"""
         url = page_url(code)
         jsonld = {"@context": "https://schema.org", "@graph": [
             {"@type": "CollectionPage", "name": u["index_title"], "description": u["index_description"],
