@@ -4,13 +4,13 @@ machines_data.json (run after the app's exercises change):
 
     python3 export_machines.py ../../GymSensei/GymSensei/Resources
 
-For each machine in machines_copy.MACHINES: its names in every language,
+For each machine in machines_copy.MACHINES and AUTO_IDS: its names in every language,
 the main exercise (the app's poster exercise) with its steps and muscles,
 and up to six more exercises done on it.
 """
 import json, sys
 from pathlib import Path
-from machines_copy import MACHINES
+from machines_copy import MACHINES, AUTO_IDS
 
 SRC = Path(sys.argv[1] if len(sys.argv) > 1 else "../../GymSensei/GymSensei/Resources")
 LANGS = ["en", "es", "de", "fr", "uk"]
@@ -42,11 +42,18 @@ def exercise(slug):
 
 
 data = {}
-for m in MACHINES:
-    eq = tax[m["id"]]
+for mid in [m["id"] for m in MACHINES] + AUTO_IDS:
+    eq = tax[mid]
     main = eq["poster"]
     others = [s for s in eq["movekit"] + eq["movekit_fallback"] if s != main and s in exercises][:6]
-    data[m["id"]] = {
+    all_slugs = [x for x in eq["movekit"] + eq["movekit_fallback"] if x in exercises]
+    muscles = []
+    for x in all_slugs:
+        for mu in exercises[x]["primaryMuscles"]:
+            if mu not in muscles: muscles.append(mu)
+    data[mid] = {
+        "category": eq["category"],
+        "muscles": muscles,
         "name": names(eq["name"], eq.get("i18n")),
         "main": exercise(main),
         "more": [{"slug": s, "name": exercise(s)["name"]} for s in others],

@@ -249,3 +249,76 @@ NAMES = {
     "rear-delt-fly": dict(en="Rear Delt Fly Machine", de="Reverse Butterfly", es="Pec deck inverso", fr="Oiseau à la machine", uk="Зворотний пек-дек"),
     "t-bar-row": dict(en="T-Bar Row Machine", de="T-Bar-Rudern", es="Remo en T", fr="T-bar row", uk="Тяга Т-грифа"),
 }
+
+# ---------------------------------------------------------------------------
+# The rest of the catalogue: pages built from the app's data with a short
+# template intro (name, kind of equipment, main muscles). Hand-written ones
+# above take precedence. Order = order on the index within each category.
+AUTO_IDS = [
+    # machines (weight stack)
+    "machine_incline_chest_press", "machine_lateral_raise", "machine_triceps_extension",
+    "machine_dip", "machine_torso_rotation", "machine_back_extension_45",
+    "machine_back_extension_seated", "machine_standing_leg_curl", "machine_leg_press_seated",
+    "machine_glute_kickback", "machine_standing_calf", "machine_multi_hip",
+    # plate-loaded
+    "pendulum_squat", "belt_squat", "plate_loaded_row", "plate_loaded_chest_press",
+    "plate_loaded_shoulder_press", "plate_loaded_pulldown", "glute_drive", "viking_press", "landmine",
+    # cables
+    "cable_column", "cable_lat_pulldown_station", "cable_seated_row_station",
+    "cable_pushdown_station", "cable_face_pull", "cable_curl",
+    # free weights
+    "dumbbells", "barbell", "ez_bar", "trap_bar", "fixed_barbells", "kettlebells", "plates",
+    # benches and racks
+    "flat_bench", "adjustable_bench", "decline_bench", "olympic_bench_station",
+    "power_rack", "half_rack", "preacher_bench",
+    # bodyweight
+    "pullup_bar", "dip_station", "power_tower", "ghd", "ab_bench", "plyo_box", "trx", "rings",
+    # cardio
+    "treadmill", "elliptical", "upright_bike", "recumbent_bike", "spin_bike", "rower",
+    "stair_climber", "ski_erg", "air_bike", "curved_treadmill", "ube",
+    # functional
+    "bands", "battle_ropes", "sled", "medicine_ball", "slam_ball", "wall_ball",
+    "stability_ball", "bosu", "ab_wheel", "foam_roller", "jump_rope", "sandbag",
+]
+
+MUSCLES.update({
+    "Lower Back": dict(en="Lower back", de="Unterer Rücken", es="Zona lumbar", fr="Bas du dos", uk="Поперек"),
+    "Neck": dict(en="Neck", de="Nacken", es="Cuello", fr="Cou", uk="Шия"),
+    "Obliques": dict(en="Obliques", de="Seitliche Bauchmuskeln", es="Oblicuos", fr="Obliques", uk="Косі мʼязи живота"),
+    "Tibialis": dict(en="Shins", de="Schienbeinmuskel", es="Tibial", fr="Tibial", uk="Гомілковий мʼяз"),
+})
+
+CATEGORY_LABEL = {
+    "machine_pin": dict(en="Machines", de="Geräte", es="Máquinas", fr="Machines", uk="Тренажери"),
+    "machine_plate": dict(en="Plate-loaded", de="Plate-Loaded", es="Carga de discos", fr="À charge de disques", uk="Тренажери з дисками"),
+    "cable": dict(en="Cables", de="Kabelzüge", es="Poleas", fr="Poulies", uk="Блочні тренажери"),
+    "free_weights": dict(en="Free weights", de="Freie Gewichte", es="Peso libre", fr="Poids libres", uk="Вільна вага"),
+    "benches_racks": dict(en="Benches & racks", de="Bänke & Racks", es="Bancos y racks", fr="Bancs et racks", uk="Лавки та стійки"),
+    "bodyweight_station": dict(en="Bodyweight", de="Körpergewicht", es="Peso corporal", fr="Poids du corps", uk="Власна вага"),
+    "cardio": dict(en="Cardio", de="Cardio", es="Cardio", fr="Cardio", uk="Кардіо"),
+    "functional": dict(en="Functional", de="Funktionell", es="Funcional", fr="Fonctionnel", uk="Функціональний тренінг"),
+}
+
+# "{name}: {phrase} that mainly trains {muscles}." Colon form, so no article
+# or gender agreement with the name is needed in any language.
+CATEGORY_PHRASE = {
+    "machine_pin": dict(en="a weight-stack machine", de="ein Gerät mit Gewichtsblock", es="una máquina con pila de pesas", fr="une machine à charge guidée", uk="тренажер зі стеком ваги"),
+    "machine_plate": dict(en="a plate-loaded machine", de="ein Gerät für Hantelscheiben", es="una máquina de carga con discos", fr="une machine à disques", uk="тренажер із дисками"),
+    "cable": dict(en="a cable station", de="ein Kabelzuggerät", es="una estación de poleas", fr="une station à poulie", uk="блочний тренажер"),
+    "free_weights": dict(en="free-weight equipment", de="ein freies Gewicht", es="un peso libre", fr="un poids libre", uk="вільна вага"),
+    "benches_racks": dict(en="a bench or rack for free-weight training", de="ein Trainingsgerät für freie Gewichte", es="un banco o rack para peso libre", fr="un banc ou rack pour les poids libres", uk="лавка чи стійка для вільної ваги"),
+    "bodyweight_station": dict(en="a bodyweight station", de="ein Gerät für Übungen mit dem eigenen Körpergewicht", es="una estación de peso corporal", fr="une station au poids du corps", uk="станція для вправ із власною вагою"),
+    "cardio": dict(en="a cardio machine", de="ein Cardiogerät", es="una máquina de cardio", fr="une machine de cardio", uk="кардіотренажер"),
+    "functional": dict(en="a functional training tool", de="ein Gerät fürs funktionelle Training", es="un accesorio de entrenamiento funcional", fr="un accessoire d'entraînement fonctionnel", uk="інвентар для функціонального тренування"),
+}
+
+AUTO_INTRO = dict(
+    en="{name}: {phrase}. Main muscles: {muscles}. Below: how to set it up, the technique step by step and more exercises to try.",
+    de="{name}: {phrase}. Hauptmuskeln: {muscles}. Unten findest du die Einstellung, die Technik Schritt für Schritt und weitere Übungen.",
+    es="{name}: {phrase}. Músculos principales: {muscles}. Abajo tienes el ajuste, la técnica paso a paso y más ejercicios para probar.",
+    fr="{name} : {phrase}. Muscles principaux : {muscles}. Ci-dessous : les réglages, la technique étape par étape et d'autres exercices à essayer.",
+    uk="{name} — {phrase}. Основні мʼязи: {muscles}. Нижче — налаштування, техніка крок за кроком і ще вправи.",
+)
+AND = dict(en="and", de="und", es="y", fr="et", uk="і")
+# After the first, muscle names are lowercase in running text (not in German).
+LOWER_IN_TEXT = {"en", "es", "fr", "uk"}

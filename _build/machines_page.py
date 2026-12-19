@@ -5,12 +5,66 @@ App content (names, steps, muscles): machines_data.json, made by export_machines
 """
 import json
 from pathlib import Path
-from machines_copy import MACHINES, MUSCLES, NAMES, UI
+import re
+from machines_copy import (MACHINES, MUSCLES, NAMES, UI, AUTO_IDS, CATEGORY_LABEL,
+                           CATEGORY_PHRASE, AUTO_INTRO, AND, LOWER_IN_TEXT)
 
 MEDIA = "https://pub-3447d4dd2f624b1b9edc3070fd781b52.r2.dev"
 DATA = json.loads(Path(__file__).with_name("machines_data.json").read_text())
-BY_SLUG = {m["slug"]: m for m in MACHINES}
-UPDATED = "2026-12-16"
+UPDATED = "2026-12-19"
+LANG_CODES = ["en", "de", "es", "fr", "uk"]
+CATEGORY_ORDER = ["machine_pin", "machine_plate", "cable", "free_weights", "benches_racks",
+                  "bodyweight_station", "cardio", "functional"]
+
+
+def _plain(name):
+    """'Iso-Lateral Row (plate-loaded)' -> 'Iso-Lateral Row'."""
+    return re.sub(r"\s*\([^)]*\)", "", name).strip()
+
+
+def _slugify(name):
+    return re.sub(r"[^a-z0-9]+", "-", _plain(name).lower()).strip("-")
+
+
+def _muscle_text(raw, code):
+    names = [MUSCLES[m][code] if m in MUSCLES else m for m in raw[:3]]
+    if code in LOWER_IN_TEXT:
+        names = names[:1] + [n[:1].lower() + n[1:] for n in names[1:]]
+    if len(names) <= 1:
+        return "".join(names)
+    return ", ".join(names[:-1]) + f" {AND[code]} " + names[-1]
+
+
+def _catalog():
+    """Hand-written machines first, then the rest from the app's data."""
+    items = []
+    for m in MACHINES:
+        items.append(dict(m, names=NAMES[m["slug"]], category=DATA[m["id"]]["category"]))
+    taken = {m["slug"] for m in items}
+    for mid in AUTO_IDS:
+        d = DATA[mid]
+        slug = _slugify(d["name"]["en"])
+        if slug in taken:
+            slug = mid.replace("_", "-")
+        taken.add(slug)
+        names = {c: _plain(d["name"][c]) for c in LANG_CODES}
+        intro = {c: AUTO_INTRO[c].format(name=names[c], phrase=CATEGORY_PHRASE[d["category"]][c],
+                                          muscles=_muscle_text(d["muscles"] or d["main"]["primary"], c))
+                 for c in LANG_CODES}
+        items.append(dict(id=mid, slug=slug, names=names, intro=intro, category=d["category"], similar=[]))
+    # Auto pages: the next three in the same category as similar machines.
+    for item in items:
+        if item["similar"]:
+            continue
+        group = [x for x in items if x["category"] == item["category"]]
+        i = group.index(item)
+        item["similar"] = [group[(i + k) % len(group)]["slug"] for k in (1, 2, 3)
+                           if group[(i + k) % len(group)] is not item][:3]
+    return items
+
+
+CATALOG = _catalog()
+BY_SLUG = {m["slug"]: m for m in CATALOG}
 
 CSS = """
     /* Machine pages */
@@ -160,7 +214,7 @@ def make(ctx):
         return f"{APP}?pt=&ct=web_{slug or 'machines'}_{code}"
 
     def name(slug, code):
-        return NAMES[slug][code]
+        return BY_SLUG[slug]["names"][code]
 
     def muscles(code, ms):
         return [MUSCLES[m][code] if m in MUSCLES else m for m in ms]
@@ -221,6 +275,12 @@ def make(ctx):
         prim = muscles(code, ex["primary"])
         sec = muscles(code, [x for x in ex["secondary"] if x not in ex["primary"]])
         video, poster = f"{MEDIA}/videos/{ex['slug']}.mp4", f"{MEDIA}/posters/{ex['slug']}.jpg"
+        # Generated guides (gen-*) have no footage: show the picture instead.
+        has_video = not ex["slug"].startswith("gen-")
+        media_html = (f'''<video autoplay muted loop playsinline preload="metadata" poster="{poster}" width="640" height="360" aria-label="{esc(u["video_label"].format(exercise=ex_name))}">
+            <source src="{video}" type="video/mp4">
+          </video>''' if has_video else
+                      f'<img src="{poster}" alt="{esc(nm)}" width="640" height="360">')
         title = u["title"].format(name=nm)
         description = u["description"].format(name=nm)
         chips = lambda xs, cls: f'<ul class="chips {cls}">' + "".join(f"<li>{esc(x)}</li>" for x in xs) + "</ul>"
@@ -248,9 +308,7 @@ def make(ctx):
           <div class="m-cta"><a class="btn" href="{app_link(code, slug)}">{esc(u["cta_btn"])}</a></div>
         </div>
         <div class="media">
-          <video autoplay muted loop playsinline preload="metadata" poster="{poster}" width="640" height="360" aria-label="{esc(u["video_label"].format(exercise=ex_name))}">
-            <source src="{video}" type="video/mp4">
-          </video>
+          {media_html}
         </div>
       </div>
 
@@ -283,7 +341,20 @@ def make(ctx):
         ]}
         if jsonld["@graph"][0]["totalTime"] is None:
             del jsonld["@graph"][0]["totalTime"]
+        if not has_video:
+            del jsonld["@graph"][0]["video"]
         return shell(code, slug, title, description, poster, "article", jsonld, body)
+
+    def section(code, category):
+        items = [m for m in CATALOG if m["category"] == category]
+        if not items:
+            return ""
+        return f"""    <section class="m-sec" id="{category}">
+      <h2>{esc(CATEGORY_LABEL[category][code])}</h2>
+      <div class="cards">
+{chr(10).join(card(code, m["slug"]) for m in items)}
+      </div>
+    </section>"""
 
     def index(code):
         u = UI[code]
@@ -294,9 +365,7 @@ def make(ctx):
       <h1>{esc(u["index_h1a"])} <span class="red">{esc(u["index_h1b"])}</span></h1>
       <p class="lead" style="margin:0">{esc(u["index_lead"])}</p>
     </div>
-    <div class="cards">
-{chr(10).join(card(code, m["slug"]) for m in MACHINES)}
-    </div>
+{chr(10).join(section(code, cat) for cat in CATEGORY_ORDER)}
 {cta(code, None)}"""
         url = page_url(code)
         jsonld = {"@context": "https://schema.org", "@graph": [
@@ -304,7 +373,7 @@ def make(ctx):
              "url": url, "inLanguage": code,
              "mainEntity": {"@type": "ItemList", "itemListElement": [
                  {"@type": "ListItem", "position": i + 1, "name": name(m["slug"], code), "url": page_url(code, m["slug"])}
-                 for i, m in enumerate(MACHINES)]}},
+                 for i, m in enumerate(CATALOG)]}},
             breadcrumb_ld(code, [(home_name, BASE + path(code)), (u["nav"], url)]),
         ]}
         return shell(code, None, u["index_title"], u["index_description"], f"{BASE}/og.png", "website", jsonld, body)
@@ -316,14 +385,14 @@ def make(ctx):
             base.mkdir(parents=True, exist_ok=True)
             (base / "index.html").write_text(index(code))
             written.append(base / "index.html")
-            for m in MACHINES:
+            for m in CATALOG:
                 (base / f"{m['slug']}.html").write_text(machine(code, m))
                 written.append(base / f"{m['slug']}.html")
         return written
 
     def sitemap_urls():
         out = []
-        for slug in [None] + [m["slug"] for m in MACHINES]:
+        for slug in [None] + [m["slug"] for m in CATALOG]:
             a = "\n".join(f'    <xhtml:link rel="alternate" hreflang="{c}" href="{page_url(c, slug)}"/>' for c in LANGS)
             a += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{page_url("en", slug)}"/>'
             for c in LANGS:
