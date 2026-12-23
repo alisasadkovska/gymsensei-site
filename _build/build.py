@@ -109,7 +109,7 @@ $header
           <h2>$how_h2a $how_h2b</h2>
           <p>$how_sub</p>
         </div>
-        <div class="panels">
+        <div class="panels swipe">
 $panels
         </div>
         <div class="facts4">
@@ -121,7 +121,7 @@ $features
     <section id="machines">
       <div class="wrap">
         <div class="head row"><h2>$pop</h2><a class="more" href="$machines_url">$pop_all</a></div>
-        <div class="cards">
+        <div class="cards swipe">
 $popular
         </div>
         $hubs
