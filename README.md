@@ -1,6 +1,14 @@
 # GymSensei site — support, privacy and landing page
 
-Three static pages, no build step, styled to match the app.
+Static pages generated in five languages. Don't edit the .html files: change the
+sources and run `python3 _build/build.py .`
+
+- `_build/style.css` the design (written to `assets/site.css`)
+- `_build/strings.py`, `_build/home_copy.py` home page text
+- `_build/seo_copy.py` search titles, descriptions and muscle pages
+- `_build/machines_copy.py`, `_build/intros_en.py` machine page text
+- `_build/export_machines.py` refreshes exercises from the app
+- `assets/shots/` App Store screenshots (`-en`, `-es`)
 
 ```
 index.html     landing page   → Marketing URL (optional)

@@ -15,91 +15,42 @@
 <link rel="alternate" hreflang="uk" href="https://gymsensei.fitness/uk/privacy">
 <link rel="alternate" hreflang="x-default" href="https://gymsensei.fitness/privacy">
 <link rel="icon" href="/favicon.png" type="image/png">
-<script defer src="/assets/stats.js"></script>
+<script>if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add("android")</script>
+  <script defer src="/assets/stats.js"></script>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-  :root{--bg:#0A0A0B;--surface:#161618;--stroke:#2A2A2E;--accent:#E6392E;
-        --accent-hi:#FF5A4C;--text:#F2F2F4;--dim:#96969E}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);color:var(--text);
-    font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    line-height:1.65;-webkit-font-smoothing:antialiased}
-  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-    background:radial-gradient(60rem 40rem at 85% 0%, rgba(104,34,28,.45), transparent 70%)}
-  .wrap{max-width:46rem;margin:0 auto;padding:0 1.5rem}
-  header{padding:1.75rem 0;border-bottom:1px solid var(--stroke)}
-  .bar{display:flex;align-items:center;gap:.75rem}
-  .brand{font-weight:700;font-size:1.05rem;text-decoration:none;color:var(--text)}
-  nav{margin-left:auto;display:flex;gap:1.4rem;font-size:.92rem}
-  nav a{color:var(--dim);text-decoration:none}
-  nav a:hover{color:var(--text)}
-  h1{font-size:clamp(1.9rem,5vw,2.6rem);font-weight:800;letter-spacing:-.025em;
-    margin:3rem 0 .5rem}
-  .updated{color:var(--dim);font-size:.9rem;margin-bottom:2.5rem}
-  h2{font-size:1.15rem;font-weight:600;margin:2.5rem 0 .6rem}
-  h3{font-size:1rem;font-weight:600;margin:1.5rem 0 .4rem}
-  p,li{color:var(--dim)}
-  p{margin-bottom:.9rem}
-  ul{margin:0 0 1rem 1.25rem}
-  li{margin-bottom:.45rem}
-  a{color:var(--accent-hi)}
-  strong{color:var(--text);font-weight:600}
-  table{width:100%;border-collapse:collapse;margin:1rem 0 1.5rem;font-size:.93rem}
-  th,td{text-align:left;padding:.7rem .8rem;border-bottom:1px solid var(--stroke);
-    vertical-align:top}
-  th{color:var(--text);font-weight:600}
-  td{color:var(--dim)}
-  .box{background:var(--surface);border:1px solid var(--stroke);border-radius:1rem;
-    padding:1.4rem;margin:2rem 0}
-  .box p:last-child{margin-bottom:0}
-  footer{border-top:1px solid var(--stroke);margin-top:4rem;padding:2rem 0 3rem;
-    color:var(--dim);font-size:.9rem;display:flex;gap:1.4rem;flex-wrap:wrap}
-  footer a{color:var(--dim);text-decoration:none}
-  footer a:hover{color:var(--text)}
-
-  .lang{position:relative}
-  .lang summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.35rem;
-    color:var(--dim);font-size:.88rem;padding:.2rem .65rem;border:1px solid var(--stroke);border-radius:999px}
-  .lang summary::-webkit-details-marker{display:none}
-  .lang summary svg{width:15px;height:15px}
-  .lang[open] summary,.lang summary:hover{color:var(--text)}
-  .lang ul{position:absolute;right:0;top:calc(100% + .5rem);z-index:10;list-style:none;margin:0;padding:.35rem;
-    min-width:10.5rem;background:var(--surface);border:1px solid var(--stroke);border-radius:.85rem;
-    box-shadow:0 16px 40px -12px rgba(0,0,0,.5)}
-  .lang li{margin:0}
-  .lang li a{display:block;padding:.45rem .75rem;border-radius:.55rem;color:var(--text);text-decoration:none;font-size:.92rem}
-  .lang li a:hover{background:var(--stroke)}
-  .lang li a[aria-current]{color:var(--accent-hi);font-weight:600}
-  nav{align-items:center}
-  @media (max-width:520px){nav{gap:.9rem}}
-  @media (max-width:380px){nav{gap:.6rem}nav a,.lang summary{font-size:.84rem}.lang summary{padding:.2rem .5rem}}
-  .table-scroll{overflow-x:auto}
-</style>
+<link rel="stylesheet" href="/assets/site.css?v=6a8a16f3">
 </head>
 <body>
-
-<header><div class="wrap bar">
-  <a class="brand" href="/fr/">GymSensei</a>
-  <nav>
-    <a href="/fr/support">Assistance</a>
-    <a href="/fr/privacy">Confidentialité</a>
-    <details class="lang">
-      <summary aria-label="Langue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg> FR</summary>
-      <ul>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="/fr/">
+        <picture>
+          <source srcset="/assets/mark-light.png" media="(prefers-color-scheme: light)">
+          <img src="/assets/mark-dark.png" alt="" width="32" height="32">
+        </picture>
+        GymSensei
+      </a>
+      <nav>
+        <a href="/fr/machines/">Machines</a>
+        <a class="hide-sm" href="/fr/#how">Comment ça marche</a>
+        <a class="hide-sm" href="/fr/support">Assistance</a>
+      </nav>
+      <details class="lang">
+        <summary aria-label="Langue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg> FR</summary>
+        <ul>
       <li><a href="/privacy" hreflang="en" lang="en">English</a></li>
       <li><a href="/es/privacy" hreflang="es" lang="es">Español</a></li>
       <li><a href="/de/privacy" hreflang="de" lang="de">Deutsch</a></li>
       <li><a href="/fr/privacy" hreflang="fr" lang="fr" aria-current="page">Français</a></li>
       <li><a href="/uk/privacy" hreflang="uk" lang="uk">Українська</a></li>
-      </ul>
-    </details>
-  </nav>
-</div></header>
+        </ul>
+      </details>
+      <a class="btn sm b-ios" href="https://apps.apple.com/app/id6793186992">Télécharger</a>
+      <a class="btn sm b-web" href="/app/?lang=fr#/scan">App web</a>
+    </div>
+  </header>
 
-<main class="wrap">
+  <main class="wrap"><div class="legal">
   <h1>Politique de confidentialité</h1>
   <p class="updated">Dernière mise à jour&nbsp;: 23&nbsp;décembre 2026<br>
      Ceci est une traduction. En cas de divergence, la
@@ -407,14 +358,20 @@
     <p><strong>Contact</strong></p>
     <p><a href="mailto:alisasadkovska@gmail.com">alisasadkovska@gmail.com</a></p>
   </div>
-</main>
+  </div></main>
 
-<footer class="wrap">
-  <a href="https://apps.apple.com/app/id6793186992">App Store</a>
-  <a href="/fr/">Accueil</a>
-  <a href="/fr/machines/">Machines</a>
-  <a href="/fr/support">Assistance</a>
-  <a href="mailto:alisasadkovska@gmail.com">alisasadkovska@gmail.com</a>
-</footer>
+  <footer>
+    <div class="wrap">
+      <div class="links">
+        <a href="https://apps.apple.com/app/id6793186992">App Store</a>
+        <a href="/app/?lang=fr#/scan">App web</a>
+        <a href="/fr/machines/">Machines</a>
+        <a href="/fr/support">Assistance</a>
+        <a href="/fr/privacy">Confidentialité</a>
+        <a href="mailto:alisasadkovska@gmail.com">Contact</a>
+      </div>
+      <div>© 2026 GymSensei · Conçu en Ukraine</div>
+    </div>
+  </footer>
 </body>
 </html>

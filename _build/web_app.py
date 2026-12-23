@@ -26,18 +26,6 @@ WEB = {
                device="iPhone з iOS 17.6 або новішою, або вебверсія в будь-якому сучасному браузері."),
 }
 
-CSS = """
-    /* App Store + web app buttons; Android puts the web app first */
-    .btns { display: flex; flex-wrap: wrap; gap: 12px; }
-    .cta .btns { justify-content: center; }
-    .btn.b-web, .android .btn.b-ios { background: var(--surface-high); color: var(--text); box-shadow: none; border: 1px solid var(--stroke); }
-    .btn.b-web:hover, .android .btn.b-ios:hover { background: var(--stroke); }
-    .android .btn.b-web { background: var(--accent); color: #fff; border-color: transparent; order: -1; }
-    .android .btn.b-web:hover { background: var(--accent-pressed); }
-    @media (max-width: 860px) { .wrap.hero { padding-left: 20px; padding-right: 20px; } }
-    @media (max-width: 520px) { .btns .btn { width: 100%; justify-content: center; } }
-  </style>"""
-
 SCRIPT = '<script>if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add("android")</script>\n  <script defer src="/assets/stats.js"></script>'
 
 

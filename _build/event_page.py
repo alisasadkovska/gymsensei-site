@@ -7,7 +7,8 @@ otherwise Safari shows this page, whose smart banner opens or installs it.
 import json
 from pathlib import Path
 import web_app
-from machines_page import PAGE, CSS, UI as MUI
+import layout
+from machines_page import PAGE, UI as MUI
 
 SLUG = "new-year"
 UPDATED = "2026-12-16"
@@ -85,20 +86,9 @@ COPY = {
     btn="Долучитися до челенджу", alt="Маскот GymSensei святкує Новий рік"),
 }
 
-EXTRA_CSS = """
-    .ny-hero { text-align: center; padding: 24px 0 8px; }
-    .ny-hero img { width: 220px; height: 220px; margin: 0 auto 8px; }
-    .ny-hero .lead { margin: 0 auto 26px; }
-    .rules { list-style: none; margin: 0 auto; padding: 0; max-width: 640px; display: grid; gap: 10px; }
-    .rules li { display: flex; gap: 12px; align-items: flex-start; background: var(--surface); border: 1px solid var(--stroke); border-radius: var(--radius); padding: 14px 16px; }
-    .rules li::before { content: "✓"; color: var(--success); font-weight: 800; }
-    @media (max-width: 520px) { .ny-hero img { width: 170px; height: 170px; } }
-  </style>"""
-
-
 def make(ctx):
     T, LANGS, BASE, APP, esc, path = (ctx[k] for k in ("T", "LANGS", "BASE", "APP", "esc", "path"))
-    style = ctx["STYLE"].replace("\n  </style>", CSS.replace("\n  </style>", EXTRA_CSS), 1)
+    style = ctx["STYLE"]
 
     def page_path(code):
         return f"{path(code)}{SLUG}"
@@ -132,14 +122,14 @@ def make(ctx):
     </div>
 
     <section>
-      <div class="section-head"><h2>{esc(c['how_h'])}</h2></div>
+      <div class="head"><h2>{esc(c['how_h'])}</h2></div>
       <div class="steps">
 {steps}
       </div>
     </section>
 
     <section class="m-sec">
-      <div class="section-head"><h2>{esc(c['rules_h'])}</h2></div>
+      <div class="head"><h2>{esc(c['rules_h'])}</h2></div>
       <ul class="rules">
 {rules}
       </ul>
@@ -147,10 +137,12 @@ def make(ctx):
 
     <section class="m-sec">
       <div class="cta">
-        <img class="app-icon" src="/assets/icon-256.png" alt="GymSensei" width="96" height="96" loading="lazy">
-        <h2>{esc(c['cta_h'])}</h2>
-        <p class="lead" style="margin:0 auto 26px">{esc(c['cta_p'])}</p>
-        <a class="btn" href="{app}">{esc(c['btn'])}</a>
+        <div>
+          <h2>{esc(c['cta_h'])}</h2>
+          <p class="lead">{esc(c['cta_p'])}</p>
+          <a class="btn" href="{app}">{esc(c['btn'])}</a>
+        </div>
+        <img class="app-icon" src="/assets/icon-512.png" alt="" width="168" height="168" loading="lazy">
       </div>
     </section>"""
         alt = "\n".join(f'  <link rel="alternate" hreflang="{x}" href="{page_url(x)}">' for x in LANGS)
@@ -171,14 +163,14 @@ def make(ctx):
                   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "url": APP,
                              "availability": "https://schema.org/InStock"}}
         html = PAGE.format(
-            web_script=web_app.SCRIPT, web_url=web_app.link(code), web_nav=esc(web_app.WEB[code]["nav"]),
+            web_script=web_app.SCRIPT,
             lang=code, title=esc(c["title"]), description=esc(c["description"]), url=page_url(code),
             alternates=alt, og_alternates=og_alt, og_locale=t["og_locale"], og_type="website",
             image=f"{BASE}/og.png", media=BASE, jsonld="  " + json.dumps(jsonld, ensure_ascii=False, indent=2).replace("\n", "\n  "),
-            style=style, home=path(code), machines=f"{path(code)}machines/", nav=esc(u["nav"]),
-            nav_support=esc(t["nav_support"]), lang_label=esc(t["lang_label"]), code_upper=code.upper(),
-            lang_menu=menu, body=body, app=APP, f_support=esc(t["f_support"]),
-            f_privacy=esc(t["f_privacy"]), f_contact=esc(t["f_contact"]), made=esc(t["made"]))
+            style=style, body=body,
+            header=layout.header(code, path(code), f"{path(code)}machines/", u["nav"], t["nav_how"], t["nav_support"],
+                                 app, t["lang_label"], menu, esc),
+            footer=layout.footer(code, path(code), f"{path(code)}machines/", u["nav"], app, t, esc))
         # Safari's banner shows "Open" when the app is installed and hands it this URL.
         return html.replace('content="app-id=6793186992"',
                             f'content="app-id=6793186992, app-argument={page_url(code)}"', 1)
