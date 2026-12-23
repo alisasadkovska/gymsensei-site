@@ -1,4 +1,5 @@
 import { createRoot } from "react-dom/client";
+import "./install.js";
 import App from "./App.jsx";
 import "./styles.css";
 

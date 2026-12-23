@@ -6,6 +6,7 @@ import { signOut, deleteAccount, writeUnits } from "../firebase.js";
 import { APP_STORE_URL, PAYMENTS_ENABLED, SITE_URL } from "../config.js";
 import { portalURL } from "../paddle.js";
 import { Icon, Sheet } from "../ui.jsx";
+import { Install } from "./Install.jsx";
 
 export default function AccountScreen() {
   const { t, user, userDoc, isPro, openPaywall, scansLeft, requireSignIn, choice, setLanguage, lang, unit } = useApp();
@@ -87,6 +88,11 @@ export default function AccountScreen() {
                 </select>
               </label>
             )}
+            <Install>{(open) => (
+              <button className="setting" style={{ width: "100%", textAlign: "left" }} onClick={open}>
+                <Icon name="plusCircle" /><span className="label">{t("web.install.title")}</span><Icon name="chevron" size={16} className="chev" />
+              </button>
+            )}</Install>
             <a className="setting" href={APP_STORE_URL} target="_blank" rel="noopener" style={{ color: "inherit" }}>
               <Icon name="phone" /><span className="label">{t("web.app.iphone")}</span><Icon name="chevron" size={16} className="chev" />
             </a>

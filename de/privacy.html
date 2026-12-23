@@ -15,6 +15,7 @@
 <link rel="alternate" hreflang="uk" href="https://gymsensei.fitness/uk/privacy">
 <link rel="alternate" hreflang="x-default" href="https://gymsensei.fitness/privacy">
 <link rel="icon" href="/favicon.png" type="image/png">
+<script defer src="/assets/stats.js"></script>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -293,7 +294,7 @@
      trennen oder gespeicherte Trainings entfernen: Tippe auf dein Profilbild
      und dann auf Apps → GymSensei.</p>
 
-  <h2>Die Web-Version</h2>
+  <h2>Website und Web-Version</h2>
 
   <p>Die Web-Version unter gymsensei.fitness/app hat ein eigenes Konto, getrennt von der iPhone-App. Geräte ansehen kannst du ohne Anmeldung; zum Scannen und zum Speichern von Workouts brauchst du ein Konto.</p>
 
@@ -302,6 +303,7 @@
     <li>Deine Favoriten, Workouts, Einheiten, dein Körpergewicht, falls du es eingibst, ein täglicher Scan-Zähler und das Textergebnis deines letzten Scans liegen in Cloud Firestore.</li>
     <li>Fotos werden wie oben beschrieben behandelt: zur Analyse gesendet, dann verworfen.</li>
     <li>Dein Browser speichert deine Anmeldung, die Sprache, Einstellungen und das laufende Workout. Es gibt keine Werbe- oder Analyse-Cookies.</li>
+    <li>Besuche der Website und der Web-Version zählen wir mit Cloudflare Web Analytics. Erfasst werden die Seite, die Website, von der du kommst, dein Land, Browser und Gerätetyp sowie die Ladezeit. Es werden keine Cookies gesetzt, und nichts wird mit deinem Konto verknüpft.</li>
     <li>Um alles zu löschen, gehe in der Web-Version zu Konto → Konto löschen.</li>
   </ul>
 
@@ -312,7 +314,7 @@
     <li><strong>OpenRouter</strong> und <strong>Google Gemini</strong> –
         Bildanalyse und Antworten von Frag Sensei, wie oben beschrieben.
         <a href="https://openrouter.ai/privacy">OpenRouter-Datenschutz</a></li>
-    <li><strong>Cloudflare (R2)</strong> – liefert die Übungsvideos und -bilder
+    <li><strong>Cloudflare (R2, Web Analytics)</strong> – liefert die Übungsvideos und -bilder
         aus. Standard-Serverprotokolle können deine IP-Adresse erfassen.
         <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare-Datenschutz</a></li>
     <li><strong>Apple</strong> – wickelt alle Zahlungen ab. Wir sehen deine

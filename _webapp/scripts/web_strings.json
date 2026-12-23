@@ -446,5 +446,75 @@
   "es": "Ver máquinas",
   "fr": "Voir les machines",
   "uk": "Переглянути тренажери"
+ },
+ "web.install.title": {
+  "en": "Add to Home Screen",
+  "de": "Zum Home-Bildschirm",
+  "es": "Añadir a pantalla de inicio",
+  "fr": "Ajouter à l’écran d’accueil",
+  "uk": "Додати на головний екран"
+ },
+ "web.install.subtitle": {
+  "en": "Open GymSensei like an app next time",
+  "de": "Öffne GymSensei nächstes Mal wie eine App",
+  "es": "La próxima vez, abre GymSensei como una app",
+  "fr": "Ouvrez GymSensei comme une app la prochaine fois",
+  "uk": "Наступного разу відкривай GymSensei як застосунок"
+ },
+ "web.install.ios.1": {
+  "en": "Tap the Share button in your browser. If you don’t see it, open the ••• menu.",
+  "de": "Tippe im Browser auf „Teilen“. Falls du es nicht siehst, öffne das Menü •••.",
+  "es": "Toca el botón Compartir del navegador. Si no lo ves, abre el menú •••.",
+  "fr": "Touchez le bouton Partager du navigateur. Si vous ne le voyez pas, ouvrez le menu •••.",
+  "uk": "Натисни «Поділитися» у браузері. Якщо кнопки не видно, відкрий меню •••."
+ },
+ "web.install.ios.2": {
+  "en": "Scroll down and choose “Add to Home Screen”.",
+  "de": "Scrolle nach unten und wähle „Zum Home-Bildschirm“.",
+  "es": "Baja y elige «Añadir a pantalla de inicio».",
+  "fr": "Faites défiler et choisissez « Sur l’écran d’accueil ».",
+  "uk": "Прокрути вниз і вибери «На початковий екран»."
+ },
+ "web.install.ios.3": {
+  "en": "Tap Add. The ghost appears on your Home Screen.",
+  "de": "Tippe auf „Hinzufügen“. Der Geist erscheint auf deinem Home-Bildschirm.",
+  "es": "Toca Añadir. El fantasma aparecerá en tu pantalla de inicio.",
+  "fr": "Touchez Ajouter. Le fantôme apparaît sur votre écran d’accueil.",
+  "uk": "Натисни «Додати». Привид з’явиться на головному екрані."
+ },
+ "web.install.android.1": {
+  "en": "Open the browser menu ⋮.",
+  "de": "Öffne das Browser-Menü ⋮.",
+  "es": "Abre el menú ⋮ del navegador.",
+  "fr": "Ouvrez le menu ⋮ du navigateur.",
+  "uk": "Відкрий меню браузера ⋮."
+ },
+ "web.install.android.2": {
+  "en": "Choose “Add to Home screen” or “Install app”.",
+  "de": "Wähle „Zum Startbildschirm hinzufügen“ oder „App installieren“.",
+  "es": "Elige «Añadir a pantalla de inicio» o «Instalar aplicación».",
+  "fr": "Choisissez « Ajouter à l’écran d’accueil » ou « Installer l’application ».",
+  "uk": "Вибери «Додати на головний екран» або «Встановити застосунок»."
+ },
+ "web.install.android.3": {
+  "en": "Confirm. The ghost appears on your Home screen.",
+  "de": "Bestätige. Der Geist erscheint auf deinem Startbildschirm.",
+  "es": "Confirma. El fantasma aparecerá en tu pantalla de inicio.",
+  "fr": "Confirmez. Le fantôme apparaît sur votre écran d’accueil.",
+  "uk": "Підтвердь. Привид з’явиться на головному екрані."
+ },
+ "web.install.inapp.1": {
+  "en": "Open this page in Safari or Chrome: use the ••• menu, then “Open in browser”.",
+  "de": "Öffne diese Seite in Safari oder Chrome: Menü •••, dann „Im Browser öffnen“.",
+  "es": "Abre esta página en Safari o Chrome: menú ••• y luego «Abrir en el navegador».",
+  "fr": "Ouvrez cette page dans Safari ou Chrome : menu •••, puis « Ouvrir dans le navigateur ».",
+  "uk": "Відкрий цю сторінку в Safari або Chrome: меню •••, далі «Відкрити в браузері»."
+ },
+ "web.install.inapp.2": {
+  "en": "Then tap “Add to Home Screen” here again.",
+  "de": "Tippe dort noch einmal auf „Zum Home-Bildschirm“.",
+  "es": "Después, vuelve a tocar «Añadir a pantalla de inicio».",
+  "fr": "Puis touchez à nouveau « Ajouter à l’écran d’accueil ».",
+  "uk": "Потім знову натисни тут «Додати на головний екран»."
  }
 }

@@ -188,7 +188,7 @@
      entrenamientos guardados en cualquier momento en la app Salud: toca tu
      foto de perfil y luego Apps → GymSensei.</p>
 
-  <h2>La versión web</h2>
+  <h2>El sitio y la versión web</h2>
 
   <p>La versión web en gymsensei.fitness/app tiene su propia cuenta, separada de la app para iPhone. Puedes ver las máquinas sin iniciar sesión; para escanear y registrar entrenamientos necesitas una cuenta.</p>
 
@@ -197,6 +197,7 @@
     <li>Tus favoritos, entrenamientos, unidades, tu peso corporal si lo introduces, un contador diario de escaneos y el resultado en texto de tu último escaneo se guardan en Cloud Firestore.</li>
     <li>Las fotos se tratan como se describe arriba: se envían para su análisis y luego se descartan.</li>
     <li>Tu navegador guarda tu sesión, el idioma, los ajustes y el entrenamiento en curso. No hay cookies de publicidad ni de analítica.</li>
+    <li>Contamos las visitas al sitio web y a la versión web con Cloudflare Web Analytics. Registra la página, el sitio del que vienes, tu país, navegador y tipo de dispositivo, y la velocidad de carga. No usa cookies ni se vincula a tu cuenta.</li>
     <li>Para borrarlo todo, ve a Cuenta → Eliminar cuenta en la versión web.</li>
   </ul>
 
@@ -207,7 +208,7 @@
     <li><strong>OpenRouter</strong> y <strong>Google Gemini</strong>: análisis
         de imágenes y respuestas de Pregunta a Sensei, como se describe arriba.
         <a href="https://openrouter.ai/privacy">Privacidad de OpenRouter</a></li>
-    <li><strong>Cloudflare (R2)</strong>: sirve los vídeos e imágenes de los
+    <li><strong>Cloudflare (R2, Web Analytics)</strong>: sirve los vídeos e imágenes de los
         ejercicios. Los registros estándar del servidor pueden guardar tu
         dirección IP.
         <a href="https://www.cloudflare.com/privacypolicy/">Privacidad de Cloudflare</a></li>

@@ -171,7 +171,7 @@
      anyone. You can turn the connection off or remove saved workouts at any
      time in the Health app: tap your profile picture, then Apps → GymSensei.</p>
 
-  <h2>The web version</h2>
+  <h2>The website and web version</h2>
 
   <p>The web version at gymsensei.fitness/app has its own account, separate from the iPhone app. You can browse machines without signing in; scanning and logging workouts need an account.</p>
 
@@ -180,6 +180,7 @@
     <li>Your favourites, workouts, units, body weight if you enter it, a daily scan counter and the text result of your last scan are kept in Cloud Firestore.</li>
     <li>Photos are handled as described above: sent for analysis, then discarded.</li>
     <li>Your browser stores your sign-in, language, settings and the workout in progress. There are no advertising or analytics cookies.</li>
+    <li>We count visits to the website and the web version with Cloudflare Web Analytics. It records the page, the site you came from, your country, browser and device type, and page speed. It uses no cookies and is not linked to your account.</li>
     <li>To erase everything, go to Account → Delete account in the web version.</li>
   </ul>
 
@@ -190,7 +191,7 @@
     <li><strong>OpenRouter</strong> and <strong>Google Gemini</strong> — image
         analysis and Ask Sensei answers, as described above.
         <a href="https://openrouter.ai/privacy">OpenRouter privacy</a></li>
-    <li><strong>Cloudflare (R2)</strong> — serves the exercise videos and
+    <li><strong>Cloudflare (R2, Web Analytics)</strong> — serves the exercise videos and
         images. Standard server logs may record your IP address.
         <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy</a></li>
     <li><strong>Apple</strong> — handles all payments. We never see your card

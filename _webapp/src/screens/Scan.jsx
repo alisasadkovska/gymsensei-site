@@ -5,6 +5,7 @@ import { recognize, toPayload, ScanError } from "../api.js";
 import { nameOf } from "../content.js";
 import { Heart, Icon, Sheet, Thumb, themedImg } from "../ui.jsx";
 import { isConfigured } from "../config.js";
+import { Install, InstallTip } from "./Install.jsx";
 
 const CONSENT_KEY = "aiConsent.v1";
 const hasConsent = () => { try { return localStorage.getItem(CONSENT_KEY) === "1"; } catch { return false; } };
@@ -87,7 +88,7 @@ export default function ScanScreen() {
       setAnalyzing(false);
       abortRef.current = null;
     }
-  }, [t, isPro, setScan]);
+  }, [t, isPro, setScan, openPaywall]);
 
   /** A photo is ready: sign in, consent, then send. */
   const submit = useCallback(async (blob) => {
@@ -104,16 +105,16 @@ export default function ScanScreen() {
     const v = videoRef.current;
     if (!v || !v.videoWidth) return;
     if (!user) { requireSignIn(); return; }
-    if (!isPro && scansLeft <= 0) { setQuotaHit(true); return; }
+    if (!isPro && scansLeft <= 0) { openPaywall("quota"); return; }
     const c = document.createElement("canvas");
     c.width = v.videoWidth; c.height = v.videoHeight;
     c.getContext("2d").drawImage(v, 0, 0);
     c.toBlob((b) => b && submit(b), "image/jpeg", 0.92);
-  }, [user, isPro, scansLeft, requireSignIn, submit]);
+  }, [user, isPro, scansLeft, requireSignIn, submit, openPaywall]);
 
   const pickFile = () => {
     if (!user) { requireSignIn(() => fileRef.current?.click()); return; }
-    if (!isPro && scansLeft <= 0) { setQuotaHit(true); return; }
+    if (!isPro && scansLeft <= 0) { openPaywall("quota"); return; }
     fileRef.current?.click();
   };
 
@@ -141,6 +142,9 @@ export default function ScanScreen() {
                       disabled={camera === "starting"}>
                 <Icon name="camera" /> {t("web.scan.start")}
               </button>}
+          <Install>{(open) => (
+            <button className="ghost-btn" onClick={open}>{t("web.install.title")}</button>
+          )}</Install>
           {!isConfigured && <p className="small" style={{ opacity: .7 }}>Firebase web config missing (src/config.js).</p>}
         </div>
       )}
@@ -260,6 +264,7 @@ function Results({ onClose }) {
             <Icon name="chevron" size={16} className="chev" />
           </button>
         ))}
+        <InstallTip />
       </div>
     </Sheet>
   );
