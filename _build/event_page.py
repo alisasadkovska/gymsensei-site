@@ -6,6 +6,7 @@ otherwise Safari shows this page, whose smart banner opens or installs it.
 """
 import json
 from pathlib import Path
+import web_app
 from machines_page import PAGE, CSS, UI as MUI
 
 SLUG = "new-year"
@@ -170,6 +171,7 @@ def make(ctx):
                   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "url": APP,
                              "availability": "https://schema.org/InStock"}}
         html = PAGE.format(
+            web_script=web_app.SCRIPT, web_url=web_app.link(code), web_nav=esc(web_app.WEB[code]["nav"]),
             lang=code, title=esc(c["title"]), description=esc(c["description"]), url=page_url(code),
             alternates=alt, og_alternates=og_alt, og_locale=t["og_locale"], og_type="website",
             image=f"{BASE}/og.png", media=BASE, jsonld="  " + json.dumps(jsonld, ensure_ascii=False, indent=2).replace("\n", "\n  "),

@@ -1,0 +1,20 @@
+{
+  "name": "gymsensei-web",
+  "version": "0.1.0",
+  "scripts": {
+    "prep": "python3 scripts/prep_data.py",
+    "dev": "vite",
+    "build": "vite build && rm -rf ../app && cp -R dist ../app"
+  },
+  "dependencies": {
+    "firebase": "^11.10.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "vite": "^5.4.21"
+  },
+  "private": true,
+  "type": "module"
+}

@@ -6,12 +6,13 @@ App content (names, steps, muscles): machines_data.json, made by export_machines
 import json
 from pathlib import Path
 import re
+import web_app
 from machines_copy import (MACHINES, MUSCLES, NAMES, UI, AUTO_IDS, CATEGORY_LABEL,
                            CATEGORY_PHRASE, AUTO_INTRO, AND, LOWER_IN_TEXT, FILTER_UI, FILTER_MUSCLES)
 
 MEDIA = "https://pub-3447d4dd2f624b1b9edc3070fd781b52.r2.dev"
 DATA = json.loads(Path(__file__).with_name("machines_data.json").read_text())
-UPDATED = "2026-12-19"
+UPDATED = "2026-12-23"
 LANG_CODES = ["en", "de", "es", "fr", "uk"]
 CATEGORY_ORDER = ["machine_pin", "machine_plate", "cable", "free_weights", "benches_racks",
                   "bodyweight_station", "cardio", "functional"]
@@ -138,6 +139,7 @@ PAGE = """<!DOCTYPE html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
+  {web_script}
   <title>{title}</title>
   <meta name="description" content="{description}">
   <link rel="canonical" href="{url}">
@@ -206,6 +208,7 @@ PAGE = """<!DOCTYPE html>
     <div class="wrap">
       <div>
         <a href="{app}">App Store</a>
+        <a href="{web_url}">{web_nav}</a>
         <a href="{machines}">{nav}</a>
         <a href="{home}support">{f_support}</a>
         <a href="{home}privacy">{f_privacy}</a>
@@ -252,7 +255,8 @@ def make(ctx):
         return PAGE.format(
             lang=code, title=esc(title), description=esc(description), url=page_url(code, slug),
             alternates=alt, og_alternates=og_alt, og_locale=t["og_locale"], og_type=og_type,
-            image=image, media=MEDIA, jsonld="  " + ld.replace("\n", "\n  "), style=style,
+            image=image, media=MEDIA, jsonld="  " + ld.replace("\n", "\n  "), style=style, web_script=web_app.SCRIPT,
+            web_url=web_app.link(code), web_nav=esc(web_app.WEB[code]["nav"]),
             home=path(code), machines=page_path(code), nav=esc(UI[code]["nav"]),
             nav_support=esc(t["nav_support"]), lang_label=esc(t["lang_label"]), code_upper=code.upper(),
             lang_menu=menu, body=body, app=APP, f_support=esc(t["f_support"]),
@@ -285,7 +289,8 @@ def make(ctx):
         <img class="app-icon" src="/assets/icon-256.png" alt="GymSensei" width="96" height="96" loading="lazy">
         <h2>{esc(u["cta_h"])}</h2>
         <p class="lead" style="margin:0 auto 26px">{esc(u["cta_p"])}</p>
-        <a class="btn" href="{app_link(code, slug)}">{esc(u["cta_btn"])}</a>
+        {web_app.buttons(code, app_link(code, slug), esc(u["cta_btn"]), esc)}
+        <p class="fine">{esc(web_app.WEB[code]["fine"])}</p>
       </div>
       <p class="disclaimer">{esc(u["disclaimer"])}</p>
     </section>"""
@@ -329,7 +334,7 @@ def make(ctx):
           <h1>{esc(nm)}</h1>
           <p class="lead">{esc(m["intro"][code])}</p>
           {muscles_html}
-          <div class="m-cta"><a class="btn" href="{app_link(code, slug)}">{esc(u["cta_btn"])}</a></div>
+          <div class="m-cta">{web_app.buttons(code, app_link(code, slug), esc(u["cta_btn"]), esc)}</div>
         </div>
         <div class="media">
           {media_html}
@@ -475,6 +480,7 @@ def make(ctx):
     <div class="section-head" style="text-align:left;margin:0 0 28px;max-width:720px">
       <h1>{esc(u["index_h1a"])} <span class="red">{esc(u["index_h1b"])}</span></h1>
       <p class="lead" style="margin:0">{esc(u["index_lead"])}</p>
+      <div class="m-cta">{web_app.buttons(code, app_link(code, None), esc(u["cta_btn"]), esc)}</div>
     </div>
 {finder(code)}
 {chr(10).join(section(code, cat) for cat in CATEGORY_ORDER)}

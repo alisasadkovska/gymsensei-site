@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
+  <script>if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add("android")</script>
   <title>Одинарна кабельна стійка: як користуватися і техніка</title>
   <meta name="description" content="Одинарна кабельна стійка: налаштування, техніка крок за кроком, м&#x27;язи, які працюють, і анімація вправи. Скануй будь-який тренажер у GymSensei.">
   <link rel="canonical" href="https://gymsensei.fitness/uk/machines/single-cable-column">
@@ -315,6 +316,15 @@
     .nav-links { align-items: center; }
     /* Bigger tap targets for footer links on phones */
     @media (max-width: 860px) { footer a { display: inline-block; padding: 10px 0; } }
+      /* App Store + web app buttons; Android puts the web app first */
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .cta .btns { justify-content: center; }
+    .btn.b-web, .android .btn.b-ios { background: var(--surface-high); color: var(--text); box-shadow: none; border: 1px solid var(--stroke); }
+    .btn.b-web:hover, .android .btn.b-ios:hover { background: var(--stroke); }
+    .android .btn.b-web { background: var(--accent); color: #fff; border-color: transparent; order: -1; }
+    .android .btn.b-web:hover { background: var(--accent-pressed); }
+    @media (max-width: 860px) { .wrap.hero { padding-left: 20px; padding-right: 20px; } }
+    @media (max-width: 520px) { .btns .btn { width: 100%; justify-content: center; } }
     /* Machine pages */
     .crumbs { font-size: .9rem; color: var(--text-2); margin: 4px 0 18px; }
     .crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
@@ -419,7 +429,7 @@
           <h1>Одинарна кабельна стійка</h1>
           <p class="lead">Одинарна кабельна стійка — блочний тренажер. Основні мʼязи: Трапеції, сідниці і спина. Нижче — налаштування, техніка крок за кроком і ще вправи.</p>
           <p class="label">Основні м&#x27;язи</p><ul class="chips primary"><li>Спина</li></ul><p class="label">Також працюють</p><ul class="chips "><li>Біцепс</li></ul>
-          <div class="m-cta"><a class="btn" href="https://apps.apple.com/app/id6793186992?pt=&ct=web_single-cable-column_uk">Завантажити GymSensei безкоштовно</a></div>
+          <div class="m-cta"><div class="btns"><a class="btn b-ios" href="https://apps.apple.com/app/id6793186992?pt=&ct=web_single-cable-column_uk">Завантажити GymSensei безкоштовно</a><a class="btn b-web" href="/app/?lang=uk#/scan">Сканувати в браузері</a></div></div>
         </div>
         <div class="media">
           <video autoplay muted loop playsinline preload="metadata" poster="https://pub-3447d4dd2f624b1b9edc3070fd781b52.r2.dev/posters/cable-single-arm-neutral-grip-row.jpg" width="640" height="360" aria-label="Анімація: Тяга однією рукою нейтральним хватом на блоці">
@@ -457,7 +467,8 @@
         <img class="app-icon" src="/assets/icon-256.png" alt="GymSensei" width="96" height="96" loading="lazy">
         <h2>Не знаєш, що це за тренажер?</h2>
         <p class="lead" style="margin:0 auto 26px">Наведи на нього iPhone. GymSensei впізнає тренажер і покаже, як ним користуватися, з вправами та планом тренувань під твій зал.</p>
-        <a class="btn" href="https://apps.apple.com/app/id6793186992?pt=&ct=web_single-cable-column_uk">Завантажити GymSensei безкоштовно</a>
+        <div class="btns"><a class="btn b-ios" href="https://apps.apple.com/app/id6793186992?pt=&ct=web_single-cable-column_uk">Завантажити GymSensei безкоштовно</a><a class="btn b-web" href="/app/?lang=uk#/scan">Сканувати в браузері</a></div>
+        <p class="fine">Android або комп’ютер? Відкрий вебверсію: 3 безкоштовні сканування на день, нічого не треба встановлювати.</p>
       </div>
       <p class="disclaimer">Загальна інформація про тренування, а не медична порада. Тренуйся в межах своїх можливостей.</p>
     </section>
@@ -467,6 +478,7 @@
     <div class="wrap">
       <div>
         <a href="https://apps.apple.com/app/id6793186992">App Store</a>
+        <a href="/app/?lang=uk#/scan">Вебверсія</a>
         <a href="/uk/machines/">Тренажери</a>
         <a href="/uk/support">Підтримка</a>
         <a href="/uk/privacy">Конфіденційність</a>

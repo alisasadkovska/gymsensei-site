@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
+  <script>if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add("android")</script>
   <title>GymSensei — Gym Machine Scanner &amp; Workout Planner for iPhone</title>
   <meta name="description" content="Point your iPhone at any gym machine and GymSensei tells you what it trains, how to set it up and which exercises to do. 90+ equipment types, workout plans and a voice coach.">
   <link rel="canonical" href="https://gymsensei.fitness/">
@@ -253,6 +254,15 @@
     .nav-links { align-items: center; }
     /* Bigger tap targets for footer links on phones */
     @media (max-width: 860px) { footer a { display: inline-block; padding: 10px 0; } }
+      /* App Store + web app buttons; Android puts the web app first */
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .cta .btns { justify-content: center; }
+    .btn.b-web, .android .btn.b-ios { background: var(--surface-high); color: var(--text); box-shadow: none; border: 1px solid var(--stroke); }
+    .btn.b-web:hover, .android .btn.b-ios:hover { background: var(--stroke); }
+    .android .btn.b-web { background: var(--accent); color: #fff; border-color: transparent; order: -1; }
+    .android .btn.b-web:hover { background: var(--accent-pressed); }
+    @media (max-width: 860px) { .wrap.hero { padding-left: 20px; padding-right: 20px; } }
+    @media (max-width: 520px) { .btns .btn { width: 100%; justify-content: center; } }
   </style>
 </head>
 <body>
@@ -293,11 +303,11 @@
         <span class="pill">Gym machine scanner</span>
         <h1>Know every machine <span class="red">in your gym.</span></h1>
         <p class="lead">Point your iPhone at any gym machine. GymSensei tells you what it trains, how to set it up and which exercises to do — then builds your workout around it.</p>
-        <a class="btn" href="https://apps.apple.com/app/id6793186992">
+        <div class="btns"><a class="btn b-ios" href="https://apps.apple.com/app/id6793186992">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1zM5 19a1 1 0 1 0 0 2h14a1 1 0 1 0 0-2H5z"/></svg>
           Download on the App Store
-        </a>
-        <p class="fine">Free to start · iPhone · iOS 17.6+</p>
+        </a><a class="btn b-web" href="/app/?lang=en#/scan">Scan in your browser</a></div>
+        <p class="fine">Free to start · iPhone · iOS 17.6+<br>Android or computer? Use the web version: 3 free scans a day, nothing to install.</p>
       </div>
       <div class="hero-art">
         <picture>
@@ -443,8 +453,12 @@
           <p>GymSensei is free to download with 3 scans a day, one gym and one plan. PRO removes the limits.</p>
         </details>
         <details>
+          <summary>Is there an Android version?</summary>
+          <p>Yes, as a web app. Open gymsensei.fitness/app in Chrome or any modern browser to scan machines, learn exercises and log workouts. It&#x27;s free with 3 scans a day, and you sign in with Google or email.</p>
+        </details>
+        <details>
           <summary>Which devices and languages are supported?</summary>
-          <p>iPhone with iOS 17.6 or later. The app is in English, Spanish, German, French and Ukrainian.</p>
+          <p>iPhone with iOS 17.6 or later, or the web version in any modern browser. The app is in English, Spanish, German, French and Ukrainian.</p>
         </details>
       </div>
     </section>
@@ -455,7 +469,7 @@
           <img class="app-icon" src="/assets/icon-256.png" alt="GymSensei app icon" width="96" height="96" loading="lazy">
           <h2>Your gym, <span class="red">decoded.</span></h2>
           <p class="lead" style="margin:0 auto 26px">Download GymSensei and scan your first machine today.</p>
-          <a class="btn" href="https://apps.apple.com/app/id6793186992">Download on the App Store</a>
+          <div class="btns"><a class="btn b-ios" href="https://apps.apple.com/app/id6793186992">Download on the App Store</a><a class="btn b-web" href="/app/?lang=en#/scan">Scan in your browser</a></div>
         </div>
       </div>
     </section>
@@ -465,6 +479,7 @@
     <div class="wrap">
       <div>
         <a href="https://apps.apple.com/app/id6793186992">App Store</a>
+        <a href="/app/?lang=en#/scan">Web app</a>
         <a href="/machines/">Machines</a>
         <a href="/support">Support</a>
         <a href="/privacy">Privacy</a>

@@ -1,0 +1,450 @@
+{
+ "web.signin.title": {
+  "en": "Sign in to scan",
+  "de": "Melde dich an, um zu scannen",
+  "es": "Inicia sesión para escanear",
+  "fr": "Connectez-vous pour scanner",
+  "uk": "Увійди, щоб сканувати"
+ },
+ "web.signin.subtitle": {
+  "en": "Your free scans and favorites are saved to your account.",
+  "de": "Deine Gratis-Scans und Favoriten werden in deinem Konto gespeichert.",
+  "es": "Tus escaneos gratis y tus favoritos se guardan en tu cuenta.",
+  "fr": "Vos scans gratuits et vos favoris sont enregistrés dans votre compte.",
+  "uk": "Безкоштовні сканування й обране зберігаються у твоєму акаунті."
+ },
+ "web.signin.google": {
+  "en": "Continue with Google",
+  "de": "Weiter mit Google",
+  "es": "Continuar con Google",
+  "fr": "Continuer avec Google",
+  "uk": "Продовжити з Google"
+ },
+ "web.signin.or": {
+  "en": "or",
+  "de": "oder",
+  "es": "o",
+  "fr": "ou",
+  "uk": "або"
+ },
+ "web.signin.email": {
+  "en": "Email",
+  "de": "E-Mail",
+  "es": "Correo electrónico",
+  "fr": "E-mail",
+  "uk": "Ел. пошта"
+ },
+ "web.signin.password": {
+  "en": "Password",
+  "de": "Passwort",
+  "es": "Contraseña",
+  "fr": "Mot de passe",
+  "uk": "Пароль"
+ },
+ "web.signin.submit": {
+  "en": "Sign in",
+  "de": "Anmelden",
+  "es": "Iniciar sesión",
+  "fr": "Se connecter",
+  "uk": "Увійти"
+ },
+ "web.signin.create": {
+  "en": "Create account",
+  "de": "Konto erstellen",
+  "es": "Crear cuenta",
+  "fr": "Créer un compte",
+  "uk": "Створити акаунт"
+ },
+ "web.signin.toggleCreate": {
+  "en": "New here? Create an account",
+  "de": "Neu hier? Konto erstellen",
+  "es": "¿Eres nuevo? Crea una cuenta",
+  "fr": "Nouveau ici ? Créez un compte",
+  "uk": "Вперше тут? Створи акаунт"
+ },
+ "web.signin.toggleSignin": {
+  "en": "Already have an account? Sign in",
+  "de": "Schon ein Konto? Anmelden",
+  "es": "¿Ya tienes cuenta? Inicia sesión",
+  "fr": "Déjà un compte ? Connectez-vous",
+  "uk": "Уже маєш акаунт? Увійди"
+ },
+ "web.signin.forgot": {
+  "en": "Forgot password?",
+  "de": "Passwort vergessen?",
+  "es": "¿Olvidaste la contraseña?",
+  "fr": "Mot de passe oublié ?",
+  "uk": "Забули пароль?"
+ },
+ "web.signin.resetSent": {
+  "en": "Check your email for a link to reset your password.",
+  "de": "Wir haben dir einen Link zum Zurücksetzen deines Passworts geschickt.",
+  "es": "Revisa tu correo: te hemos enviado un enlace para restablecer la contraseña.",
+  "fr": "Consultez vos e-mails : un lien pour réinitialiser votre mot de passe vous a été envoyé.",
+  "uk": "Перевір пошту: ми надіслали посилання для скидання пароля."
+ },
+ "web.error.signin": {
+  "en": "Couldn't sign in. Check your email and password.",
+  "de": "Anmeldung fehlgeschlagen. Prüfe E-Mail und Passwort.",
+  "es": "No se pudo iniciar sesión. Revisa el correo y la contraseña.",
+  "fr": "Connexion impossible. Vérifiez votre e-mail et votre mot de passe.",
+  "uk": "Не вдалося увійти. Перевір пошту й пароль."
+ },
+ "web.error.weakPassword": {
+  "en": "Use at least 6 characters for your password.",
+  "de": "Dein Passwort braucht mindestens 6 Zeichen.",
+  "es": "La contraseña debe tener al menos 6 caracteres.",
+  "fr": "Votre mot de passe doit contenir au moins 6 caractères.",
+  "uk": "Пароль має містити щонайменше 6 символів."
+ },
+ "web.error.emailInUse": {
+  "en": "An account with this email already exists. Sign in instead.",
+  "de": "Für diese E-Mail gibt es schon ein Konto. Melde dich an.",
+  "es": "Ya existe una cuenta con este correo. Inicia sesión.",
+  "fr": "Un compte existe déjà avec cet e-mail. Connectez-vous.",
+  "uk": "Акаунт із цією поштою вже існує. Увійди."
+ },
+ "web.error.otherMethod": {
+  "en": "This email already signs in another way. Use that method.",
+  "de": "Diese E-Mail meldet sich schon anders an. Nutze diese Methode.",
+  "es": "Este correo ya inicia sesión de otra forma. Usa ese método.",
+  "fr": "Cet e-mail se connecte déjà autrement. Utilisez cette méthode.",
+  "uk": "Ця пошта вже входить іншим способом. Скористайся ним."
+ },
+ "web.scan.take": {
+  "en": "Take photo",
+  "de": "Foto aufnehmen",
+  "es": "Hacer foto",
+  "fr": "Prendre une photo",
+  "uk": "Зробити фото"
+ },
+ "web.scan.upload": {
+  "en": "Upload photo",
+  "de": "Foto hochladen",
+  "es": "Subir foto",
+  "fr": "Importer une photo",
+  "uk": "Завантажити фото"
+ },
+ "web.scan.start": {
+  "en": "Turn on camera",
+  "de": "Kamera einschalten",
+  "es": "Activar cámara",
+  "fr": "Activer la caméra",
+  "uk": "Увімкнути камеру"
+ },
+ "web.scan.camera.unavailable": {
+  "en": "Camera isn't available here. Upload a photo of the machine instead.",
+  "de": "Die Kamera ist hier nicht verfügbar. Lade stattdessen ein Foto des Geräts hoch.",
+  "es": "La cámara no está disponible aquí. Sube una foto de la máquina.",
+  "fr": "La caméra n'est pas disponible ici. Importez plutôt une photo de la machine.",
+  "uk": "Камера тут недоступна. Завантаж фото тренажера."
+ },
+ "web.scan.left": {
+  "en": "{0} free scans left today",
+  "de": "Heute noch {0} Gratis-Scans",
+  "es": "Te quedan {0} escaneos gratis hoy",
+  "fr": "Encore {0} scans gratuits aujourd'hui",
+  "uk": "Сьогодні лишилося безкоштовних сканувань: {0}"
+ },
+ "web.plans.title": {
+  "en": "Plans and workouts are coming to the web",
+  "de": "Pläne und Workouts kommen bald ins Web",
+  "es": "Los planes y entrenos llegan pronto a la web",
+  "fr": "Les programmes et séances arrivent bientôt sur le web",
+  "uk": "Плани й тренування скоро з'являться у веб-версії"
+ },
+ "web.plans.subtitle": {
+  "en": "Scan machines and learn every exercise here today. The iPhone app already has plans, guided workouts and progress.",
+  "de": "Scanne Geräte und lerne jede Übung schon heute hier. Die iPhone-App hat bereits Pläne, geführte Workouts und Fortschritt.",
+  "es": "Escanea máquinas y aprende cada ejercicio aquí desde hoy. La app de iPhone ya tiene planes, entrenos guiados y progreso.",
+  "fr": "Scannez les machines et apprenez chaque exercice ici dès aujourd'hui. L'app iPhone propose déjà programmes, séances guidées et progression.",
+  "uk": "Скануй тренажери й вивчай вправи тут уже сьогодні. У застосунку для iPhone вже є плани, тренування з підказками та прогрес."
+ },
+ "web.app.iphone": {
+  "en": "Get the iPhone app",
+  "de": "iPhone-App laden",
+  "es": "Descargar la app de iPhone",
+  "fr": "Télécharger l'app iPhone",
+  "uk": "Завантажити застосунок для iPhone"
+ },
+ "web.account.signedin": {
+  "en": "Signed in as {0}",
+  "de": "Angemeldet als {0}",
+  "es": "Sesión iniciada como {0}",
+  "fr": "Connecté en tant que {0}",
+  "uk": "Ви увійшли як {0}"
+ },
+ "web.account.delete.message": {
+  "en": "Your favorites and scan history will be erased. This can't be undone.",
+  "de": "Deine Favoriten und dein Scanverlauf werden gelöscht. Das lässt sich nicht rückgängig machen.",
+  "es": "Se borrarán tus favoritos y tu historial de escaneos. No se puede deshacer.",
+  "fr": "Vos favoris et votre historique de scans seront effacés. Action irréversible.",
+  "uk": "Обране та історію сканувань буде видалено. Це не можна скасувати."
+ },
+ "web.account.delete.recent": {
+  "en": "For your security, sign out, sign in again, then delete your account.",
+  "de": "Melde dich zur Sicherheit ab und wieder an und lösche dann dein Konto.",
+  "es": "Por seguridad, cierra sesión, vuelve a iniciarla y luego elimina tu cuenta.",
+  "fr": "Par sécurité, déconnectez-vous, reconnectez-vous, puis supprimez votre compte.",
+  "uk": "З міркувань безпеки вийди, увійди знову, а потім видали акаунт."
+ },
+ "web.paywall.soon": {
+  "en": "PRO is coming to the web soon. Your free scans reset every day.",
+  "de": "PRO kommt bald ins Web. Deine Gratis-Scans werden jeden Tag erneuert.",
+  "es": "PRO llega pronto a la web. Tus escaneos gratis se renuevan cada día.",
+  "fr": "PRO arrive bientôt sur le web. Vos scans gratuits se renouvellent chaque jour.",
+  "uk": "PRO скоро з'явиться у веб-версії. Безкоштовні сканування оновлюються щодня."
+ },
+ "web.webapp.note": {
+  "en": "Web version: separate from the iPhone app, with its own account.",
+  "de": "Webversion: getrennt von der iPhone-App, mit eigenem Konto.",
+  "es": "Versión web: independiente de la app de iPhone, con su propia cuenta.",
+  "fr": "Version web : distincte de l'app iPhone, avec son propre compte.",
+  "uk": "Веб-версія: окремо від застосунку для iPhone, зі своїм акаунтом."
+ },
+ "web.exercise.title": {
+  "en": "Exercise",
+  "de": "Übung",
+  "es": "Ejercicio",
+  "fr": "Exercice",
+  "uk": "Вправа"
+ },
+ "web.back": {
+  "en": "Back",
+  "de": "Zurück",
+  "es": "Atrás",
+  "fr": "Retour",
+  "uk": "Назад"
+ },
+ "web.plans.soon": {
+  "en": "Plans and gyms are coming to the web",
+  "de": "Pläne und Studios kommen bald ins Web",
+  "es": "Los planes y gimnasios llegan pronto a la web",
+  "fr": "Les programmes et salles arrivent bientôt sur le web",
+  "uk": "Плани й зали скоро з'являться у веб-версії"
+ },
+ "web.plans.soon.subtitle": {
+  "en": "Workouts and history already work here. The iPhone app has plans built from your gym.",
+  "de": "Workouts und Verlauf funktionieren hier schon. Die iPhone-App hat Pläne aus deinem Studio.",
+  "es": "Los entrenos y el historial ya funcionan aquí. La app de iPhone tiene planes creados para tu gimnasio.",
+  "fr": "Les séances et l'historique fonctionnent déjà ici. L'app iPhone propose des programmes créés pour votre salle.",
+  "uk": "Тренування та історія вже працюють тут. У застосунку для iPhone є плани для твого залу."
+ },
+ "web.workout.signin": {
+  "en": "Sign in to log workouts. Your history is saved to your account.",
+  "de": "Melde dich an, um Workouts zu speichern. Dein Verlauf wird im Konto gesichert.",
+  "es": "Inicia sesión para registrar entrenos. Tu historial se guarda en tu cuenta.",
+  "fr": "Connectez-vous pour enregistrer vos séances. Votre historique est sauvegardé dans votre compte.",
+  "uk": "Увійди, щоб записувати тренування. Історія зберігається в акаунті."
+ },
+ "web.past.date": {
+  "en": "Date",
+  "de": "Datum",
+  "es": "Fecha",
+  "fr": "Date",
+  "uk": "Дата"
+ },
+ "web.past.duration": {
+  "en": "Duration, min",
+  "de": "Dauer, Min.",
+  "es": "Duración, min",
+  "fr": "Durée, min",
+  "uk": "Тривалість, хв"
+ },
+ "web.save": {
+  "en": "Save",
+  "de": "Speichern",
+  "es": "Guardar",
+  "fr": "Enregistrer",
+  "uk": "Зберегти"
+ },
+ "web.scanMachine.pick": {
+  "en": "Pick the exercise you're doing",
+  "de": "Wähle die Übung, die du machst",
+  "es": "Elige el ejercicio que vas a hacer",
+  "fr": "Choisissez l'exercice que vous faites",
+  "uk": "Обери вправу, яку виконуєш"
+ },
+ "web.favoritesExercises": {
+  "en": "From your favorites",
+  "de": "Aus deinen Favoriten",
+  "es": "De tus favoritos",
+  "fr": "De vos favoris",
+  "uk": "З обраного"
+ },
+ "web.signin.workout": {
+  "en": "Sign in to log workouts",
+  "de": "Melde dich an, um Workouts zu speichern",
+  "es": "Inicia sesión para registrar entrenamientos",
+  "fr": "Connectez-vous pour enregistrer vos séances",
+  "uk": "Увійди, щоб записувати тренування"
+ },
+ "web.paywall.plan.monthly": {
+  "en": "Monthly",
+  "de": "Monatlich",
+  "es": "Mensual",
+  "fr": "Mensuel",
+  "uk": "Щомісяця"
+ },
+ "web.paywall.per": {
+  "en": "per {0}",
+  "de": "pro {0}",
+  "es": "por {0}",
+  "fr": "par {0}",
+  "uk": "за {0}"
+ },
+ "web.paywall.unit.week": {
+  "en": "week",
+  "de": "Woche",
+  "es": "semana",
+  "fr": "semaine",
+  "uk": "тиждень"
+ },
+ "web.paywall.unit.month": {
+  "en": "month",
+  "de": "Monat",
+  "es": "mes",
+  "fr": "mois",
+  "uk": "місяць"
+ },
+ "web.paywall.unit.year": {
+  "en": "year",
+  "de": "Jahr",
+  "es": "año",
+  "fr": "an",
+  "uk": "рік"
+ },
+ "web.paywall.days": {
+  "en": "{0} days",
+  "de": "{0} Tage",
+  "es": "{0} días",
+  "fr": "{0} jours",
+  "uk": "{0} днів"
+ },
+ "web.paywall.terms.sub": {
+  "en": "{0} per {1}. Renews automatically until cancelled. Cancel anytime in Account.",
+  "de": "{0} pro {1}. Verlängert sich automatisch bis zur Kündigung. Jederzeit unter Konto kündbar.",
+  "es": "{0} por {1}. Se renueva automáticamente hasta que canceles. Cancela cuando quieras en Cuenta.",
+  "fr": "{0} par {1}. Renouvellement automatique jusqu’à résiliation. Résiliez à tout moment dans Compte.",
+  "uk": "{0} за {1}. Поновлюється автоматично, доки не скасуєш. Скасувати можна будь-коли в Акаунті."
+ },
+ "web.paywall.terms.trial": {
+  "en": "{0} free, then {1} per {2}. Renews automatically until cancelled. Cancel anytime in Account.",
+  "de": "{0} gratis, danach {1} pro {2}. Verlängert sich automatisch bis zur Kündigung. Jederzeit unter Konto kündbar.",
+  "es": "{0} gratis, después {1} por {2}. Se renueva automáticamente hasta que canceles. Cancela cuando quieras en Cuenta.",
+  "fr": "{0} gratuits, puis {1} par {2}. Renouvellement automatique jusqu’à résiliation. Résiliez à tout moment dans Compte.",
+  "uk": "{0} безкоштовно, далі {1} за {2}. Поновлюється автоматично, доки не скасуєш. Скасувати можна будь-коли в Акаунті."
+ },
+ "web.paywall.benefit.soon": {
+  "en": "Ask Sensei and AI workout reviews as they come to the web",
+  "de": "Ask Sensei und KI-Workout-Auswertungen, sobald sie im Web verfügbar sind",
+  "es": "Ask Sensei y análisis de entrenamientos con IA en cuanto lleguen a la web",
+  "fr": "Ask Sensei et les bilans de séance par IA dès leur arrivée sur le web",
+  "uk": "Ask Sensei та ШІ-огляди тренувань, щойно вони з’являться у вебверсії"
+ },
+ "web.paywall.benefit.indie": {
+  "en": "Supports an independent developer from Kyiv",
+  "de": "Unterstützt eine unabhängige Entwicklerin aus Kyjiw",
+  "es": "Apoyas a una desarrolladora independiente de Kyiv",
+  "fr": "Soutient une développeuse indépendante de Kyiv",
+  "uk": "Підтримує незалежну розробницю з Києва"
+ },
+ "web.paywall.reseller": {
+  "en": "Payments are processed by Paddle.com, our reseller and Merchant of Record.",
+  "de": "Zahlungen werden von Paddle.com abgewickelt, unserem Wiederverkäufer und Merchant of Record.",
+  "es": "Los pagos los procesa Paddle.com, nuestro revendedor y Merchant of Record.",
+  "fr": "Les paiements sont traités par Paddle.com, notre revendeur et Merchant of Record.",
+  "uk": "Платежі обробляє Paddle.com, наш реселер і Merchant of Record."
+ },
+ "web.paywall.refund": {
+  "en": "Refund Policy",
+  "de": "Rückerstattung",
+  "es": "Reembolsos",
+  "fr": "Remboursements",
+  "uk": "Повернення коштів"
+ },
+ "web.paywall.activating": {
+  "en": "Payment received. Turning on PRO…",
+  "de": "Zahlung erhalten. PRO wird aktiviert…",
+  "es": "Pago recibido. Activando PRO…",
+  "fr": "Paiement reçu. Activation de PRO…",
+  "uk": "Оплату отримано. Вмикаємо PRO…"
+ },
+ "web.paywall.active": {
+  "en": "PRO is on. Scan as much as you like!",
+  "de": "PRO ist aktiv. Scanne so viel du willst!",
+  "es": "PRO está activo. ¡Escanea todo lo que quieras!",
+  "fr": "PRO est activé. Scannez autant que vous voulez !",
+  "uk": "PRO увімкнено. Скануй скільки завгодно!"
+ },
+ "web.paywall.slow": {
+  "en": "Your payment went through. PRO turns on by itself within a few minutes; reload the page if it doesn’t.",
+  "de": "Deine Zahlung ist durch. PRO wird in wenigen Minuten automatisch aktiv; lade die Seite neu, falls nicht.",
+  "es": "Tu pago se ha completado. PRO se activará solo en unos minutos; recarga la página si no.",
+  "fr": "Votre paiement est passé. PRO s’active tout seul d’ici quelques minutes ; sinon, rechargez la page.",
+  "uk": "Оплата пройшла. PRO увімкнеться сам за кілька хвилин; якщо ні — перезавантаж сторінку."
+ },
+ "web.paywall.error": {
+  "en": "Couldn’t open payments. Check your connection and try again.",
+  "de": "Zahlung konnte nicht geöffnet werden. Prüfe deine Verbindung und versuche es erneut.",
+  "es": "No se pudo abrir el pago. Revisa tu conexión e inténtalo de nuevo.",
+  "fr": "Impossible d’ouvrir le paiement. Vérifiez votre connexion et réessayez.",
+  "uk": "Не вдалося відкрити оплату. Перевір з’єднання і спробуй ще раз."
+ },
+ "web.paywall.notReady": {
+  "en": "Payments open very soon.",
+  "de": "Zahlungen sind in Kürze verfügbar.",
+  "es": "Los pagos llegarán muy pronto.",
+  "fr": "Les paiements arrivent très bientôt.",
+  "uk": "Оплата з’явиться зовсім скоро."
+ },
+ "web.account.lifetime": {
+  "en": "Lifetime PRO. Nothing renews.",
+  "de": "PRO auf Lebenszeit. Nichts verlängert sich.",
+  "es": "PRO de por vida. Nada se renueva.",
+  "fr": "PRO à vie. Rien ne se renouvelle.",
+  "uk": "PRO назавжди. Нічого не поновлюється."
+ },
+ "web.account.cancels": {
+  "en": "PRO until {0}. It won’t renew.",
+  "de": "PRO bis {0}. Verlängert sich nicht.",
+  "es": "PRO hasta el {0}. No se renovará.",
+  "fr": "PRO jusqu’au {0}. Pas de renouvellement.",
+  "uk": "PRO до {0}. Не поновиться."
+ },
+ "web.account.trial": {
+  "en": "Free trial, PRO until {0}",
+  "de": "Gratis-Test, PRO bis {0}",
+  "es": "Prueba gratis, PRO hasta el {0}",
+  "fr": "Essai gratuit, PRO jusqu’au {0}",
+  "uk": "Пробний період, PRO до {0}"
+ },
+ "web.account.paymentIssue": {
+  "en": "Payment failed. Update your card in Manage subscription to keep PRO.",
+  "de": "Zahlung fehlgeschlagen. Aktualisiere deine Karte unter „Abo verwalten“, um PRO zu behalten.",
+  "es": "El pago ha fallado. Actualiza tu tarjeta en Gestionar suscripción para mantener PRO.",
+  "fr": "Le paiement a échoué. Mettez à jour votre carte dans Gérer l’abonnement pour garder PRO.",
+  "uk": "Оплата не пройшла. Онови картку в «Керувати підпискою», щоб зберегти PRO."
+ },
+ "web.limit.title": {
+  "en": "That's today's {0} free scans",
+  "de": "Deine {0} Gratis-Scans für heute sind aufgebraucht",
+  "es": "Has usado tus {0} escaneos gratis de hoy",
+  "fr": "Vos {0} scans gratuits du jour sont utilisés",
+  "uk": "Це всі {0} безкоштовні сканування на сьогодні"
+ },
+ "web.limit.message": {
+  "en": "You get more tomorrow. The machine library, your favorites and workouts stay open.",
+  "de": "Morgen gibt es neue. Gerätebibliothek, Favoriten und Workouts bleiben offen.",
+  "es": "Mañana tendrás más. La biblioteca de máquinas, tus favoritos y los entrenamientos siguen abiertos.",
+  "fr": "Vous en aurez d’autres demain. La bibliothèque de machines, vos favoris et vos séances restent accessibles.",
+  "uk": "Завтра будуть нові. Бібліотека тренажерів, обране й тренування залишаються відкритими."
+ },
+ "web.limit.library": {
+  "en": "Browse machines",
+  "de": "Geräte ansehen",
+  "es": "Ver máquinas",
+  "fr": "Voir les machines",
+  "uk": "Переглянути тренажери"
+ }
+}

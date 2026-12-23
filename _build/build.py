@@ -11,6 +11,7 @@ import html, json, sys
 from pathlib import Path
 from string import Template
 from strings import LANGS, T
+import web_app
 
 ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
 BASE = "https://gymsensei.fitness"
@@ -40,7 +41,7 @@ STYLE = STYLE.replace("</style>", """
     .nav-links { align-items: center; }
     /* Bigger tap targets for footer links on phones */
     @media (max-width: 860px) { footer a { display: inline-block; padding: 10px 0; } }
-  </style>""")
+  </style>""").replace("</style>", web_app.CSS.lstrip("\n"), 1)
 
 
 def url(code):
@@ -61,6 +62,7 @@ PAGE = Template("""<!DOCTYPE html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
+  $web_script
   <title>$title</title>
   <meta name="description" content="$description">
   <link rel="canonical" href="$url">
@@ -130,11 +132,11 @@ $lang_menu
         <span class="pill">$pill</span>
         <h1>$h1a <span class="red">$h1b</span></h1>
         <p class="lead">$lead</p>
-        <a class="btn" href="$app">
+        <div class="btns"><a class="btn b-ios" href="$app">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1zM5 19a1 1 0 1 0 0 2h14a1 1 0 1 0 0-2H5z"/></svg>
           $btn
-        </a>
-        <p class="fine">$fine</p>
+        </a><a class="btn b-web" href="$web_url">$web_btn</a></div>
+        <p class="fine">$fine<br>$web_fine</p>
       </div>
       <div class="hero-art">
         <picture>
@@ -213,7 +215,7 @@ $faq
           <img class="app-icon" src="/assets/icon-256.png" alt="$icon_alt" width="96" height="96" loading="lazy">
           <h2>$cta_h2a <span class="red">$cta_h2b</span></h2>
           <p class="lead" style="margin:0 auto 26px">$cta_lead</p>
-          <a class="btn" href="$app">$btn</a>
+          <div class="btns"><a class="btn b-ios" href="$app">$btn</a><a class="btn b-web" href="$web_url">$web_btn</a></div>
         </div>
       </div>
     </section>
@@ -223,6 +225,7 @@ $faq
     <div class="wrap">
       <div>
         <a href="$app">App Store</a>
+        <a href="$web_url">$web_nav</a>
         <a href="$machines_url">$nav_machines</a>
         <a href="$support_url">$f_support</a>
         <a href="$privacy_url">$f_privacy</a>
@@ -245,6 +248,14 @@ ICONS = [
 ]
 SHOTS = ["recognized", "session", "workout", "gyms"]
 STEP_IMG = ["scan", "learn", "plan"]
+
+
+def web_faq(code):
+    """The FAQ with the web version: Android question added, devices answer extended."""
+    w, faq = web_app.WEB[code], list(T[code]["faq"])
+    q, a = faq[-1]  # "Which devices and languages are supported?"
+    faq[-1] = (q, w["device"] + a[a.index(". ") + 1:])
+    return faq[:-1] + [w["faq"], faq[-1]]
 
 
 def render(code):
@@ -285,7 +296,7 @@ def render(code):
     faq = "\n".join(f"""        <details>
           <summary>{esc(q)}</summary>
           <p>{esc(a)}</p>
-        </details>""" for q, a in t["faq"])
+        </details>""" for q, a in web_faq(code))
 
     jsonld = json.dumps({
         "@context": "https://schema.org",
@@ -312,6 +323,8 @@ def render(code):
         lang_menu=lang_menu, code_upper=code.upper(), steps=steps, shots=shots,
         features=features, free_items=items(t["free_items"]), pro_items=items(t["pro_items"]),
         faq=faq, support_url=path(code) + "support", privacy_url=path(code) + "privacy",
+        web_script=web_app.SCRIPT, web_url=web_app.link(code), web_btn=esc(web_app.WEB[code]["btn"]),
+        web_fine=esc(web_app.WEB[code]["fine"]), web_nav=esc(web_app.WEB[code]["nav"]),
         machines_url=MACHINE_PATH(code), nav_machines=esc(MACHINES_NAV[code]),
     )
 
@@ -426,7 +439,7 @@ def sitemap():
     alts += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{url("en")}"/>'
     urls = "\n".join(f"""  <url>
     <loc>{url(c)}</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-23</lastmod>
 {alts}
   </url>""" for c in LANGS)
     def group(page):
@@ -437,7 +450,12 @@ def sitemap():
     <lastmod>2026-12-09</lastmod>
 {a}
   </url>""" for c in LANGS)
-    extra = group("support") + "\n" + group("privacy") + "\n" + MACHINE_SITEMAP() + "\n" + EVENT_SITEMAP()
+    web = f"""  <url>
+    <loc>{BASE}/app/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+"""
+    extra = web + group("support") + "\n" + group("privacy") + "\n" + MACHINE_SITEMAP() + "\n" + EVENT_SITEMAP()
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 {urls}

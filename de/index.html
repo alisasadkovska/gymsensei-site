@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
+  <script>if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add("android")</script>
   <title>GymSensei – Gym-Geräte-Scanner &amp; Trainingsplaner fürs iPhone</title>
   <meta name="description" content="Richte dein iPhone auf ein beliebiges Gerät im Gym und GymSensei zeigt dir, was es trainiert, wie du es einstellst und welche Übungen du machen kannst. Über 90 Gerätetypen, Trainingspläne und ein Sprachcoach.">
   <link rel="canonical" href="https://gymsensei.fitness/de/">
@@ -253,6 +254,15 @@
     .nav-links { align-items: center; }
     /* Bigger tap targets for footer links on phones */
     @media (max-width: 860px) { footer a { display: inline-block; padding: 10px 0; } }
+      /* App Store + web app buttons; Android puts the web app first */
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .cta .btns { justify-content: center; }
+    .btn.b-web, .android .btn.b-ios { background: var(--surface-high); color: var(--text); box-shadow: none; border: 1px solid var(--stroke); }
+    .btn.b-web:hover, .android .btn.b-ios:hover { background: var(--stroke); }
+    .android .btn.b-web { background: var(--accent); color: #fff; border-color: transparent; order: -1; }
+    .android .btn.b-web:hover { background: var(--accent-pressed); }
+    @media (max-width: 860px) { .wrap.hero { padding-left: 20px; padding-right: 20px; } }
+    @media (max-width: 520px) { .btns .btn { width: 100%; justify-content: center; } }
   </style>
 </head>
 <body>
@@ -293,11 +303,11 @@
         <span class="pill">Gym-Geräte-Scanner</span>
         <h1>Kenne jedes Gerät <span class="red">in deinem Gym.</span></h1>
         <p class="lead">Richte dein iPhone auf ein beliebiges Gerät im Gym. GymSensei zeigt dir, welche Muskeln es trainiert, wie du es einstellst und welche Übungen du machen kannst – und stellt dein Training darum zusammen.</p>
-        <a class="btn" href="https://apps.apple.com/app/id6793186992">
+        <div class="btns"><a class="btn b-ios" href="https://apps.apple.com/app/id6793186992">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1zM5 19a1 1 0 1 0 0 2h14a1 1 0 1 0 0-2H5z"/></svg>
           Im App Store laden
-        </a>
-        <p class="fine">Kostenlos starten · iPhone · iOS 17.6+</p>
+        </a><a class="btn b-web" href="/app/?lang=de#/scan">Im Browser scannen</a></div>
+        <p class="fine">Kostenlos starten · iPhone · iOS 17.6+<br>Android oder Computer? Nutze die Web-Version: 3 Gratis-Scans pro Tag, ohne Installation.</p>
       </div>
       <div class="hero-art">
         <picture>
@@ -443,8 +453,12 @@
           <p>GymSensei ist kostenlos – mit 3 Scans pro Tag, einem Gym und einem Plan. PRO hebt die Limits auf.</p>
         </details>
         <details>
+          <summary>Gibt es eine Android-Version?</summary>
+          <p>Ja, als Web-App. Öffne gymsensei.fitness/app in Chrome oder einem anderen modernen Browser, um Geräte zu scannen, Übungen zu lernen und Workouts zu speichern. Kostenlos mit 3 Scans pro Tag, Anmeldung mit Google oder E-Mail.</p>
+        </details>
+        <details>
           <summary>Welche Geräte und Sprachen werden unterstützt?</summary>
-          <p>iPhone mit iOS 17.6 oder neuer. Die App gibt es auf Deutsch, Englisch, Spanisch, Französisch und Ukrainisch.</p>
+          <p>iPhone mit iOS 17.6 oder neuer, oder die Web-Version in jedem modernen Browser. Die App gibt es auf Deutsch, Englisch, Spanisch, Französisch und Ukrainisch.</p>
         </details>
       </div>
     </section>
@@ -455,7 +469,7 @@
           <img class="app-icon" src="/assets/icon-256.png" alt="GymSensei-App-Icon" width="96" height="96" loading="lazy">
           <h2>Dein Gym, <span class="red">entschlüsselt.</span></h2>
           <p class="lead" style="margin:0 auto 26px">Lade GymSensei und scanne noch heute dein erstes Gerät.</p>
-          <a class="btn" href="https://apps.apple.com/app/id6793186992">Im App Store laden</a>
+          <div class="btns"><a class="btn b-ios" href="https://apps.apple.com/app/id6793186992">Im App Store laden</a><a class="btn b-web" href="/app/?lang=de#/scan">Im Browser scannen</a></div>
         </div>
       </div>
     </section>
@@ -465,6 +479,7 @@
     <div class="wrap">
       <div>
         <a href="https://apps.apple.com/app/id6793186992">App Store</a>
+        <a href="/app/?lang=de#/scan">Web-App</a>
         <a href="/de/machines/">Geräte</a>
         <a href="/de/support">Support</a>
         <a href="/de/privacy">Datenschutz</a>

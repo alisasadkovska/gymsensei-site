@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
+  <script>if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add("android")</script>
   <title>Máquina de aducción: cómo se usa, técnica y músculos</title>
   <meta name="description" content="Máquina de aducción: cómo se usa, ajuste, técnica paso a paso, músculos que trabaja y animación del ejercicio. Escanea cualquier máquina con GymSensei.">
   <link rel="canonical" href="https://gymsensei.fitness/es/machines/hip-adduction">
@@ -315,6 +316,15 @@
     .nav-links { align-items: center; }
     /* Bigger tap targets for footer links on phones */
     @media (max-width: 860px) { footer a { display: inline-block; padding: 10px 0; } }
+      /* App Store + web app buttons; Android puts the web app first */
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .cta .btns { justify-content: center; }
+    .btn.b-web, .android .btn.b-ios { background: var(--surface-high); color: var(--text); box-shadow: none; border: 1px solid var(--stroke); }
+    .btn.b-web:hover, .android .btn.b-ios:hover { background: var(--stroke); }
+    .android .btn.b-web { background: var(--accent); color: #fff; border-color: transparent; order: -1; }
+    .android .btn.b-web:hover { background: var(--accent-pressed); }
+    @media (max-width: 860px) { .wrap.hero { padding-left: 20px; padding-right: 20px; } }
+    @media (max-width: 520px) { .btns .btn { width: 100%; justify-content: center; } }
     /* Machine pages */
     .crumbs { font-size: .9rem; color: var(--text-2); margin: 4px 0 18px; }
     .crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
@@ -419,7 +429,7 @@
           <h1>Máquina de aducción</h1>
           <p class="lead">La máquina de aducción tiene almohadillas en la parte interior de las rodillas que juntas sentado. Trabaja la cara interna del muslo (aductores), que ayuda en sentadillas y movimientos laterales.</p>
           <p class="label">Músculos principales</p><ul class="chips primary"><li>Aductores</li></ul><p class="label">También trabaja</p><ul class="chips "><li>Glúteos</li><li>Isquiotibiales</li></ul>
-          <div class="m-cta"><a class="btn" href="https://apps.apple.com/app/id6793186992?pt=&ct=web_hip-adduction_es">Descarga GymSensei gratis</a></div>
+          <div class="m-cta"><div class="btns"><a class="btn b-ios" href="https://apps.apple.com/app/id6793186992?pt=&ct=web_hip-adduction_es">Descarga GymSensei gratis</a><a class="btn b-web" href="/app/?lang=es#/scan">Escanear en el navegador</a></div></div>
         </div>
         <div class="media">
           <video autoplay muted loop playsinline preload="metadata" poster="https://pub-3447d4dd2f624b1b9edc3070fd781b52.r2.dev/posters/machine-hip-adduction.jpg" width="640" height="360" aria-label="Animación: Aducción de Cadera en Máquina">
@@ -456,7 +466,8 @@
         <img class="app-icon" src="/assets/icon-256.png" alt="GymSensei" width="96" height="96" loading="lazy">
         <h2>¿No sabes qué máquina es?</h2>
         <p class="lead" style="margin:0 auto 26px">Apunta tu iPhone hacia ella. GymSensei reconoce la máquina y te enseña a usarla, con ejercicios y un plan de entreno hecho para tu gimnasio.</p>
-        <a class="btn" href="https://apps.apple.com/app/id6793186992?pt=&ct=web_hip-adduction_es">Descarga GymSensei gratis</a>
+        <div class="btns"><a class="btn b-ios" href="https://apps.apple.com/app/id6793186992?pt=&ct=web_hip-adduction_es">Descarga GymSensei gratis</a><a class="btn b-web" href="/app/?lang=es#/scan">Escanear en el navegador</a></div>
+        <p class="fine">¿Android u ordenador? Usa la versión web: 3 escaneos gratis al día, sin instalar nada.</p>
       </div>
       <p class="disclaimer">Información general sobre ejercicio, no consejo médico. Entrena dentro de tus límites.</p>
     </section>
@@ -466,6 +477,7 @@
     <div class="wrap">
       <div>
         <a href="https://apps.apple.com/app/id6793186992">App Store</a>
+        <a href="/app/?lang=es#/scan">App web</a>
         <a href="/es/machines/">Máquinas</a>
         <a href="/es/support">Soporte</a>
         <a href="/es/privacy">Privacidad</a>

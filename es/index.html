@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
+  <script>if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add("android")</script>
   <title>GymSensei — Escáner de máquinas de gimnasio y planes de entrenamiento para iPhone</title>
   <meta name="description" content="Apunta tu iPhone a cualquier máquina del gimnasio y GymSensei te dice qué músculos trabaja, cómo ajustarla y qué ejercicios hacer. Más de 90 tipos de equipos, planes de entrenamiento y un coach de voz.">
   <link rel="canonical" href="https://gymsensei.fitness/es/">
@@ -253,6 +254,15 @@
     .nav-links { align-items: center; }
     /* Bigger tap targets for footer links on phones */
     @media (max-width: 860px) { footer a { display: inline-block; padding: 10px 0; } }
+      /* App Store + web app buttons; Android puts the web app first */
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .cta .btns { justify-content: center; }
+    .btn.b-web, .android .btn.b-ios { background: var(--surface-high); color: var(--text); box-shadow: none; border: 1px solid var(--stroke); }
+    .btn.b-web:hover, .android .btn.b-ios:hover { background: var(--stroke); }
+    .android .btn.b-web { background: var(--accent); color: #fff; border-color: transparent; order: -1; }
+    .android .btn.b-web:hover { background: var(--accent-pressed); }
+    @media (max-width: 860px) { .wrap.hero { padding-left: 20px; padding-right: 20px; } }
+    @media (max-width: 520px) { .btns .btn { width: 100%; justify-content: center; } }
   </style>
 </head>
 <body>
@@ -293,11 +303,11 @@
         <span class="pill">Escáner de máquinas de gimnasio</span>
         <h1>Conoce cada máquina <span class="red">de tu gimnasio.</span></h1>
         <p class="lead">Apunta tu iPhone a cualquier máquina del gimnasio. GymSensei te dice qué músculos trabaja, cómo ajustarla y qué ejercicios hacer, y crea tu entrenamiento a partir de ella.</p>
-        <a class="btn" href="https://apps.apple.com/app/id6793186992">
+        <div class="btns"><a class="btn b-ios" href="https://apps.apple.com/app/id6793186992">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1zM5 19a1 1 0 1 0 0 2h14a1 1 0 1 0 0-2H5z"/></svg>
           Descargar en el App Store
-        </a>
-        <p class="fine">Gratis para empezar · iPhone · iOS 17.6+</p>
+        </a><a class="btn b-web" href="/app/?lang=es#/scan">Escanear en el navegador</a></div>
+        <p class="fine">Gratis para empezar · iPhone · iOS 17.6+<br>¿Android u ordenador? Usa la versión web: 3 escaneos gratis al día, sin instalar nada.</p>
       </div>
       <div class="hero-art">
         <picture>
@@ -443,8 +453,12 @@
           <p>GymSensei se descarga gratis e incluye 3 escaneos al día, un gimnasio y un plan. PRO elimina los límites.</p>
         </details>
         <details>
+          <summary>¿Hay versión para Android?</summary>
+          <p>Sí, como app web. Abre gymsensei.fitness/app en Chrome o en cualquier navegador moderno para escanear máquinas, aprender ejercicios y registrar entrenamientos. Es gratis con 3 escaneos al día e inicias sesión con Google o correo.</p>
+        </details>
+        <details>
           <summary>¿Qué dispositivos e idiomas admite?</summary>
-          <p>iPhone con iOS 17.6 o posterior. La app está en español, inglés, alemán, francés y ucraniano.</p>
+          <p>iPhone con iOS 17.6 o posterior, o la versión web en cualquier navegador moderno. La app está en español, inglés, alemán, francés y ucraniano.</p>
         </details>
       </div>
     </section>
@@ -455,7 +469,7 @@
           <img class="app-icon" src="/assets/icon-256.png" alt="Icono de la app GymSensei" width="96" height="96" loading="lazy">
           <h2>Tu gimnasio, <span class="red">descifrado.</span></h2>
           <p class="lead" style="margin:0 auto 26px">Descarga GymSensei y escanea tu primera máquina hoy mismo.</p>
-          <a class="btn" href="https://apps.apple.com/app/id6793186992">Descargar en el App Store</a>
+          <div class="btns"><a class="btn b-ios" href="https://apps.apple.com/app/id6793186992">Descargar en el App Store</a><a class="btn b-web" href="/app/?lang=es#/scan">Escanear en el navegador</a></div>
         </div>
       </div>
     </section>
@@ -465,6 +479,7 @@
     <div class="wrap">
       <div>
         <a href="https://apps.apple.com/app/id6793186992">App Store</a>
+        <a href="/app/?lang=es#/scan">App web</a>
         <a href="/es/machines/">Máquinas</a>
         <a href="/es/support">Soporte</a>
         <a href="/es/privacy">Privacidad</a>

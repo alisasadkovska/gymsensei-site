@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
+  <script>if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add("android")</script>
   <title>GymSensei — Scanner de machines de musculation et programmes d’entraînement pour iPhone</title>
   <meta name="description" content="Pointez votre iPhone vers n’importe quelle machine de la salle : GymSensei vous dit quels muscles elle fait travailler, comment la régler et quels exercices faire. Plus de 90 types d’équipements, des programmes et un coach vocal.">
   <link rel="canonical" href="https://gymsensei.fitness/fr/">
@@ -253,6 +254,15 @@
     .nav-links { align-items: center; }
     /* Bigger tap targets for footer links on phones */
     @media (max-width: 860px) { footer a { display: inline-block; padding: 10px 0; } }
+      /* App Store + web app buttons; Android puts the web app first */
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .cta .btns { justify-content: center; }
+    .btn.b-web, .android .btn.b-ios { background: var(--surface-high); color: var(--text); box-shadow: none; border: 1px solid var(--stroke); }
+    .btn.b-web:hover, .android .btn.b-ios:hover { background: var(--stroke); }
+    .android .btn.b-web { background: var(--accent); color: #fff; border-color: transparent; order: -1; }
+    .android .btn.b-web:hover { background: var(--accent-pressed); }
+    @media (max-width: 860px) { .wrap.hero { padding-left: 20px; padding-right: 20px; } }
+    @media (max-width: 520px) { .btns .btn { width: 100%; justify-content: center; } }
   </style>
 </head>
 <body>
@@ -293,11 +303,11 @@
         <span class="pill">Scanner de machines de musculation</span>
         <h1>Maîtrisez chaque machine <span class="red">de votre salle.</span></h1>
         <p class="lead">Pointez votre iPhone vers n’importe quelle machine de la salle. GymSensei vous dit quels muscles elle fait travailler, comment la régler et quels exercices faire — puis construit votre séance autour.</p>
-        <a class="btn" href="https://apps.apple.com/app/id6793186992">
+        <div class="btns"><a class="btn b-ios" href="https://apps.apple.com/app/id6793186992">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1zM5 19a1 1 0 1 0 0 2h14a1 1 0 1 0 0-2H5z"/></svg>
           Télécharger dans l’App Store
-        </a>
-        <p class="fine">Gratuit pour commencer · iPhone · iOS 17.6+</p>
+        </a><a class="btn b-web" href="/app/?lang=fr#/scan">Scanner dans le navigateur</a></div>
+        <p class="fine">Gratuit pour commencer · iPhone · iOS 17.6+<br>Android ou ordinateur ? Utilisez la version web : 3 scans gratuits par jour, rien à installer.</p>
       </div>
       <div class="hero-art">
         <picture>
@@ -443,8 +453,12 @@
           <p>GymSensei est gratuit avec 3 scans par jour, une salle et un programme. PRO supprime les limites.</p>
         </details>
         <details>
+          <summary>Existe-t-il une version Android ?</summary>
+          <p>Oui, sous forme d’app web. Ouvrez gymsensei.fitness/app dans Chrome ou tout navigateur récent pour scanner les machines, apprendre les exercices et enregistrer vos séances. C’est gratuit avec 3 scans par jour, et vous vous connectez avec Google ou par e-mail.</p>
+        </details>
+        <details>
           <summary>Quels appareils et quelles langues sont pris en charge ?</summary>
-          <p>iPhone avec iOS 17.6 ou version ultérieure. L’app est disponible en français, anglais, espagnol, allemand et ukrainien.</p>
+          <p>iPhone avec iOS 17.6 ou version ultérieure, ou la version web dans tout navigateur récent. L’app est disponible en français, anglais, espagnol, allemand et ukrainien.</p>
         </details>
       </div>
     </section>
@@ -455,7 +469,7 @@
           <img class="app-icon" src="/assets/icon-256.png" alt="Icône de l’app GymSensei" width="96" height="96" loading="lazy">
           <h2>Votre salle, <span class="red">décodée.</span></h2>
           <p class="lead" style="margin:0 auto 26px">Téléchargez GymSensei et scannez votre première machine dès aujourd’hui.</p>
-          <a class="btn" href="https://apps.apple.com/app/id6793186992">Télécharger dans l’App Store</a>
+          <div class="btns"><a class="btn b-ios" href="https://apps.apple.com/app/id6793186992">Télécharger dans l’App Store</a><a class="btn b-web" href="/app/?lang=fr#/scan">Scanner dans le navigateur</a></div>
         </div>
       </div>
     </section>
@@ -465,6 +479,7 @@
     <div class="wrap">
       <div>
         <a href="https://apps.apple.com/app/id6793186992">App Store</a>
+        <a href="/app/?lang=fr#/scan">App web</a>
         <a href="/fr/machines/">Machines</a>
         <a href="/fr/support">Assistance</a>
         <a href="/fr/privacy">Confidentialité</a>
