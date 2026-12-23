@@ -40,6 +40,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://gymsensei.fitness/og.png">
 
+  <link rel="preload" as="image" href="/assets/video/intro.webp" fetchpriority="high">
   <link rel="icon" href="/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
@@ -95,7 +96,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="/assets/site.css?v=6a8a16f3">
+  <link rel="stylesheet" href="/assets/site.css?v=d534bca9">
 </head>
 <body>
   <header class="top">
@@ -139,7 +140,13 @@
           </a><a class="btn b-web" href="/app/?lang=de#/scan">Im Browser scannen</a></div>
           <p class="fine">Kostenlos starten · iPhone · iOS 17.6+<br>Android oder Computer? Nutze die Web-Version: 3 Gratis-Scans pro Tag, ohne Installation.</p>
         </div>
-        <div class="stage"><img src="/assets/shots/scan-en.webp" alt="GymSensei erkennt auf einem Foto ein Rudergerät und eine Rückenstrecker-Bank" width="640" height="1354" fetchpriority="high"></div>
+        <div class="stage">
+          <video id="intro" src="/assets/video/intro.mp4" poster="/assets/video/intro.webp" width="720" height="1280" muted loop playsinline preload="metadata" aria-label="GymSensei in Aktion: Beinstrecker scannen und Namen, Muskeln und Ausführung sehen"></video>
+          <button type="button" id="intro-btn" aria-label="Video abspielen" data-play="Video abspielen" data-pause="Video anhalten">
+            <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
+            <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.6-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6z"/></svg>
+          </button>
+        </div>
       </div>
     </div>
 
@@ -283,5 +290,20 @@
       <div>© 2026 GymSensei · Entwickelt in der Ukraine</div>
     </div>
   </footer>
+  <script>
+(function () {
+  var v = document.getElementById("intro"), b = document.getElementById("intro-btn"), stopped = false;
+  function sync() { b.classList.toggle("playing", !v.paused); b.setAttribute("aria-label", v.paused ? b.dataset.play : b.dataset.pause); }
+  function play() { v.muted = true; var p = v.play(); if (p) p.catch(function () {}); }
+  v.addEventListener("play", sync); v.addEventListener("pause", sync);
+  b.addEventListener("click", function () { stopped = !v.paused; if (stopped) v.pause(); else play(); });
+  // Plays only while it's on screen, and waits for a tap if the visitor prefers less motion.
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) stopped = true;
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (e) {
+    if (!e[0].isIntersecting) v.pause(); else if (!stopped) play();
+  }, { threshold: .25 }).observe(v);
+  else if (!stopped) play();
+})();
+  </script>
 </body>
 </html>

@@ -13,7 +13,7 @@ from string import Template
 from strings import LANGS, T
 import web_app
 import layout
-from home_copy import HOME, POPULAR
+from home_copy import HOME, POPULAR, VIDEO
 
 ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
 BASE = "https://gymsensei.fitness"
@@ -68,6 +68,7 @@ $og_alternates
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://gymsensei.fitness/og.png">
 
+  <link rel="preload" as="image" href="/assets/video/intro.webp" fetchpriority="high">
   <link rel="icon" href="/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
@@ -92,7 +93,13 @@ $header
           </a><a class="btn b-web" href="$web_url">$web_btn</a></div>
           <p class="fine">$fine<br>$web_fine</p>
         </div>
-        <div class="stage"><img src="$shot_scan" alt="$alt_scan" width="640" height="1354" fetchpriority="high"></div>
+        <div class="stage">
+          <video id="intro" src="/assets/video/intro.mp4" poster="/assets/video/intro.webp" width="720" height="1280" muted loop playsinline preload="metadata" aria-label="$video_label"></video>
+          <button type="button" id="intro-btn" aria-label="$video_play" data-play="$video_play" data-pause="$video_pause">
+            <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
+            <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.6-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6z"/></svg>
+          </button>
+        </div>
       </div>
     </div>
 
@@ -170,6 +177,21 @@ $faq
   </main>
 
 $footer
+  <script>
+(function () {
+  var v = document.getElementById("intro"), b = document.getElementById("intro-btn"), stopped = false;
+  function sync() { b.classList.toggle("playing", !v.paused); b.setAttribute("aria-label", v.paused ? b.dataset.play : b.dataset.pause); }
+  function play() { v.muted = true; var p = v.play(); if (p) p.catch(function () {}); }
+  v.addEventListener("play", sync); v.addEventListener("pause", sync);
+  b.addEventListener("click", function () { stopped = !v.paused; if (stopped) v.pause(); else play(); });
+  // Plays only while it's on screen, and waits for a tap if the visitor prefers less motion.
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) stopped = true;
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (e) {
+    if (!e[0].isIntersecting) v.pause(); else if (!stopped) play();
+  }, { threshold: .25 }).observe(v);
+  else if (!stopped) play();
+})();
+  </script>
 </body>
 </html>
 """)
@@ -261,7 +283,7 @@ def render(code):
         header=layout.header(code, path(code), MACHINE_PATH(code), MACHINES_NAV[code], t["nav_how"], t["nav_support"],
                              APP, t["lang_label"], lang_menu, esc),
         footer=layout.footer(code, path(code), MACHINE_PATH(code), MACHINES_NAV[code], APP, t, esc),
-        shot_scan=shot(code, "scan"), alt_scan=esc(h["alt"]["scan"]), panels=panels, features=features,
+        video_label=esc(VIDEO[code][0]), video_play=esc(VIDEO[code][1]), video_pause=esc(VIDEO[code][2]), panels=panels, features=features,
         pop=esc(h["pop"]), pop_all=esc(h["pop_all"]), popular=popular, hubs=hubs,
         free_items=items(t["free_items"]), pro_items=items(t["pro_items"]), faq=faq,
         web_script=web_app.SCRIPT, web_url=web_app.link(code), web_btn=esc(web_app.WEB[code]["btn"]),

@@ -52,3 +52,12 @@ HOME = {
              look="Розпізнаний тренажер «метелик» і схожі тренажери під ним", prog="Графік обсягу тренувань та особисті рекорди")),
 }
 POPULAR = ["lat-pulldown", "leg-press", "chest-press", "seated-row", "pec-deck", "smith-machine", "leg-extension", "hip-abduction"]
+
+# Hero video: description, play, pause.
+VIDEO = {
+    "en": ("GymSensei in action: scan a leg extension machine, get its name, the muscles it trains and how to use it", "Play video", "Pause video"),
+    "es": ("GymSensei en acción: escanea una máquina de extensión de piernas y descubre su nombre, los músculos y cómo se usa", "Reproducir vídeo", "Pausar vídeo"),
+    "de": ("GymSensei in Aktion: Beinstrecker scannen und Namen, Muskeln und Ausführung sehen", "Video abspielen", "Video anhalten"),
+    "fr": ("GymSensei en action : scannez une machine leg extension et découvrez son nom, les muscles et son utilisation", "Lire la vidéo", "Mettre la vidéo en pause"),
+    "uk": ("GymSensei у дії: скануй тренажер для розгинання ніг і дізнайся його назву, мʼязи та техніку", "Відтворити відео", "Призупинити відео"),
+}

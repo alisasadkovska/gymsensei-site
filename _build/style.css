@@ -72,8 +72,12 @@ p { margin: 0; }
 .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: center; padding: 28px 0 40px; }
 .hero .lead { margin: 22px 0 30px; }
 .hero .fine { margin-top: 18px; }
-.stage { background: var(--brand); border-radius: 36px; height: 580px; overflow: hidden; display: flex; justify-content: center; padding-top: 48px; }
-.stage img { width: 320px; height: auto; align-self: flex-start; }
+.stage { position: relative; background: var(--brand); border-radius: 36px; padding: 36px; display: grid; place-items: center; }
+.stage video { width: min(100%, 316px); aspect-ratio: 9 / 16; object-fit: cover; background: #0A0A0B; border: 8px solid #0A0A0B; border-radius: 44px; }
+.stage button { position: absolute; right: 18px; bottom: 18px; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: #0A0A0B; color: #fff; cursor: pointer; }
+.stage button svg { width: 20px; height: 20px; }
+.stage button .i-pause, .stage button.playing .i-play { display: none; }
+.stage button.playing .i-pause { display: block; }
 
 /* Home: sections */
 section { padding: 64px 0; }
@@ -229,7 +233,6 @@ h1 small { display: block; font-size: 1.05rem; font-weight: 600; letter-spacing:
   .hero, .m-hero { grid-template-columns: 1fr; gap: 32px; }
   .hero { padding-top: 16px; }
   .m-hero .media { order: -1; }
-  .stage { height: 500px; }
   .panels { grid-template-columns: 1fr 1fr; }
   .panels .panel:nth-child(3) { grid-column: span 2; }
   .panel.wide { grid-column: span 2; }
@@ -246,8 +249,9 @@ h1 small { display: block; font-size: 1.05rem; font-weight: 600; letter-spacing:
   .panel.wide .txt { align-self: stretch; flex: none; padding-right: 28px; }
   .panel.wide .shot.up { min-height: 420px; padding-top: 0; flex: none; }
   .btns .btn { width: 100%; }
-  .stage { height: 440px; padding-top: 36px; border-radius: 30px; }
-  .stage img { width: 270px; }
+  .stage { padding: 28px; border-radius: 30px; }
+  .stage video { width: min(100% - 48px, 250px); }
+  .stage button { right: 6px; bottom: 10px; }
   .cta { grid-template-columns: 1fr; padding: 32px 24px; gap: 24px; border-radius: 28px; }
   .cta .app-icon { width: 88px; height: 88px; border-radius: 20px; order: -1; }
   .tags { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -18px; padding-right: 18px; }
