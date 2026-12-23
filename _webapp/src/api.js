@@ -5,18 +5,18 @@ export class ScanError extends Error {
   constructor(kind, quota) { super(kind); this.kind = kind; this.quota = quota; }
 }
 
-/** Resize to 1280 px on the long side, JPEG 0.8, base64 (no data: prefix). */
-export async function toPayload(blob) {
+/** Resize (1280 px on the long side by default), JPEG, base64 without the data: prefix. */
+export async function toPayload(blob, size = 1280, quality = 0.8) {
   const bitmap = await createImageBitmap(blob, { imageOrientation: "from-image" }).catch(() => null);
   const src = bitmap ?? await new Promise((res, rej) => {
     const img = new Image(); img.onload = () => res(img); img.onerror = rej;
     img.src = URL.createObjectURL(blob);
   });
-  const w = src.width, h = src.height, scale = Math.min(1, 1280 / Math.max(w, h));
+  const w = src.width, h = src.height, scale = Math.min(1, size / Math.max(w, h));
   const canvas = document.createElement("canvas");
   canvas.width = Math.round(w * scale); canvas.height = Math.round(h * scale);
   canvas.getContext("2d").drawImage(src, 0, 0, canvas.width, canvas.height);
-  const dataURL = canvas.toDataURL("image/jpeg", 0.8);
+  const dataURL = canvas.toDataURL("image/jpeg", quality);
   return dataURL.slice(dataURL.indexOf(",") + 1);
 }
 

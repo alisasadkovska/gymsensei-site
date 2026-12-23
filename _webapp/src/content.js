@@ -6,12 +6,12 @@ export const CATEGORIES = ["machine_pin", "machine_plate", "cable", "free_weight
 
 let equipmentPromise;
 export function loadEquipment() {
-  equipmentPromise ??= fetch(`${base}data/equipment.json`).then((r) => r.json());
+  equipmentPromise ??= fetch(`${base}data/equipment.json?v=${__BUILD__}`).then((r) => r.json());
   return equipmentPromise;
 }
 const exercisePromises = {};
 export function loadExercises(lang) {
-  exercisePromises[lang] ??= fetch(`${base}data/exercises.${lang}.json`).then((r) => r.json());
+  exercisePromises[lang] ??= fetch(`${base}data/exercises.${lang}.json?v=${__BUILD__}`).then((r) => r.json());
   return exercisePromises[lang];
 }
 

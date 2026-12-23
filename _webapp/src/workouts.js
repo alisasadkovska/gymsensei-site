@@ -119,6 +119,7 @@ export function useWorkoutStore(user, bodyWeightKg) {
     setActive(null); setHistory([]); setLoaded(false);
     if (!key) return;
     try { const raw = localStorage.getItem(key); if (raw) setActive(JSON.parse(raw)); } catch {}
+    if (!col) { setLoaded(true); return; }
     getDocs(query(col, orderBy("startedAt", "desc"), limit(200)))
       .then((snap) => setHistory(snap.docs.map((d) => fromFirestore(d.id, d.data()))))
       .catch(() => {})
@@ -143,8 +144,8 @@ export function useWorkoutStore(user, bodyWeightKg) {
     });
   }, [persist]);
 
-  const start = useCallback(() => {
-    const w = { id: uuid(), startedAt: Date.now(), finishedAt: null, title: "", exercises: [], pausedSeconds: 0, pausedAt: null, lastActivityAt: Date.now() };
+  const start = useCallback((title = "") => {
+    const w = { id: uuid(), startedAt: Date.now(), finishedAt: null, title, exercises: [], pausedSeconds: 0, pausedAt: null, lastActivityAt: Date.now() };
     persist(w); setActive(w);
   }, [persist]);
 
@@ -162,6 +163,18 @@ export function useWorkoutStore(user, bodyWeightKg) {
     mutate((w) => ({ ...w, exercises: w.exercises.map((e) => (e.id === ex.id ? ex : e)) })), [mutate]);
   const removeExercise = useCallback((id) =>
     mutate((w) => ({ ...w, exercises: w.exercises.filter((e) => e.id !== id) })), [mutate]);
+  /** Guided session: the next open set of this exercise is done. */
+  const recordSet = useCallback((planned, reps, weightKg) => mutate((w) => {
+    const ex = w.exercises.find((e) => e.slug === planned.slug);
+    if (!ex) {
+      const sets = Array.from({ length: planned.sets }, (_, i) => ({ id: uuid(), reps, weightKg, done: i === 0 }));
+      return { ...w, exercises: [...w.exercises, { id: uuid(), slug: planned.slug, equipmentId: planned.equipmentId ?? null, unilateral: false, sets }] };
+    }
+    const i = ex.sets.findIndex((s) => !s.done);
+    const sets = i < 0 ? [...ex.sets, { id: uuid(), reps, weightKg, done: true }]
+      : ex.sets.map((s, j) => (j === i ? { ...s, reps, weightKg, done: true } : s));
+    return { ...w, exercises: w.exercises.map((e) => (e.id === ex.id ? { ...ex, sets } : e)) };
+  }), [mutate]);
   const setTitle = useCallback((title) => mutate((w) => ({ ...w, title })), [mutate]);
   const togglePause = useCallback(() => mutate((w) => (w.pausedAt
     ? { ...w, pausedSeconds: (w.pausedSeconds ?? 0) + Math.max(0, Date.now() - w.pausedAt) / 1000, pausedAt: null }
@@ -225,6 +238,6 @@ export function useWorkoutStore(user, bodyWeightKg) {
   }, [active, finish]);
 
   return { active, history, loaded, lastFinished, setLastFinished, autoStopped, setAutoStopped,
-           start, addExercise, updateExercise, removeExercise, setTitle, togglePause, discard, finish,
+           start, addExercise, updateExercise, removeExercise, recordSet, setTitle, togglePause, discard, finish,
            logPast, remove, lastPerformance };
 }

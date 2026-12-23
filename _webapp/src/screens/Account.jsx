@@ -4,6 +4,7 @@ import { useApp } from "../App.jsx";
 import { LANGS } from "../i18n.js";
 import { signOut, deleteAccount, writeUnits } from "../firebase.js";
 import { APP_STORE_URL, PAYMENTS_ENABLED, SITE_URL } from "../config.js";
+import { clearChats } from "../ai.js";
 import { portalURL } from "../paddle.js";
 import { Icon, Sheet } from "../ui.jsx";
 import { Install } from "./Install.jsx";
@@ -31,7 +32,8 @@ export default function AccountScreen() {
   const legal = (page) => `${SITE_URL}${lang === "en" ? "" : "/" + lang}/${page}`;
 
   const doDelete = async () => {
-    try { await deleteAccount(); setConfirmDelete(false); }
+    const uid = user.uid;
+    try { await deleteAccount(); clearChats(uid); setConfirmDelete(false); }
     catch (e) {
       setDeleteError(t(e?.code === "auth/requires-recent-login" ? "web.account.delete.recent" : "account.delete.error.title"));
     }
@@ -114,7 +116,7 @@ export default function AccountScreen() {
 
         {user && (
           <div className="stack-sm">
-            <button className="btn btn-secondary" onClick={() => signOut()}><Icon name="logout" size={20} /> {t("account.signout")}</button>
+            <button className="btn btn-secondary" onClick={() => { clearChats(user.uid); signOut(); }}><Icon name="logout" size={20} /> {t("account.signout")}</button>
             <button className="btn btn-tertiary" style={{ color: "var(--accent)" }} onClick={() => setConfirmDelete(true)}>
               {t("account.delete.button")}
             </button>

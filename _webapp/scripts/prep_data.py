@@ -28,7 +28,7 @@ for lang in LANGS:
 
 # Strings from Localizable.xcstrings, converted to {0}/{1} placeholders.
 cat = json.load(open(f"{SRC}/Resources/Localizable.xcstrings"))["strings"]
-KEEP = re.compile(r"^(tab|result|common|detail|library|favorites|consent|network|scan|scanhistory|account|category|difficulty|muscle|workout|plans|plan|history|progress|session|unit|paywall)\.")
+KEEP = re.compile(r"^(tab|result|common|detail|library|favorites|consent|network|scan|scanhistory|account|category|difficulty|muscle|workout|plans|plan|history|progress|session|unit|paywall|gym|goal|photoplan|ask)\.")
 def conv(v):
     n = [0]
     def rep(m):

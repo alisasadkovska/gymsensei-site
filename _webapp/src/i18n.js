@@ -29,7 +29,7 @@ export function effectiveLang(choice) {
 
 const base = import.meta.env.BASE_URL;
 export async function loadStrings(lang) {
-  const r = await fetch(`${base}data/strings.${lang}.json`);
+  const r = await fetch(`${base}data/strings.${lang}.json?v=${__BUILD__}`);
   return r.json();
 }
 

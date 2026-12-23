@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useApp } from "../App.jsx";
 import { hasVideo, muscleKey, posterURL, videoURL } from "../content.js";
 import { BackBar } from "./Machine.jsx";
+import { AskSensei } from "./Ask.jsx";
 
 export default function ExerciseScreen() {
   const { t, exercises, route, byId } = useApp();
@@ -35,6 +36,7 @@ export default function ExerciseScreen() {
             {x.p.map((m) => <span key={m} className="chip">{t(muscleKey(m))}</span>)}
           </div>
         </div>
+        <AskSensei slug={slug} />
         {x.i.length > 0 && (
           <div className="card stack-sm">
             <h2 className="h2">{t("detail.steps")}</h2>

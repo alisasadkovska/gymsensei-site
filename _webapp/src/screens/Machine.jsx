@@ -2,6 +2,7 @@
 import { useApp, back } from "../App.jsx";
 import { muscleKey, musclesFor, nameOf, posterSlug } from "../content.js";
 import { Heart, Icon, Thumb } from "../ui.jsx";
+import { AskSensei } from "./Ask.jsx";
 
 export function BackBar({ t, fallback, right }) {
   return (
@@ -53,6 +54,7 @@ export default function MachineScreen() {
           <h1 className="machine-name">{nameOf(e, lang)}</h1>
           <span className="chip chip-accent">{t(`category.${e.category}`)}</span>
         </div>
+        <AskSensei machine={e} />
         {muscles.length > 0 && (
           <div className="card stack-sm">
             <h2 className="h2">{t("detail.muscles")}</h2>

@@ -146,20 +146,6 @@
   "fr": "Encore {0} scans gratuits aujourd'hui",
   "uk": "Сьогодні лишилося безкоштовних сканувань: {0}"
  },
- "web.plans.title": {
-  "en": "Plans and workouts are coming to the web",
-  "de": "Pläne und Workouts kommen bald ins Web",
-  "es": "Los planes y entrenos llegan pronto a la web",
-  "fr": "Les programmes et séances arrivent bientôt sur le web",
-  "uk": "Плани й тренування скоро з'являться у веб-версії"
- },
- "web.plans.subtitle": {
-  "en": "Scan machines and learn every exercise here today. The iPhone app already has plans, guided workouts and progress.",
-  "de": "Scanne Geräte und lerne jede Übung schon heute hier. Die iPhone-App hat bereits Pläne, geführte Workouts und Fortschritt.",
-  "es": "Escanea máquinas y aprende cada ejercicio aquí desde hoy. La app de iPhone ya tiene planes, entrenos guiados y progreso.",
-  "fr": "Scannez les machines et apprenez chaque exercice ici dès aujourd'hui. L'app iPhone propose déjà programmes, séances guidées et progression.",
-  "uk": "Скануй тренажери й вивчай вправи тут уже сьогодні. У застосунку для iPhone вже є плани, тренування з підказками та прогрес."
- },
  "web.app.iphone": {
   "en": "Get the iPhone app",
   "de": "iPhone-App laden",
@@ -215,20 +201,6 @@
   "es": "Atrás",
   "fr": "Retour",
   "uk": "Назад"
- },
- "web.plans.soon": {
-  "en": "Plans and gyms are coming to the web",
-  "de": "Pläne und Studios kommen bald ins Web",
-  "es": "Los planes y gimnasios llegan pronto a la web",
-  "fr": "Les programmes et salles arrivent bientôt sur le web",
-  "uk": "Плани й зали скоро з'являться у веб-версії"
- },
- "web.plans.soon.subtitle": {
-  "en": "Workouts and history already work here. The iPhone app has plans built from your gym.",
-  "de": "Workouts und Verlauf funktionieren hier schon. Die iPhone-App hat Pläne aus deinem Studio.",
-  "es": "Los entrenos y el historial ya funcionan aquí. La app de iPhone tiene planes creados para tu gimnasio.",
-  "fr": "Les séances et l'historique fonctionnent déjà ici. L'app iPhone propose des programmes créés pour votre salle.",
-  "uk": "Тренування та історія вже працюють тут. У застосунку для iPhone є плани для твого залу."
  },
  "web.workout.signin": {
   "en": "Sign in to log workouts. Your history is saved to your account.",
@@ -516,5 +488,82 @@
   "es": "Después, vuelve a tocar «Añadir a pantalla de inicio».",
   "fr": "Puis touchez à nouveau « Ajouter à l’écran d’accueil ».",
   "uk": "Потім знову натисни тут «Додати на головний екран»."
+ },
+ "web.signin.plan": {
+  "en": "Sign in to build a plan",
+  "de": "Melde dich an, um einen Plan zu erstellen",
+  "es": "Inicia sesión para crear un plan",
+  "fr": "Connectez-vous pour créer un programme",
+  "uk": "Увійди, щоб скласти план"
+ },
+ "web.signin.gym": {
+  "en": "Sign in to save your gym",
+  "de": "Melde dich an, um dein Gym zu speichern",
+  "es": "Inicia sesión para guardar tu gimnasio",
+  "fr": "Connectez-vous pour enregistrer votre salle",
+  "uk": "Увійди, щоб зберегти свій зал"
+ },
+ "web.signin.ask": {
+  "en": "Sign in to ask Sensei",
+  "de": "Melde dich an, um Sensei zu fragen",
+  "es": "Inicia sesión para preguntar a Sensei",
+  "fr": "Connectez-vous pour interroger Sensei",
+  "uk": "Увійди, щоб запитати Сенсея"
+ },
+ "web.plan.swap": {
+  "en": "Swap exercise",
+  "de": "Übung tauschen",
+  "es": "Cambiar ejercicio",
+  "fr": "Changer d’exercice",
+  "uk": "Замінити вправу"
+ },
+ "web.gym.options": {
+  "en": "Gym options",
+  "de": "Gym-Optionen",
+  "es": "Opciones del gimnasio",
+  "fr": "Options de la salle",
+  "uk": "Дії із залом"
+ },
+ "web.photoplan.cost": {
+  "en": "Uses 1 of your free scans. Left today: {0}",
+  "de": "Verbraucht 1 deiner Gratis-Scans. Heute übrig: {0}",
+  "es": "Usa 1 de tus escaneos gratis. Te quedan hoy: {0}",
+  "fr": "Utilise 1 de vos scans gratuits. Restants aujourd’hui : {0}",
+  "uk": "Використовує 1 безкоштовне сканування. Залишилось сьогодні: {0}"
+ },
+ "web.ask.none": {
+  "en": "You have used your 3 free questions. Unlimited answers are part of PRO in the iPhone app.",
+  "de": "Du hast deine 3 Gratisfragen genutzt. Unbegrenzte Antworten gibt es mit PRO in der iPhone-App.",
+  "es": "Has usado tus 3 preguntas gratis. Las respuestas ilimitadas forman parte de PRO en la app para iPhone.",
+  "fr": "Vous avez utilisé vos 3 questions gratuites. Les réponses illimitées font partie de PRO dans l’app iPhone.",
+  "uk": "3 безкоштовні запитання вже використано. Необмежені відповіді доступні з PRO у застосунку для iPhone."
+ },
+ "web.guided.running": {
+  "en": "A workout is already running",
+  "de": "Es läuft bereits ein Workout",
+  "es": "Ya hay un entrenamiento en curso",
+  "fr": "Une séance est déjà en cours",
+  "uk": "Тренування вже триває"
+ },
+ "web.guided.running.message": {
+  "en": "Continue it, or discard it and start this one.",
+  "de": "Setze es fort oder verwirf es und starte dieses.",
+  "es": "Continúalo, o descártalo y empieza este.",
+  "fr": "Continuez-la, ou supprimez-la pour lancer celle-ci.",
+  "uk": "Продовж його або видали й почни це."
+ },
+ "web.guided.replace": {
+  "en": "Discard and start this one",
+  "de": "Verwerfen und dieses starten",
+  "es": "Descartar y empezar este",
+  "fr": "Supprimer et lancer celle-ci",
+  "uk": "Видалити й почати це"
+ },
+ "web.guided.voice": {
+  "en": "Voice coach",
+  "de": "Sprachcoach",
+  "es": "Entrenador por voz",
+  "fr": "Coach vocal",
+  "uk": "Голосовий тренер"
  }
 }

@@ -1,11 +1,11 @@
-// Plans tab: Plans | Gyms | Workout | History, as on iPhone. Workout and
-// History work on the web; Plans and Gyms point to the iPhone app for now.
+// Plans tab: Plans | Gyms | Workout | History, as on iPhone.
 import { useMemo, useState } from "react";
 import { useApp } from "../App.jsx";
-import { APP_STORE_URL } from "../config.js";
 import { headline } from "../format.js";
 import { AUTO_STOP_CHOICES, AUTO_STOP_KEY, autoStopMinutes, duration, kcal, totalSets, totalVolume } from "../workouts.js";
-import { Icon, Sheet, themedImg } from "../ui.jsx";
+import { Icon } from "../ui.jsx";
+import { GymsSection } from "./Gyms.jsx";
+import { PlanCard } from "./PlanParts.jsx";
 import { ActionCard, DateBadge, SummaryCard } from "./WorkoutParts.jsx";
 
 const SECTIONS = ["plans", "gyms", "workout", "history"];
@@ -15,8 +15,8 @@ const SORTS = {
 };
 
 export default function PlansScreen() {
-  const { t, lang, user, requireSignIn, workouts: W, exercises } = useApp();
-  const [section, setSection] = useState(() => { try { return localStorage.getItem("plans.section") || "workout"; } catch { return "workout"; } });
+  const { t, lang, user, requireSignIn, workouts: W, exercises, training, openPaywall } = useApp();
+  const [section, setSection] = useState(() => { try { return localStorage.getItem("plans.section") || "plans"; } catch { return "plans"; } });
   const [q, setQ] = useState("");
   const [sort, setSort] = useState("newest");
   const [autoStop, setAutoStop] = useState(autoStopMinutes);
@@ -32,6 +32,10 @@ export default function PlansScreen() {
   }, [W.history, q, sort, lang, exercises]);
 
   const startWorkout = () => (user ? (location.hash = "#/plans/session") : requireSignIn(() => (location.hash = "#/plans/session"), "web.signin.workout"));
+  const openPlan = (kind) => {
+    const go = () => (training.canCreatePlan ? (location.hash = `#/plans/${kind}`) : openPaywall());
+    if (user) go(); else requireSignIn(go, "web.signin.plan");
+  };
   const logPast = () => (user ? (location.hash = "#/plans/past") : requireSignIn(() => (location.hash = "#/plans/past"), "web.signin.workout"));
 
   return (
@@ -46,17 +50,17 @@ export default function PlansScreen() {
       </div>
 
       <div className="stack" style={{ marginTop: 16 }}>
-        {(section === "plans" || section === "gyms") && (
-          <div className="card dialog" style={{ padding: 24 }}>
-            <img className="mascot" src={themedImg("paywall-mascot")} alt="" />
-            <h2>{t("web.plans.soon")}</h2>
-            <p>{t("web.plans.soon.subtitle")}</p>
-            <div className="stack-sm">
-              <button className="btn btn-primary" onClick={() => pick("workout")}><Icon name="plus" /> {t("plans.start")}</button>
-              <a className="btn btn-secondary" href={APP_STORE_URL} target="_blank" rel="noopener"><Icon name="phone" /> {t("web.app.iphone")}</a>
-            </div>
-          </div>
+        {section === "plans" && (
+          <>
+            <ActionCard icon="wand" title={t("plans.create")} subtitle={t("plans.create.subtitle")} onClick={() => openPlan("new")} />
+            <ActionCard icon="photoPerson" title={t("photoplan.entry")} subtitle={t("photoplan.entry.subtitle")} onClick={() => openPlan("photo")} />
+            {user && !training.loaded && <div className="spinner" />}
+            {(!user || (training.loaded && !training.plans.length)) && <div className="card muted small">{t("plans.empty")}</div>}
+            <div className="workout-grid">{training.plans.map((p) => <PlanCard key={p.id} plan={p} />)}</div>
+          </>
         )}
+
+        {section === "gyms" && <GymsSection />}
 
         {section === "workout" && (
           <>

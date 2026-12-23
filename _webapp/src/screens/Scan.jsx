@@ -6,6 +6,7 @@ import { nameOf } from "../content.js";
 import { Heart, Icon, Sheet, Thumb, themedImg } from "../ui.jsx";
 import { isConfigured } from "../config.js";
 import { Install, InstallTip } from "./Install.jsx";
+import { AddToGym } from "./Gyms.jsx";
 
 const CONSENT_KEY = "aiConsent.v1";
 const hasConsent = () => { try { return localStorage.getItem(CONSENT_KEY) === "1"; } catch { return false; } };
@@ -212,7 +213,6 @@ export default function ScanScreen() {
             <div className="consent-points">
               <div><Icon name="noStore" />{t("consent.point.notStored")}</div>
               <div><Icon name="photo" />{t("consent.point.onlyThis")}</div>
-              <div><Icon name="gear" />{t("consent.point.change")}</div>
             </div>
             <div className="stack-sm">
               <button className="btn btn-primary" onClick={() => {
@@ -264,6 +264,7 @@ function Results({ onClose }) {
             <Icon name="chevron" size={16} className="chev" />
           </button>
         ))}
+        <AddToGym ids={matches.map((m) => m.equipment_id)} />
         <InstallTip />
       </div>
     </Sheet>

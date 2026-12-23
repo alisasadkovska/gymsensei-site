@@ -9,10 +9,11 @@ import { clock, headline, weightText } from "../format.js";
 import { completedSets, duration, fromKg, newExercise, newSet, toKg, trim, uuid } from "../workouts.js";
 import { Icon, Sheet, Thumb, themedImg } from "../ui.jsx";
 import { writeBodyWeight } from "../firebase.js";
+import { useConsent } from "./Consent.jsx";
 import { DateBadge, ExerciseThumb, Stat, WorkoutStats } from "./WorkoutParts.jsx";
 
 // ----- Countdown (3, 2, 1, Go!) -----
-function Countdown({ onDone }) {
+export function Countdown({ onDone }) {
   const { t } = useApp();
   const [step, setStep] = useState(3);
   useEffect(() => {
@@ -189,6 +190,7 @@ function MachineScan({ onPick, onClose }) {
   const { t, lang, byId, exercises, isPro, scansLeft, openPaywall } = useApp();
   const fileRef = useRef(null);
   const [state, setState] = useState({ step: "pick" }); // pick | busy | results | error
+  const [askConsent, consentSheet] = useConsent();
   useEffect(() => { fileRef.current?.click(); }, []);
   const send = async (file) => {
     setState({ step: "busy" });
@@ -208,7 +210,8 @@ function MachineScan({ onPick, onClose }) {
   return (
     <Sheet title={t("workout.scanMachine")} onClose={onClose} closeLabel={t("common.close")}>
       <input ref={fileRef} type="file" accept="image/*" capture="environment" hidden
-             onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) send(f); }} />
+             onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) askConsent(() => send(f)); }} />
+      {consentSheet}
       {state.step === "pick" && (
         <div className="stack-sm">
           <p className="muted" style={{ margin: 0 }}>{t("workout.scan.hint")}</p>

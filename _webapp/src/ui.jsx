@@ -38,6 +38,15 @@ const paths = {
   chevronDown: <path d="m6 9 6 6 6-6"/>,
   pause: <><rect x="6.5" y="5" width="3.5" height="14" rx="1"/><rect x="14" y="5" width="3.5" height="14" rx="1"/></>,
   resume: <path d="M8 5.5v13l10.5-6.5z"/>,
+  wand: <><path d="m4 20 11-11M13.5 7.5l3 3"/><path d="M18 3v4M16 5h4M8 4v3M6.5 5.5h3M19 14v3M17.5 15.5h3"/></>,
+  photoPerson: <><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><circle cx="12" cy="10" r="2.5"/><path d="M7.5 17c.7-2.4 2.400-3.500 4.500-3.500s3.800 1.100 4.500 3.500"/></>,
+  swap: <><path d="M4 9a8 8 0 0 1 14-2.500L20 9M20 4v5h-5"/><path d="M20 15a8 8 0 0 1-14 2.500L4 15M4 20v-5h5"/></>,
+  speaker: <><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></>,
+  speakerOff: <><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path d="m16 9.500 5 5M21 9.500l-5 5"/></>,
+  arrowUp: <path d="M12 19V5M6 11l6-6 6 6"/>,
+  check: <path d="m5 12.500 4.500 4.500L19 7.500"/>,
+  skip: <path d="M6 6v12l9-6zM18 6v12"/>,
+  forward: <path d="M4 6v12l8-6zM12 6v12l8-6z"/>,
 };
 
 export function Icon({ name, size = 22, fill = false, stroke = 2, ...rest }) {

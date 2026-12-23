@@ -3,6 +3,7 @@ import { I18n, effectiveLang, loadStrings, makeT, storedLang } from "./i18n.js";
 import { loadEquipment, loadExercises } from "./content.js";
 import { useUser, useUserDoc, writeFavorites, utcDay } from "./firebase.js";
 import { useWorkoutStore } from "./workouts.js";
+import { useTraining } from "./training.js";
 import { FREE_LIMIT, PAYMENTS_ENABLED } from "./config.js";
 import { Icon, Sheet, SenseiBackground, Spinner } from "./ui.jsx";
 import ScanScreen from "./screens/Scan.jsx";
@@ -11,6 +12,10 @@ import MachineScreen from "./screens/Machine.jsx";
 import ExerciseScreen from "./screens/Exercise.jsx";
 import PlansScreen from "./screens/Plans.jsx";
 import SessionScreen, { PastWorkoutScreen } from "./screens/Session.jsx";
+import { PlanBuilderScreen, PlanDetailScreen } from "./screens/PlanScreens.jsx";
+import PhotoPlanScreen from "./screens/PhotoPlan.jsx";
+import { GymDetailScreen } from "./screens/Gyms.jsx";
+import GuidedScreen from "./screens/Guided.jsx";
 import WorkoutDetailScreen from "./screens/WorkoutDetail.jsx";
 import AccountScreen from "./screens/Account.jsx";
 import SignInSheet from "./screens/SignIn.jsx";
@@ -34,7 +39,7 @@ function parseHash() {
   const tab = TABS.some((t) => t.id === parts[0]) ? parts[0] : "scan";
   const m = parts[1] === "m" ? parts[2] : null;
   const e = m && parts[3] === "e" ? parts[4] : null;
-  // Plans: #/plans/session, #/plans/past, #/plans/w/<id>
+  // Plans: session, past, w/<id>, new, photo, p/<plan>, go/<plan>/<day>, gym/<id>
   const sub = tab === "plans" && !m ? parts.slice(1) : [];
   return { tab, machine: m, exercise: e, sub };
 }
@@ -99,8 +104,10 @@ export default function App() {
   const unit = userDoc?.units === "lb" ? "lb" : "kg";
   const bodyWeightKg = typeof userDoc?.weightKg === "number" ? userDoc.weightKg : null;
   const workouts = useWorkoutStore(user, bodyWeightKg);
+  // Free launch: no gym or plan limits until PRO can be bought here.
+  const training = useTraining(user, isPro || !PAYMENTS_ENABLED);
 
-  const ctx = { t, lang, unit, bodyWeightKg, workouts, user, userDoc, equipment, byId, exercises, favs, toggleFavorite,
+  const ctx = { t, lang, unit, bodyWeightKg, workouts, training, user, userDoc, equipment, byId, exercises, favs, toggleFavorite,
                 requireSignIn, isPro, openPaywall, scansLeft, scan, setScan, route, setLanguage, choice };
 
   const ready = strings && equipment && exercises;
@@ -112,6 +119,17 @@ export default function App() {
   else if (route.tab === "library") screen = <LibraryScreen />;
   else if (route.tab === "plans" && route.sub[0] === "session") screen = <SessionScreen />;
   else if (route.tab === "plans" && route.sub[0] === "past") screen = <PastWorkoutScreen />;
+  else if (route.tab === "plans" && ["new", "photo", "p", "go", "gym"].includes(route.sub[0])) {
+    const [kind, id, day] = route.sub;
+    if (user === undefined) screen = <Spinner />;
+    else if (!user) screen = <PlansScreen />;
+    else if (kind === "new" && training.canCreatePlan) screen = <PlanBuilderScreen />;
+    else if (kind === "photo" && training.canCreatePlan) screen = <PhotoPlanScreen />;
+    else if (kind === "p") screen = <PlanDetailScreen key={id} id={id} />;
+    else if (kind === "go") screen = <GuidedScreen key={id + day} planId={id} dayId={day} />;
+    else if (kind === "gym") screen = <GymDetailScreen key={id} id={id} />;
+    else screen = <PlansScreen />;
+  }
   else if (route.tab === "plans" && route.sub[0] === "w") screen = <WorkoutDetailScreen id={route.sub[1]} />;
   else if (route.tab === "plans") screen = <PlansScreen />;
   else screen = <AccountScreen />;
