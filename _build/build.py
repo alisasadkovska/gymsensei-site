@@ -272,7 +272,7 @@ def render(code):
     }
     jsonld = json.dumps({"@context": "https://schema.org", "@graph": [
         {"@type": "WebSite", "@id": f"{BASE}/#site", "name": "GymSensei", "url": f"{BASE}/", "publisher": {"@id": f"{BASE}/#org"}},
-        {"@type": "Organization", "@id": f"{BASE}/#org", "name": "GymSensei", "url": f"{BASE}/", "logo": f"{BASE}/assets/icon-512.png"},
+        {"@type": "Organization", "@id": f"{BASE}/#org", "name": "GymSensei", "url": f"{BASE}/", "logo": f"{BASE}/assets/icon-512.png", "sameAs": layout.social_links()},
         app,
     ]}, ensure_ascii=False, indent=2).replace("\n", "\n  ")
     jsonld = "  " + jsonld
