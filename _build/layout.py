@@ -1,6 +1,16 @@
 """Header and footer shared by every page: home, machines, event, support, privacy."""
 import web_app
 
+APP = "https://apps.apple.com/app/id6793186992"
+PROVIDER = "122411154"  # App Store Connect provider ID (pt)
+
+
+def store(campaign):
+    """App Store link counted in App Store Connect > Analytics > Campaigns.
+    A campaign shows up only after 5 first-time downloads, so keep them few:
+    website, webmachines, webnewyear, webapp."""
+    return f"{APP}?pt={PROVIDER}&ct={campaign}&mt=8"
+
 GLOBE = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
          'aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>')
 GET = {"en": "Get the app", "es": "Descargar", "de": "App laden", "fr": "Télécharger", "uk": "Завантажити"}

@@ -18,6 +18,7 @@ from home_copy import HOME, POPULAR, VIDEO
 ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
 BASE = "https://gymsensei.fitness"
 APP = "https://apps.apple.com/app/id6793186992"
+STORE = layout.store("website")
 CSS = Path(__file__).with_name("style.css").read_text()
 # The version makes browsers fetch the file again after a change.
 STYLE = f'<link rel="stylesheet" href="/assets/site.css?v={hashlib.sha1(CSS.encode()).hexdigest()[:8]}">'
@@ -53,7 +54,7 @@ $alternates
   <meta name="color-scheme" content="dark light">
 
   <!-- Safari shows an "Open in App Store" banner on iPhone -->
-  <meta name="apple-itunes-app" content="app-id=6793186992">
+  <meta name="apple-itunes-app" content="app-id=6793186992, affiliate-data=pt=122411154&amp;ct=website">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="GymSensei">
@@ -278,11 +279,11 @@ def render(code):
 
     e.update(title=esc(h["title"]), description=esc(h["description"]))
     return PAGE.substitute(
-        e, lang=code, url=url(code), app=APP, style=STYLE,
+        e, lang=code, url=url(code), app=STORE, style=STYLE,
         alternates=alternates, og_alternates=og_alternates, jsonld=jsonld,
         header=layout.header(code, path(code), MACHINE_PATH(code), MACHINES_NAV[code], t["nav_how"], t["nav_support"],
-                             APP, t["lang_label"], lang_menu, esc),
-        footer=layout.footer(code, path(code), MACHINE_PATH(code), MACHINES_NAV[code], APP, t, esc),
+                             STORE, t["lang_label"], lang_menu, esc),
+        footer=layout.footer(code, path(code), MACHINE_PATH(code), MACHINES_NAV[code], STORE, t, esc),
         video_label=esc(VIDEO[code][0]), video_play=esc(VIDEO[code][1]), video_pause=esc(VIDEO[code][2]), panels=panels, features=features,
         pop=esc(h["pop"]), pop_all=esc(h["pop_all"]), popular=popular, hubs=hubs,
         free_items=items(t["free_items"]), pro_items=items(t["pro_items"]), faq=faq,
@@ -317,7 +318,7 @@ def render_legal(code, page):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="apple-itunes-app" content="app-id=6793186992">
+<meta name="apple-itunes-app" content="app-id=6793186992, affiliate-data=pt=122411154&amp;ct=website">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{legal_url(code, page)}">
@@ -329,13 +330,13 @@ def render_legal(code, page):
 {STYLE}
 </head>
 <body>
-{layout.header(code, home, home + "machines/", MACHINES_NAV[code], T[code]["nav_how"], T[code]["nav_support"], APP, T[code]["lang_label"], menu, esc)}
+{layout.header(code, home, home + "machines/", MACHINES_NAV[code], T[code]["nav_how"], T[code]["nav_support"], STORE, T[code]["lang_label"], menu, esc)}
 
   <main class="wrap"><div class="legal">
 {main}
   </div></main>
 
-{layout.footer(code, home, home + "machines/", MACHINES_NAV[code], APP, T[code], esc)}
+{layout.footer(code, home, home + "machines/", MACHINES_NAV[code], STORE, T[code], esc)}
 </body>
 </html>
 """

@@ -98,7 +98,7 @@ def make(ctx):
 
     def render(code):
         c, t, u = COPY[code], T[code], MUI[code]
-        app = f"{APP}?pt=&ct=web_newyear_{code}"
+        app = layout.store("webnewyear")
         imgs = ["scan", "plan", "learn"]
         steps = "\n".join(f"""          <article class="step">
             <picture>

@@ -99,7 +99,7 @@ PAGE = """<!DOCTYPE html>
   <meta name="theme-color" content="#0A0A0B" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
   <meta name="color-scheme" content="dark light">
-  <meta name="apple-itunes-app" content="app-id=6793186992">
+  <meta name="apple-itunes-app" content="app-id=6793186992, affiliate-data=pt=122411154&amp;ct=webmachines">
 
   <meta property="og:type" content="{og_type}">
   <meta property="og:site_name" content="GymSensei">
@@ -149,7 +149,7 @@ def make(ctx):
         return BASE + page_path(code, slug)
 
     def app_link(code, slug):
-        return f"{APP}?pt=&ct=web_{slug or 'machines'}_{code}"
+        return layout.store("webmachines")
 
     def name(slug, code):
         return BY_SLUG[slug]["names"][code]

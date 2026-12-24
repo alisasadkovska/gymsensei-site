@@ -17,7 +17,7 @@ export const isConfigured = !firebaseConfig.apiKey.startsWith("PASTE");
 
 export const FUNCTIONS_URL = "https://us-central1-gymsensei-7f3c4.cloudfunctions.net";
 export const MEDIA_URL = "https://pub-3447d4dd2f624b1b9edc3070fd781b52.r2.dev/";
-export const APP_STORE_URL = "https://apps.apple.com/app/id6793186992";
+export const APP_STORE_URL = "https://apps.apple.com/app/id6793186992?pt=122411154&ct=webapp&mt=8";
 export const SITE_URL = "https://gymsensei.fitness";
 export const FREE_LIMIT = 3;
 
