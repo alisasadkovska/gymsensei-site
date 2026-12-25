@@ -9,16 +9,17 @@ import re
 import web_app
 import layout
 from intros_en import INTRO_EN
+from cards_copy import CARDS, CARD_UI
 from seo_copy import MTITLES, MDESC, MDESC_MORE, LEVEL, LEVELS, EX_COUNT, HUBS, HUB_UI, INDEX_TITLE, INDEX_DESC
 from machines_copy import (MACHINES, MUSCLES, NAMES, UI, AUTO_IDS, CATEGORY_LABEL,
                            CATEGORY_PHRASE, AUTO_INTRO, AND, LOWER_IN_TEXT, FILTER_UI, FILTER_MUSCLES)
 
 MEDIA = "https://pub-3447d4dd2f624b1b9edc3070fd781b52.r2.dev"
 DATA = json.loads(Path(__file__).with_name("machines_data.json").read_text())
-UPDATED = "2026-12-23"
+UPDATED = "2026-12-25"
 LANG_CODES = ["en", "de", "es", "fr", "uk"]
 CATEGORY_ORDER = ["machine_pin", "machine_plate", "cable", "free_weights", "benches_racks",
-                  "bodyweight_station", "cardio", "functional"]
+                  "bodyweight", "bodyweight_station", "cardio", "functional"]
 
 
 def _plain(name):
@@ -65,6 +66,11 @@ def _catalog():
             if nm in seen:
                 item["names"] = dict(item["names"], **{c: f"{nm} ({CATEGORY_LABEL[item['category']][c]})"})
             seen[nm] = True
+    # The library cards without a machine lead to each other.
+    machines = list(items)
+    slugs = [c["slug"] for c in CARDS]
+    cards = [dict(c, card=True, names=DATA[c["id"]]["name"], category=DATA[c["id"]]["category"],
+                  similar=(slugs[i + 1:] + slugs[:i])[:4]) for i, c in enumerate(CARDS)]
     # Similar machines: the hand-picked ones first, then those that train the same muscles.
     for item in items:
         mine = DATA[item["id"]]
@@ -75,9 +81,9 @@ def _catalog():
             return (3 * len(main & set(d["main"]["primary"])) / max(1, len(main | set(d["main"]["primary"])))
                     + len(every & set(d["muscles"])) / max(1, len(every | set(d["muscles"])))
                     + (.6 if x["category"] == item["category"] else 0))
-        rest = sorted((x for x in items if x is not item and x["slug"] not in item["similar"]), key=score, reverse=True)
+        rest = sorted((x for x in machines if x is not item and x["slug"] not in item["similar"]), key=score, reverse=True)
         item["similar"] = (item["similar"] + [x["slug"] for x in rest])[:4]
-    return items
+    return items + cards
 
 
 CATALOG = _catalog()
@@ -247,10 +253,24 @@ def make(ctx):
             <source src="{video}" type="video/mp4">
           </video>''' if has_video else
                       f'<img src="{poster}" alt="{esc(nm)}" width="640" height="360">')
+        is_card, cu = m.get("card"), CARD_UI[code]
         title = page_title(code, nm)
         more = [x for x in d["more"] if x["name"][code] != ex_name]
         description = (MDESC_MORE if len(more) > 1 else MDESC)[code].format(
             name=nm, muscles=low(code, ex["primary"]), steps=len(steps), more=len(more))
+        heading = f'<small>{esc(u["eyebrow"])}</small> {esc(nm)}'
+        if is_card:
+            heading, count = esc(m["h1"][code]), 1 + len(more)
+            title = cu["title"].format(h1=m["h1"][code], n=count)
+            title = title if len(title) <= 65 else m["h1"][code]
+            named = [ex_name] + [x["name"][code] for x in more[:2]]
+            desc = cu["desc_activity" if m["category"] == "cardio" else "desc"]
+            # Two names when three would be all of them, or too long for Google.
+            description = desc.format(n=count, names=", ".join(named))
+            if count <= 3 or len(description) > 158:
+                description = desc.format(n=count, names=", ".join(named[:2]))
+            if len(description) > 158:
+                description = desc.format(n=count, names=ex_name)
         links = lambda ms: ", ".join(hub_link(code, x) for x in ms)
         secondary = [x for x in ex["secondary"] if x not in ex["primary"]]
         facts = [(u["primary"], links(ex["primary"]))]
@@ -259,6 +279,9 @@ def make(ctx):
         facts += [(FILTER_UI[code]["type"], esc(CATEGORY_LABEL[m["category"]][code])),
                   (LEVEL[code], esc(LEVELS[ex["difficulty"]][code])),
                   (EX_COUNT[code], str(1 + len(more)))]
+        # Everything else for this machine is one tap away in the web app.
+        all_link = (f'''      <p class="all-ex"><a href="/app/?lang={code}#/library/m/{m["id"]}">{esc(cu["all"].format(n=d["total"]))}</a></p>
+''' if d["total"] > 1 + len(d["more"]) else "")
         facts_html = "\n".join(f"        <div><dt>{esc(k)}</dt><dd>{v}</dd></div>" for k, v in facts)
         pic = lambda x, alt: (f'<img src="{MEDIA}/posters/{x["poster"]}.jpg" alt="{esc(alt)}" width="640" height="360" loading="lazy" decoding="async">'
                               if x["poster"] else "")
@@ -272,11 +295,11 @@ def make(ctx):
           </ol>
         </details>""" for x in more)
             more_html = f"""    <section class="m-sec">
-      <h2>{esc(u["more_h"])}</h2>
+      <h2>{esc(cu["more"] if is_card else u["more_h"])}</h2>
       <div class="ex">
 {rows}
       </div>
-    </section>
+{all_link}    </section>
 """
         home_name = UI[code]["crumb_home"]
         trail = [(home_name, path(code)), (u["nav"], page_path(code)), (nm, None)]
@@ -284,7 +307,7 @@ def make(ctx):
     <article>
       <div class="m-hero">
         <div>
-          <h1><small>{esc(u["eyebrow"])}</small> {esc(nm)}</h1>
+          <h1>{heading}</h1>
           <p class="lead">{esc(m["intro"][code])}</p>
           {web_app.buttons(code, app_link(code, slug), esc(u["cta_btn"]), esc)}
         </div>
@@ -304,7 +327,7 @@ def make(ctx):
       </section>
     </article>
 {more_html}    <section class="m-sec">
-      <h2>{esc(u["similar_h"])}</h2>
+      <h2>{esc(cu["similar"] if is_card else u["similar_h"])}</h2>
       <div class="cards">
 {chr(10).join(card(code, s) for s in m["similar"])}
       </div>
@@ -312,9 +335,9 @@ def make(ctx):
 {cta(code, slug)}"""
         url = page_url(code, slug)
         jsonld = {"@context": "https://schema.org", "@graph": [
-            {"@type": "HowTo", "@id": url + "#howto", "name": title, "description": description,
+            {"@type": "HowTo", "@id": url + "#howto", "name": ex_name if is_card else title, "description": description,
              "inLanguage": code, "image": poster, "url": url,
-             "tool": [{"@type": "HowToTool", "name": nm}],
+             **({} if is_card else {"tool": [{"@type": "HowToTool", "name": nm}]}),
              "totalTime": f"PT{max(1, round(ex['seconds'] / 60))}M" if ex.get("seconds") else None,
              "step": [{"@type": "HowToStep", "position": i + 1, "text": s, "url": f"{url}#step-{i + 1}"}
                       for i, s in enumerate(steps)]},
@@ -430,10 +453,11 @@ def make(ctx):
     def hub(code, muscle):
         """'Gym machines for chest': every piece of equipment that trains one muscle."""
         h, u, hu = HUBS[muscle], UI[code], HUB_UI[code]
-        primary = [m for m in CATALOG if muscle in DATA[m["id"]]["main"]["primary"] and m["slug"] != "foam-roller"]
+        machines = [m for m in CATALOG if not m.get("card")]
+        primary = [m for m in machines if muscle in DATA[m["id"]]["main"]["primary"] and m["slug"] != "foam-roller"]
         rank = lambda m: (len(DATA[m["id"]]["main"]["primary"]), CATEGORY_ORDER.index(m["category"]))
         primary.sort(key=rank)
-        also = sorted((m for m in CATALOG if m not in primary and muscle in DATA[m["id"]]["muscles"]
+        also = sorted((m for m in machines if m not in primary and muscle in DATA[m["id"]]["muscles"]
                        and m["slug"] != "foam-roller"), key=rank)
         h1, url = h["h1"][code], page_url(code, h["slug"])
         count = len(primary) + len(also)

@@ -265,7 +265,7 @@ AUTO_IDS = [
     "plate_loaded_shoulder_press", "plate_loaded_pulldown", "glute_drive", "viking_press", "landmine",
     # cables
     "cable_column", "cable_lat_pulldown_station", "cable_seated_row_station",
-    "cable_pushdown_station", "cable_face_pull", "cable_curl",
+    "cable_pushdown_station", "cable_face_pull", "cable_curl", "cable_bench_work",
     # free weights
     "dumbbells", "barbell", "ez_bar", "trap_bar", "fixed_barbells", "kettlebells", "plates",
     # benches and racks
@@ -294,7 +294,8 @@ CATEGORY_LABEL = {
     "cable": dict(en="Cables", de="Kabelzüge", es="Poleas", fr="Poulies", uk="Блочні тренажери"),
     "free_weights": dict(en="Free weights", de="Freie Gewichte", es="Peso libre", fr="Poids libres", uk="Вільна вага"),
     "benches_racks": dict(en="Benches & racks", de="Bänke & Racks", es="Bancos y racks", fr="Bancs et racks", uk="Лавки та стійки"),
-    "bodyweight_station": dict(en="Bodyweight", de="Körpergewicht", es="Peso corporal", fr="Poids du corps", uk="Власна вага"),
+    "bodyweight": dict(en="Bodyweight", de="Körpergewicht", es="Peso corporal", fr="Poids du corps", uk="Вправи з власною вагою"),
+    "bodyweight_station": dict(en="Bodyweight stations", de="Körpergewicht-Stationen", es="Estaciones de peso corporal", fr="Stations au poids du corps", uk="Станції для вправ із власною вагою"),
     "cardio": dict(en="Cardio", de="Cardio", es="Cardio", fr="Cardio", uk="Кардіо"),
     "functional": dict(en="Functional", de="Funktionell", es="Funcional", fr="Fonctionnel", uk="Функціональний тренінг"),
 }
@@ -327,19 +328,19 @@ LOWER_IN_TEXT = {"en", "es", "fr", "uk"}
 FILTER_UI = {
     "en": dict(search="Search machines", placeholder="Search: leg press, cable, chest…", all="All",
                type="Type", muscle="Muscle", empty="No machines match. Try another word or clear the filters.",
-               clear="Clear filters", count="{n} machines"),
+               clear="Clear filters", count="{n} results"),
     "de": dict(search="Geräte suchen", placeholder="Suche: Beinpresse, Kabelzug, Brust…", all="Alle",
                type="Art", muscle="Muskel", empty="Keine Geräte gefunden. Versuche ein anderes Wort oder setze die Filter zurück.",
-               clear="Filter zurücksetzen", count="{n} Geräte"),
+               clear="Filter zurücksetzen", count="{n} Treffer"),
     "es": dict(search="Buscar máquinas", placeholder="Busca: prensa, polea, pecho…", all="Todas",
                type="Tipo", muscle="Músculo", empty="No hay máquinas que coincidan. Prueba otra palabra o borra los filtros.",
-               clear="Borrar filtros", count="{n} máquinas"),
+               clear="Borrar filtros", count="{n} resultados"),
     "fr": dict(search="Rechercher une machine", placeholder="Recherche : presse, poulie, pectoraux…", all="Toutes",
                type="Type", muscle="Muscle", empty="Aucune machine trouvée. Essayez un autre mot ou effacez les filtres.",
-               clear="Effacer les filtres", count="{n} machines"),
+               clear="Effacer les filtres", count="{n} résultats"),
     "uk": dict(search="Пошук тренажерів", placeholder="Пошук: жим ногами, блок, груди…", all="Усі",
                type="Тип", muscle="Мʼяз", empty="Нічого не знайдено. Спробуй інше слово або скинь фільтри.",
-               clear="Скинути фільтри", count="Тренажерів: {n}"),
+               clear="Скинути фільтри", count="Знайдено: {n}"),
 }
 # Muscle chips, in body order.
 FILTER_MUSCLES = ["Chest", "Back", "Shoulders", "Biceps", "Triceps", "Core",

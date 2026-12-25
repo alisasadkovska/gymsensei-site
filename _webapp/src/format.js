@@ -33,11 +33,6 @@ export function volumeValue(w, unit) {
   return u >= 10000 ? `${(u / 1000).toFixed(1)}k` : String(Math.round(u));
 }
 
-/** Running clock "12:04" / "1:02:09". */
-export function clock(seconds) {
-  const s = Math.floor(seconds), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
-  const mm = h ? String(m).padStart(2, "0") : String(m);
-  return `${h ? h + ":" : ""}${mm}:${String(r).padStart(2, "0")}`;
-}
+export { clock } from "./clock.js";
 
 export const weightText = (kg, unit, t) => `${trim(fromKg(kg, unit))} ${t(`unit.${unit}`)}`;

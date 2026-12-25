@@ -1,5 +1,5 @@
 // Shared pieces: icons, background, thumbnails, heart, sheet.
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { posterSlug, posterURL } from "./content.js";
 
 const paths = {
@@ -133,4 +133,26 @@ export function Spinner() { return <div className="spinner" role="progressbar" /
 export function themedImg(name) {
   const dark = window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? true;
   return `${import.meta.env.BASE_URL}img/${name}-${dark ? "dark" : "light"}.png`;
+}
+
+/** "All 103 · Machines 28 · …". filters: [[id, label, count]…]; selected null = all.
+ *  `row`: one scrolling line that stays under the top edge. */
+export function Filters({ filters, selected, onSelect, allLabel, label, row = false }) {
+  const ref = useRef(null);
+  // Bring the picked chip into view without moving the page.
+  useEffect(() => {
+    const box = ref.current, chip = box?.querySelector("[aria-pressed=true]");
+    if (row && chip) box.scrollTo({ left: chip.offsetLeft - (box.clientWidth - chip.offsetWidth) / 2, behavior: "smooth" });
+  }, [selected, row]);
+  const chip = (id, text, count) => (
+    <button key={id ?? "all"} className={`filter ${selected === id ? "on" : ""}`} aria-pressed={selected === id} onClick={() => onSelect(id)}>
+      {text} <span>{count}</span>
+    </button>
+  );
+  return (
+    <div ref={ref} className={row ? "filters filter-row" : "filters"} role="group" aria-label={label}>
+      {chip(null, allLabel, filters.reduce((a, [, , n]) => a + n, 0))}
+      {filters.map(([id, text, n]) => chip(id, text, n))}
+    </div>
+  );
 }

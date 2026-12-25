@@ -2,8 +2,9 @@
 import { useState } from "react";
 import { useApp, back } from "../App.jsx";
 import { nameOf, muscleKey } from "../content.js";
-import { headline, timeLine, weightText } from "../format.js";
-import { bests, completedSets } from "../workouts.js";
+import { clock, headline, timeLine, weightText } from "../format.js";
+import { loggedTiming } from "../timing.js";
+import { better, bests, completedSets } from "../workouts.js";
 import { Icon, Sheet } from "../ui.jsx";
 import { DateBadge, ExerciseThumb, WorkoutStats } from "./WorkoutParts.jsx";
 
@@ -17,7 +18,7 @@ export default function WorkoutDetailScreen({ id }) {
   const older = W.history.filter((x) => x.startedAt < w.startedAt);
   const prSlugs = new Set(Object.entries(bests(w)).filter(([slug, b]) => {
     const prev = older.map((o) => bests(o)[slug]).filter(Boolean);
-    return prev.length && prev.every((p) => (b.weightKg > 0 ? b.weightKg * (1 + b.reps / 30) > p.weightKg * (1 + p.reps / 30) : b.reps > p.reps));
+    return prev.length && prev.every((p) => better(b, p));
   }).map(([s]) => s));
   const best = bests(w);
 
@@ -57,11 +58,15 @@ export default function WorkoutDetailScreen({ id }) {
               <div className="chips">
                 {sets.map((s, i) => (
                   <span key={s.id} className={`set-chip ${best[ex.slug]?.setId === s.id && prSlugs.has(ex.slug) ? "best" : ""}`}>
-                    <b>{i + 1}</b>{s.side ? ` ${t(`workout.side.${s.side}`)}` : ""} {s.weightKg > 0 ? weightText(s.weightKg, unit, t) : t("workout.bodyweight")} ×{s.reps}
+                    <b>{i + 1}</b>{s.side ? ` ${t(`workout.side.${s.side}`)}` : ""} {s.seconds != null
+                      ? <>{s.weightKg > 0 && `${weightText(s.weightKg, unit, t)} · `}{clock(s.seconds)}</>
+                      : <>{s.weightKg > 0 ? weightText(s.weightKg, unit, t) : t("workout.bodyweight")} ×{s.reps}</>}
                   </span>
                 ))}
               </div>
-              <div className="caption muted">{t("plans.stat.sets")}: {sets.length} · {t("progress.record.reps", sets.reduce((a, s) => a + s.reps, 0))}</div>
+              <div className="caption muted">{t("plans.stat.sets")}: {sets.length} · {loggedTiming(ex)
+                ? clock(sets.reduce((a, s) => a + (s.seconds ?? 0), 0))
+                : t("progress.record.reps", sets.reduce((a, s) => a + s.reps, 0))}</div>
             </div>
           );
         })}

@@ -16,6 +16,18 @@ for e in eq:
     e["movekit_fallback"] = [s for s in e["movekit_fallback"] if s in ex]
 json.dump(eq, open(f"{OUT}/equipment.json", "w"), ensure_ascii=False, separators=(",", ":"))
 
+# Rules the plan generator and timed sets share with the iOS app, read from the
+# Swift sources so the two never differ.
+def swift_set(path, name):
+    src = open(f"{SRC}/{path}").read()
+    m = re.search(rf"let {name}: Set<String> = \[(.*?)\n    \]", src, re.S)
+    assert m, f"{name} not found in {path}"
+    return sorted(re.findall(r'"([^"]+)"', re.sub(r"//.*", "", m.group(1))))
+T, P = "Models/ExerciseTiming.swift", "Services/PlanService.swift"
+rules = {"cardio": swift_set(T, "cardioSlugs"), "hold": swift_set(T, "holdSlugs"), "interval": swift_set(T, "intervalSlugs"),
+         "loaded": swift_set(T, "loaded"), "ownersOnly": swift_set(P, "ownersOnly"), "manualOnly": swift_set(P, "manualOnly")}
+json.dump(rules, open(os.path.join(ROOT, "src", "app-rules.json"), "w"), indent=1)
+
 # Every exercise: the workout picker lists them all, like the iOS app.
 used = set(ex)
 for lang in LANGS:
@@ -28,7 +40,7 @@ for lang in LANGS:
 
 # Strings from Localizable.xcstrings, converted to {0}/{1} placeholders.
 cat = json.load(open(f"{SRC}/Resources/Localizable.xcstrings"))["strings"]
-KEEP = re.compile(r"^(tab|result|common|detail|library|favorites|consent|network|scan|scanhistory|account|category|difficulty|muscle|workout|plans|plan|history|progress|session|unit|paywall|gym|goal|photoplan|ask)\.")
+KEEP = re.compile(r"^(tab|result|common|detail|library|favorites|consent|network|scan|scanhistory|account|category|difficulty|muscle|bodypart|workout|plans|plan|history|progress|session|unit|paywall|gym|goal|photoplan|ask)\.")
 def conv(v):
     n = [0]
     def rep(m):

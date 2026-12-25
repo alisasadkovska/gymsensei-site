@@ -39,11 +39,11 @@ INDEX_TITLE = {
     "uk": "Тренажери в залі: назви, фото і як користуватися",
 }
 INDEX_DESC = {
-    "en": "92 gym machines and pieces of equipment with pictures. Find the name of the one you're looking at, the muscles it works and how to use it.",
-    "es": "92 máquinas y equipos de gimnasio con imágenes. Encuentra el nombre de la que tienes delante, los músculos que trabaja y cómo se usa.",
-    "de": "92 Fitnessgeräte mit Bildern. Finde heraus, wie das Gerät vor dir heißt, welche Muskeln es trainiert und wie du es benutzt.",
-    "fr": "92 machines et équipements de salle en images. Trouvez le nom de celle qui est devant vous, les muscles travaillés et son utilisation.",
-    "uk": "92 тренажери та інше обладнання із зображеннями. Дізнайся, як називається тренажер перед тобою, які мʼязи він тренує і як ним користуватися.",
+    "en": "93 gym machines and pieces of equipment with pictures, plus bodyweight exercises. Find the name of the one you're looking at, the muscles it works and how to use it.",
+    "es": "93 máquinas y equipos de gimnasio con imágenes, y ejercicios sin máquinas. Encuentra el nombre de la que tienes delante, los músculos que trabaja y cómo se usa.",
+    "de": "93 Fitnessgeräte mit Bildern und Übungen ohne Geräte. Finde heraus, wie das Gerät vor dir heißt, welche Muskeln es trainiert und wie du es benutzt.",
+    "fr": "93 machines et équipements de salle en images, et des exercices sans machine. Trouvez le nom de celle qui est devant vous, les muscles travaillés et son utilisation.",
+    "uk": "93 тренажери й інше обладнання із зображеннями та вправи без тренажерів. Дізнайся, як називається тренажер перед тобою, які мʼязи він тренує і як ним користуватися.",
 }
 
 HUBS = {

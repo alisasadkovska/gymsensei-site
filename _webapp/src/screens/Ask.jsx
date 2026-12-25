@@ -5,6 +5,7 @@ import { useApp } from "../App.jsx";
 import { askSensei, FREE_ASKS, loadChat, saveChat } from "../ai.js";
 import { APP_STORE_URL, PAYMENTS_ENABLED } from "../config.js";
 import { muscleKey, musclesFor, nameOf } from "../content.js";
+import { catalogueId } from "../cards.js";
 import { Icon, Sheet, Thumb, themedImg } from "../ui.jsx";
 import { ExerciseThumb } from "./WorkoutParts.jsx";
 
@@ -54,7 +55,7 @@ function Chat({ machine, slug, left, onClose }) {
     const r = await askSensei({
       question, language: lang,
       history: previous.slice(-8).map((m) => ({ role: m.role === "user" ? "user" : "assistant", content: m.text })),
-      context: { muscles, ...(slug ? { exerciseName: exercises[slug].n } : { equipmentId: machine.equipment_id, equipmentName: machine.name }) },
+      context: { muscles, ...(slug ? { exerciseName: exercises[slug].n } : { equipmentId: catalogueId(machine), equipmentName: machine.name }) },
     });
     setSending(false);
     if (r.answer) { failed.current = null; setMessages([...previous, { role: "user", text: question }, { role: "sensei", text: r.answer }]); }

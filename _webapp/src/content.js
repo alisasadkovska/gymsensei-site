@@ -2,7 +2,7 @@ import { MEDIA_URL } from "./config.js";
 
 const base = import.meta.env.BASE_URL;
 export const CATEGORIES = ["machine_pin", "machine_plate", "cable", "free_weights",
-  "benches_racks", "bodyweight_station", "cardio", "functional"];
+  "benches_racks", "bodyweight", "bodyweight_station", "cardio", "functional"];
 
 let equipmentPromise;
 export function loadEquipment() {

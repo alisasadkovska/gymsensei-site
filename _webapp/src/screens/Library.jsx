@@ -1,27 +1,44 @@
-// Library tab: every machine by category, search, favourites (foldable), grid or list.
+// Library tab: every machine by category, category filter, search, favourites
+// (foldable), grid or list. The floor is shown as bodyweight cards by body part.
 import { useMemo, useState } from "react";
 import { useApp } from "../App.jsx";
 import { CATEGORIES, nameOf } from "../content.js";
-import { Heart, Icon, Thumb } from "../ui.jsx";
+import { FLOOR } from "../cards.js";
+import { Filters, Heart, Icon, Thumb } from "../ui.jsx";
 
 const read = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } };
 const write = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
 
 export default function LibraryScreen() {
-  const { t, lang, equipment, byId, favs, toggleFavorite } = useApp();
+  const { t, lang, equipment, cards, exercises, byId, favs, toggleFavorite } = useApp();
   const [query, setQuery] = useState("");
   const [favOnly, setFavOnly] = useState(false);
+  // Kept for this visit, so going back from a machine shows the same list.
+  const [category, setCategoryState] = useState(() => { try { return sessionStorage.getItem("library.category"); } catch { return null; } });
+  const setCategory = (c) => {
+    setCategoryState(c);
+    try { c ? sessionStorage.setItem("library.category", c) : sessionStorage.removeItem("library.category"); } catch {}
+    window.scrollTo(0, 0);
+  };
   const [layout, setLayout] = useState(() => read("libraryLayout", "grid"));
   const [collapsed, setCollapsed] = useState(() => read("library.favoritesCollapsed", "0") === "1");
 
   const q = query.trim().toLocaleLowerCase(lang);
-  const matchesQuery = (e) => !q || nameOf(e, lang).toLocaleLowerCase(lang).includes(q) || e.name.toLowerCase().includes(q);
+  const nameMatches = (e) => nameOf(e, lang).toLocaleLowerCase(lang).includes(q) || e.name.toLowerCase().includes(q);
+  // Cards without a machine are also found by an exercise name, the bodyweight ones by "floor" or "mat".
+  const matchesQuery = (e) => !q || nameMatches(e) || (e.card && (
+    (e.category === "bodyweight" && byId[FLOOR] && nameMatches(byId[FLOOR]))
+    || e.movekit.some((s) => exercises[s].n.toLocaleLowerCase(lang).includes(q))));
+  const catalogue = useMemo(() => [...equipment.filter((e) => e.equipment_id !== FLOOR), ...cards], [equipment, cards]);
   const favEquipment = favs.map((id) => byId[id]).filter(Boolean);
-  const items = (favOnly ? favEquipment : equipment).filter(matchesQuery);
+  const items = (favOnly ? favEquipment : catalogue).filter(matchesQuery);
   const groups = useMemo(() => CATEGORIES
     .map((c) => [c, items.filter((e) => e.category === c)])
     .filter(([, list]) => list.length), [items]);
-  const showFavSection = !q && !favOnly && favEquipment.length > 0;
+  // A search with nothing in the picked category shows every category's results.
+  const shown = groups.some(([c]) => c === category) ? category : null;
+  const visible = shown ? groups.filter(([c]) => c === shown) : groups;
+  const showFavSection = !q && !favOnly && !shown && favEquipment.length > 0;
 
   const toggleLayout = () => { const n = layout === "grid" ? "list" : "grid"; setLayout(n); write("libraryLayout", n); };
   const toggleFold = () => { setCollapsed(!collapsed); write("library.favoritesCollapsed", collapsed ? "0" : "1"); };
@@ -69,6 +86,11 @@ export default function LibraryScreen() {
         <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("library.search")} />
       </label>
 
+      {groups.length > 1 && (
+        <Filters row label={t("tab.library")} allLabel={t("bodypart.all")} selected={shown} onSelect={setCategory}
+                 filters={groups.map(([c, list]) => [c, t(`category.${c}`), list.length])} />
+      )}
+
       {showFavSection && (
         <>
           <div className="cat-header fav">
@@ -88,7 +110,7 @@ export default function LibraryScreen() {
           <h3>{t("favorites.empty.title")}</h3>
           <div>{t("favorites.empty.subtitle")}</div>
         </div>
-      ) : groups.map(([c, list]) => (
+      ) : visible.map(([c, list]) => (
         <section key={c}>
           <div className="cat-header">{t(`category.${c}`)}</div>
           {render(list)}

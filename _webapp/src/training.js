@@ -4,6 +4,7 @@ import { collection, deleteDoc, doc, limit, onSnapshot, orderBy, query, setDoc, 
 import { db } from "./firebase.js";
 import { uuid } from "./workouts.js";
 import { SPLITS } from "./planner.js";
+import { timed } from "./timing.js";
 
 export const FREE_GYMS = 1, FREE_PLANS = 1, FREE_MAX_DAYS = 3;
 const ms = (v) => (v instanceof Timestamp ? v.toMillis() : v ? +new Date(v) : Date.now());
@@ -16,8 +17,9 @@ const planFrom = (id, d) => ({
   id, name: d.name ?? "", goal: d.goal ?? "hypertrophy", daysPerWeek: d.daysPerWeek ?? 3, sessionMinutes: d.sessionMinutes ?? 60,
   split: d.split ?? "full_body", createdAt: ms(d.createdAt),
   days: (d.days ?? []).map((x) => ({ id: x.id ?? uuid(), titleKey: x.titleKey ?? "plan.day.full_body",
-    exercises: (x.exercises ?? []).filter((e) => e.slug).map((e) => ({ id: e.id ?? uuid(), slug: e.slug,
-      equipmentId: e.equipmentId ?? null, sets: e.sets ?? 3, reps: e.reps ?? 10 })) })),
+    exercises: (x.exercises ?? []).filter((e) => e.slug).map((e) => timed({ id: e.id ?? uuid(), slug: e.slug,
+      equipmentId: e.equipmentId ?? null, sets: e.sets ?? 3, reps: e.reps ?? 10,
+      ...(e.seconds != null ? { seconds: e.seconds } : {}) })) })),
 });
 const planData = ({ id, createdAt, ...p }) => ({ ...p, createdAt: new Date(createdAt) });
 

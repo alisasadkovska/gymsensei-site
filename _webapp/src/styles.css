@@ -105,6 +105,18 @@ img { display: block; }
 .tile .heart.on { color: var(--heart); }
 .cat-header { display: flex; align-items: center; justify-content: space-between; margin: 22px 4px 10px; font-size: 15px; font-weight: 600; color: var(--text2); }
 .cat-header.fav { color: var(--heart); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filter { flex: none; height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid transparent; background: var(--surface-high); color: var(--text2); font-size: 14px; font-weight: 600; white-space: nowrap; }
+.filter span { margin-left: 3px; opacity: .7; font-variant-numeric: tabular-nums; }
+.filter.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 15%, var(--bg)); color: var(--accent); }
+/* One line under the search field that stays while the list scrolls. */
+.filter-row { position: sticky; top: 0; z-index: 5; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 4px -16px 0; padding: calc(8px + var(--safe-top)) 16px 8px; background: color-mix(in srgb, var(--bg) 84%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.filter-row::-webkit-scrollbar { display: none; }
+@media (hover: hover) and (min-width: 700px) { /* a mouse cannot swipe the row */
+  .filter-row { position: static; flex-wrap: wrap; overflow: visible; margin: 4px 0 0; padding: 8px 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .filter:hover { color: var(--text); } .filter.on:hover { color: var(--accent); }
+}
+.filter-row + .cat-header, .filter-row + section .cat-header { margin-top: 10px; }
 .fold-btn { font-size: 13px; color: var(--accent); display: inline-flex; align-items: center; gap: 4px; }
 
 /* Machine / exercise */
@@ -211,6 +223,7 @@ select.field { appearance: none; }
 .ex-card { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
 .set-grid { display: grid; grid-template-columns: 38px 1fr 1fr 32px; gap: 8px; align-items: center; }
 .set-grid.uni { grid-template-columns: 38px 30px 1fr 1fr 32px; }
+.set-grid.one { grid-template-columns: 38px 1fr 32px; } .set-grid.one.uni { grid-template-columns: 38px 30px 1fr 32px; }
 .set-grid.head { font-size: 11px; font-weight: 600; color: var(--text2); }
 .set-no { display: flex; align-items: center; gap: 3px; height: 36px; font-size: 13px; font-weight: 700; color: var(--text2); }
 .set-no svg { opacity: 0; transition: opacity .15s; }
@@ -316,7 +329,7 @@ select.field { appearance: none; }
 .guided-main { display: flex; flex-direction: column; gap: 12px; flex: 1; }
 .set-pills { display: flex; gap: 8px; } .set-pills i { flex: 1; height: 6px; border-radius: 3px; background: var(--surface-high); }
 .set-pills i.done { background: var(--success); } .set-pills i.now { background: var(--accent); }
-.steppers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.steppers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .steppers.one { grid-template-columns: minmax(0, 260px); justify-content: center; }
 .stepper { background: var(--surface); border: 1px solid var(--stroke); border-radius: var(--radius); padding: 12px 8px; text-align: center; display: flex; flex-direction: column; gap: 6px; }
 .stepper button { width: 40px; height: 40px; border-radius: 50%; background: var(--surface-high); font-size: 20px; font-weight: 700; flex: none; }
 .stepper input { width: 100%; min-width: 0; border: 0; background: none; outline: none; text-align: center; font: 700 28px var(--font-round); font-variant-numeric: tabular-nums; }
@@ -325,6 +338,7 @@ select.field { appearance: none; }
 .rest-ring circle { fill: none; stroke: var(--surface-high); stroke-width: 10; } .rest-ring circle.on { stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset .25s linear; }
 .rest-ring b { font: 700 38px/1 var(--font-round); font-variant-numeric: tabular-nums; } .rest-ring span { font-size: 12px; font-weight: 600; color: var(--text2); margin-top: 4px; }
 .guided-controls { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
+.timer-actions { display: flex; gap: 10px; } .timer-actions .btn-secondary { width: 60px; flex: none; padding: 0; }
 .ctl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .ctl button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 11px 2px; border-radius: 12px; background: var(--surface); border: 1px solid var(--stroke); font-size: 11px; }
 .paused-cover { position: fixed; inset: 0; z-index: 36; background: rgba(0,0,0,.82); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 32px; }

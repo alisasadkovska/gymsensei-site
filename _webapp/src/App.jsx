@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { I18n, effectiveLang, loadStrings, makeT, storedLang } from "./i18n.js";
 import { loadEquipment, loadExercises } from "./content.js";
+import { libraryCards } from "./cards.js";
 import { useUser, useUserDoc, writeFavorites, utcDay } from "./firebase.js";
 import { useWorkoutStore } from "./workouts.js";
 import { useTraining } from "./training.js";
@@ -93,7 +94,8 @@ export default function App() {
     });
   }, [user, requireSignIn]);
 
-  const byId = useMemo(() => Object.fromEntries((equipment ?? []).map((e) => [e.equipmentId ?? e.equipment_id, e])), [equipment]);
+  const cards = useMemo(() => (equipment && exercises ? libraryCards(equipment, exercises) : []), [equipment, exercises]);
+  const byId = useMemo(() => Object.fromEntries([...(equipment ?? []), ...cards].map((e) => [e.equipment_id, e])), [equipment, cards]);
   const isPro = userDoc?.webPro === true
     && (!userDoc.webProExpiresAt || userDoc.webProExpiresAt.toDate() > new Date());
   const [paywall, setPaywall] = useState(null); // { reason } while open
@@ -107,7 +109,7 @@ export default function App() {
   // Free launch: no gym or plan limits until PRO can be bought here.
   const training = useTraining(user, isPro || !PAYMENTS_ENABLED);
 
-  const ctx = { t, lang, unit, bodyWeightKg, workouts, training, user, userDoc, equipment, byId, exercises, favs, toggleFavorite,
+  const ctx = { t, lang, unit, bodyWeightKg, workouts, training, user, userDoc, equipment, cards, byId, exercises, favs, toggleFavorite,
                 requireSignIn, isPro, openPaywall, scansLeft, scan, setScan, route, setLanguage, choice };
 
   const ready = strings && equipment && exercises;

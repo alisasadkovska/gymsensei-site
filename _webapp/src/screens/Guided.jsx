@@ -1,11 +1,14 @@
 // Guided workout: a plan day played set by set with rest timer and voice cues.
+// Timed exercises (planks, bikes, swimming) get their own countdown.
 // Sets go into the running workout, so it lands in History like any other and
 // survives a reload (it then continues in the Workout tab).
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useApp } from "../App.jsx";
 import { hasVideo, nameOf, posterURL, videoURL } from "../content.js";
 import { REST_SECONDS } from "../planner.js";
 import { say, setVoice, stopSpeech, voiceOn } from "../speech.js";
+import { clock } from "../clock.js";
+import { planTiming, spokenTime, timed, timingInfo, usesWeight } from "../timing.js";
 import { fromKg, toKg, trim } from "../workouts.js";
 import { Icon, Sheet, Thumb } from "../ui.jsx";
 import { CompleteView, Countdown } from "./Session.jsx";
@@ -43,11 +46,13 @@ export default function GuidedScreen({ planId, dayId }) {
 
 function Player({ day, goal }) {
   const { t, lang, unit, exercises, byId, workouts: W } = useApp();
-  const list = day.exercises;
+  const list = useMemo(() => day.exercises.map((e) => timed(e, goal)), [day, goal]);
   const restTotal = REST_SECONDS[goal] ?? 90;
   const [i, setI] = useState(0);
   const [set, setSet] = useState(1);
-  const [rest, setRest] = useState(0);       // seconds left; 0 = working
+  const [mode, setMode] = useState("work");  // work | rest | time (a timed set is counting down)
+  const [left, setLeft] = useState(0);       // seconds left of the rest or the timed set
+  const [seconds, setSeconds] = useState(list[0].seconds ?? 0); // target of a timed set
   const [done, setDone] = useState(0);
   const [weightKg, setWeightKg] = useState(0);
   const [reps, setReps] = useState(list[0].reps);
@@ -63,37 +68,52 @@ function Player({ day, goal }) {
   const speak = useCallback((key, ...args) => say(t(key, ...args), lang), [t, lang]);
   const total = list.reduce((a, e) => a + e.sets, 0);
   const lastSet = set >= cur.sets, lastExercise = i >= list.length - 1;
+  const timing = planTiming(cur);
+  /** "Starting with Front Plank. 3 sets of 30 seconds." */
+  const introduce = (key, e, ...before) => {
+    if (!planTiming(e)) { speak(key, ...before, name(e), e.sets, e.reps); return; }
+    const time = spokenTime(e.seconds, lang);
+    speak(`${key}.timed`, ...before, name(e), e.sets > 1 ? t("session.speech.setsOfTime", e.sets, time) : time);
+  };
 
   // Last time's best weight and the plan's reps, per exercise.
   const loadInputs = (e) => {
-    setReps(e.reps);
-    setWeightKg(Math.max(0, ...(W.lastPerformance(e.slug)?.sets.filter((s) => s.done).map((s) => s.weightKg) ?? [])));
+    setReps(e.reps); setSeconds(e.seconds ?? 0);
+    setWeightKg(!usesWeight(e.slug) || planTiming(e) === "cardio" ? 0 : Math.max(0, ...(W.lastPerformance(e.slug)?.sets.filter((s) => s.done).map((s) => s.weightKg) ?? [])));
   };
   useEffect(() => {
     loadInputs(cur);
-    speak("session.speech.first", name(cur), cur.sets, cur.reps);
+    introduce("session.speech.first", cur);
     let lock; // keep the screen on while training
     const acquire = () => document.visibilityState === "visible" && navigator.wakeLock?.request("screen").then((l) => { lock = l; }).catch(() => {});
     acquire(); document.addEventListener("visibilitychange", acquire);
-    return () => { document.removeEventListener("visibilitychange", acquire); lock?.release().catch(() => {}); stopSpeech(); };
+    return () => { document.removeEventListener("visibilitychange", acquire); lock?.release().catch(() => {}); stopSpeech(); W.keepActive(null); };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Rest runs against the clock, so a phone that slept shows the right time.
-  const endsAt = useRef(0), restRef = useRef(0);
-  restRef.current = rest;
-  const resting = rest > 0;
+  // Countdowns run against the clock, so a phone that slept shows the right time.
+  const endsAt = useRef(0), leftRef = useRef(0), completeRef = useRef(null), expired = useRef(false);
+  leftRef.current = left;
+  const resting = mode === "rest", counting = mode === "time";
+  const startCountdown = (next, total) => { leftRef.current = total; endsAt.current = Date.now() + total * 1000; setLeft(total); setMode(next); };
   useEffect(() => {
-    if (!resting || paused) return;
-    endsAt.current = Date.now() + restRef.current * 1000;
+    if (mode === "work" || paused) return;
+    endsAt.current = Date.now() + leftRef.current * 1000;
+    // The set may end while the phone is locked: it was done in full then.
+    if (mode === "time") W.keepActive(endsAt.current, () => completeRef.current(0));
     const id = setInterval(() => {
-      const left = Math.max(0, Math.ceil((endsAt.current - Date.now()) / 1000));
-      if (left === restRef.current) return;
-      if (left >= 1 && left <= 3) say(String(left), lang, false);
-      if (left === 0) { speak("session.speech.go"); navigator.vibrate?.(200); }
-      setRest(left);
+      const now = Math.max(0, Math.ceil((endsAt.current - Date.now()) / 1000));
+      if (now === leftRef.current) return;
+      if (now >= 1 && now <= 3) say(String(now), lang, false);
+      if (now === 0) {
+        navigator.vibrate?.(200);
+        if (mode === "time") { clearInterval(id); completeRef.current(0); return; }
+        speak("session.speech.go"); setMode("work");
+      }
+      leftRef.current = now; setLeft(now);
     }, 200);
-    return () => clearInterval(id);
-  }, [resting, paused, lang, speak]);
+    return () => { clearInterval(id); W.keepActive(null); };
+  }, [mode, set, i, paused, lang, speak]); // eslint-disable-line react-hooks/exhaustive-deps
+  const startTimer = () => { expired.current = false; speak("session.speech.go"); startCountdown("time", seconds); };
 
   const finish = async () => {
     if (finishing.current) return;
@@ -105,29 +125,47 @@ function Player({ day, goal }) {
   const advance = () => {
     if (lastExercise) { finish(); return; }
     const e = list[i + 1];
-    setI(i + 1); setSet(1); loadInputs(e); setRest(restTotal);
-    speak("session.speech.restThenNext", restTotal, name(e), e.sets, e.reps);
+    setI(i + 1); setSet(1); loadInputs(e); startCountdown("rest", restTotal);
+    introduce("session.speech.restThenNext", e, restTotal);
   };
-  const complete = () => {
-    W.recordSet(cur, reps, weightKg); setDone(done + 1); navigator.vibrate?.(10);
-    if (lastSet) { advance(); return; }
-    setSet(set + 1); setRest(restTotal);
+  /** A timed set ended early logs the time really done; without the timer, the target. */
+  const complete = (remaining = left) => {
+    // After a locked phone both the countdown and the workout clock may report the end.
+    if (counting && remaining === 0) { if (expired.current) return; expired.current = true; }
+    if (timing) W.recordSet(cur, 0, weightKg, counting ? Math.max(1, seconds - remaining) : seconds);
+    else W.recordSet(cur, reps, weightKg);
+    setDone(done + 1); navigator.vibrate?.(10);
+    if (lastSet) { setMode("work"); advance(); return; }
+    setSet(set + 1); startCountdown("rest", restTotal);
     speak(set + 1 >= cur.sets ? "session.speech.lastSetAfterRest" : "session.speech.restThenSet", restTotal, set + 1, cur.sets);
   };
+  completeRef.current = complete;
   const skipSet = () => {
     if (lastSet) { advance(); return; }
-    setSet(set + 1); setRest(0); speak("session.speech.set", set + 1, cur.sets);
+    setSet(set + 1); setMode("work"); speak("session.speech.set", set + 1, cur.sets);
   };
   const previous = () => {
     const e = list[i - 1];
-    setI(i - 1); setSet(1); setRest(0); loadInputs(e);
-    speak("session.speech.next", name(e), e.sets, e.reps);
+    setI(i - 1); setSet(1); setMode("work"); loadInputs(e);
+    introduce("session.speech.next", e);
   };
   const step = unit === "kg" ? 2.5 : 5;
   const stepWeight = (d) => setWeightKg(toKg(Math.max(0, (Math.round(fromKg(weightKg, unit) / step) + d) * step), unit));
   const togglePause = () => { W.togglePause(); speak(paused ? "session.speech.resume" : "session.speech.paused"); };
   const machine = byId[cur.equipmentId];
-  const clock = rest >= 60 ? `${Math.floor(rest / 60)}:${String(rest % 60).padStart(2, "0")}` : rest;
+  const ring = (total, label) => (
+    <div className="rest-ring" role="timer">
+      <svg viewBox="0 0 168 168"><circle cx="84" cy="84" r="78" /><circle className="on" cx="84" cy="84" r="78" pathLength="100"
+        strokeDasharray="100" strokeDashoffset={100 - Math.min(100, (left / Math.max(total, left, 1)) * 100)} /></svg>
+      <b>{left >= 60 ? clock(left) : left}</b><span>{label}</span>
+    </div>
+  );
+  const info = timing && timingInfo(timing);
+  const stepTime = (d) => setSeconds(Math.min(info.max, Math.max(info.min, seconds + d * info.step)));
+  const weightStepper = (
+    <Stepper label={t("workout.weight")} suffix={t(`unit.${unit}`)} value={trim(fromKg(weightKg, unit))} onStep={stepWeight}
+             min={weightKg <= 0} onType={(v) => setWeightKg(Math.min(1000, Math.max(0, toKg(v, unit))))} />
+  );
 
   return (
     <div className="guided">
@@ -154,14 +192,10 @@ function Player({ day, goal }) {
           </div>
           {resting ? (
             <>
-              <div className="rest-ring" role="timer">
-                <svg viewBox="0 0 168 168"><circle cx="84" cy="84" r="78" /><circle className="on" cx="84" cy="84" r="78" pathLength="100"
-                  strokeDasharray="100" strokeDashoffset={100 - Math.min(100, (rest / Math.max(restTotal, rest)) * 100)} /></svg>
-                <b>{clock}</b><span>{t("session.rest")}</span>
-              </div>
+              {ring(restTotal, t("session.rest"))}
               <div className="row" style={{ justifyContent: "center" }}>
-                <button className="pick" onClick={() => { endsAt.current += 15000; setRest(rest + 15); }}>+15s</button>
-                <button className="pick accent" onClick={() => { setRest(0); speak("session.speech.go"); }}>{t("session.skipRest")}</button>
+                <button className="pick" onClick={() => { endsAt.current += 15000; setLeft(left + 15); }}>+15s</button>
+                <button className="pick accent" onClick={() => { setMode("work"); speak("session.speech.go"); }}>{t("session.skipRest")}</button>
               </div>
               <div className="card row" style={{ padding: 12 }}>
                 <ExerciseThumb slug={cur.slug} />
@@ -171,12 +205,20 @@ function Player({ day, goal }) {
             </>
           ) : (
             <>
-              <div className="caption muted" style={{ textAlign: "center", fontWeight: 800 }}>{t("session.setOf", set, cur.sets)}</div>
-              <div className="set-pills">{Array.from({ length: cur.sets }, (_, k) => <i key={k} className={k + 1 < set ? "done" : k + 1 === set ? "now" : ""} />)}</div>
-              {cur.reps === 0 ? <div className="machine-name" style={{ textAlign: "center" }}>{t("plan.timeBased")}</div> : (
+              {(cur.sets > 1 || !timing) && ( // one long effort has no sets to count
+                <>
+                  <div className="caption muted" style={{ textAlign: "center", fontWeight: 800 }}>{t("session.setOf", set, cur.sets)}</div>
+                  <div className="set-pills">{Array.from({ length: cur.sets }, (_, k) => <i key={k} className={k + 1 < set ? "done" : k + 1 === set ? "now" : ""} />)}</div>
+                </>
+              )}
+              {counting ? ring(seconds, t("session.timer.left")) : timing ? (
+                <div className={`steppers ${usesWeight(cur.slug) && timing !== "cardio" ? "" : "one"}`}>
+                  {usesWeight(cur.slug) && timing !== "cardio" && weightStepper}
+                  <Stepper label={t("session.timer.time")} value={clock(seconds)} onStep={stepTime} min={seconds <= info.min} />
+                </div>
+              ) : (
                 <div className="steppers">
-                  <Stepper label={t("workout.weight")} suffix={t(`unit.${unit}`)} value={trim(fromKg(weightKg, unit))} onStep={stepWeight}
-                           min={weightKg <= 0} onType={(v) => setWeightKg(Math.min(1000, Math.max(0, toKg(v, unit))))} />
+                  {weightStepper}
                   <Stepper label={t("workout.reps")} value={String(reps)} onStep={(d) => setReps(Math.min(100, Math.max(1, reps + d)))}
                            min={reps <= 1} onType={(v) => setReps(Math.min(100, Math.max(1, Math.round(v))))} />
                 </div>
@@ -184,7 +226,14 @@ function Player({ day, goal }) {
             </>
           )}
           <div className="guided-controls">
-            {!resting && <button className="btn btn-primary" onClick={complete}><Icon name="check" size={20} /> {t(lastSet && lastExercise ? "session.finishWorkout" : "session.doneSet")}</button>}
+            {mode === "work" && timing && (
+              <div className="timer-actions">
+                <button className="btn btn-primary" onClick={startTimer}><Icon name="resume" size={18} fill /> {t("session.timer.start")}</button>
+                {/* Done without the timer, e.g. by the treadmill's own clock. */}
+                <button className="btn btn-secondary" onClick={() => complete()} aria-label={t("session.doneSet")}><Icon name="check" size={22} /></button>
+              </div>
+            )}
+            {!resting && !(mode === "work" && timing) && <button className="btn btn-primary" onClick={() => complete()}><Icon name="check" size={20} /> {t(lastSet && lastExercise ? "session.finishWorkout" : "session.doneSet")}</button>}
             <div className="ctl">
               <button disabled={i === 0} onClick={previous}><Icon name="back" size={18} />{t("session.previous")}</button>
               <button onClick={togglePause}><Icon name="pause" size={18} fill />{t("session.pause")}</button>
@@ -241,10 +290,10 @@ function Stepper({ label, value, suffix, onStep, onType, min }) {
       <div className="caption muted" style={{ fontWeight: 800 }}>{label}{suffix ? `, ${suffix}` : ""}</div>
       <div className="row" style={{ gap: 4 }}>
         <button onClick={() => onStep(-1)} disabled={min} aria-label={`${label} −`}>−</button>
-        <input inputMode="decimal" aria-label={label} value={text ?? value}
-               onFocus={(e) => { setText(value); const el = e.target; setTimeout(() => el.select(), 0); }}
+        <input inputMode="decimal" aria-label={label} value={text ?? value} readOnly={!onType}
+               onFocus={(e) => { if (!onType) return; setText(value); const el = e.target; setTimeout(() => el.select(), 0); }}
                onChange={(e) => setText(e.target.value)}
-               onBlur={() => { const v = parseFloat((text ?? "").replace(",", ".")); if (!Number.isNaN(v)) onType(v); setText(null); }}
+               onBlur={() => { if (!onType) return; const v = parseFloat((text ?? "").replace(",", ".")); if (!Number.isNaN(v)) onType(v); setText(null); }}
                onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()} />
         <button onClick={() => onStep(1)} aria-label={`${label} +`}>+</button>
       </div>

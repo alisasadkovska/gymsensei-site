@@ -7,6 +7,8 @@ import { nameOf, muscleKey } from "../content.js";
 import { recognize, toPayload, ScanError } from "../api.js";
 import { clock, headline, weightText } from "../format.js";
 import { completedSets, duration, fromKg, newExercise, newSet, toKg, trim, uuid } from "../workouts.js";
+import { catalogueId } from "../cards.js";
+import { loggedTiming, timeText, timingInfo, usesWeight } from "../timing.js";
 import { Icon, Sheet, Thumb, themedImg } from "../ui.jsx";
 import { writeBodyWeight } from "../firebase.js";
 import { useConsent } from "./Consent.jsx";
@@ -88,6 +90,10 @@ function ExerciseCard({ ex, onChange, onRemove, lastTime, linkBase }) {
   const content = exercises[ex.slug];
   const machine = ex.equipmentId ? byId[ex.equipmentId] : null;
   const subtitle = machine ? nameOf(machine, lang) : content?.p.map((m) => t(muscleKey(m))).join(" · ") ?? "";
+  const timing = loggedTiming(ex), info = timing && timingInfo(timing);
+  // Hidden for cardio and other timed exercises done without a load.
+  const showWeight = !timing || usesWeight(ex.slug) || ex.sets.some((s) => s.weightKg > 0);
+  const gridClass = `${showWeight ? "" : "one"} ${ex.unilateral ? "uni" : ""}`;
   const set = (i, patch) => onChange({ ...ex, sets: ex.sets.map((s, j) => (j === i ? { ...s, ...patch } : s)) });
   const removeSet = (i) => { const sets = ex.sets.filter((_, j) => j !== i); sets.length ? onChange({ ...ex, sets }) : onRemove(); };
   const toggleUnilateral = () => {
@@ -107,11 +113,11 @@ function ExerciseCard({ ex, onChange, onRemove, lastTime, linkBase }) {
         <button className="icon-btn" onClick={() => setMenu(true)} aria-label={t("workout.exercise.options")}><Icon name="more" /></button>
       </div>
       {lastTime && <div className="small muted row" style={{ gap: 6 }}><Icon name="history" size={14} />{t("workout.lastTime", lastTime)}</div>}
-      <div className={`set-grid head ${ex.unilateral ? "uni" : ""}`}>
-        <span>{t("workout.set")}</span>{ex.unilateral && <span />}<span>{t("workout.weight")}</span><span>{t("workout.reps")}</span><span />
+      <div className={`set-grid head ${gridClass}`}>
+        <span>{t("workout.set")}</span>{ex.unilateral && <span />}{showWeight && <span>{t("workout.weight")}</span>}<span>{t(info ? info.columnKey : "workout.reps")}</span><span />
       </div>
       {ex.sets.map((s, i) => (
-        <div key={s.id} className={`set-grid ${ex.unilateral ? "uni" : ""}`}>
+        <div key={s.id} className={`set-grid ${gridClass}`}>
           <button className={`set-no ${s.done ? "done" : ""}`} onClick={() => removeSet(i)} title={t("workout.removeSet")} aria-label={`${t("workout.setNumber", i + 1)}, ${t("workout.removeSet")}`}>
             {i + 1}<Icon name="x" size={10} />
           </button>
@@ -120,18 +126,28 @@ function ExerciseCard({ ex, onChange, onRemove, lastTime, linkBase }) {
               {t(`workout.side.${s.side ?? "left"}`)}
             </button>
           )}
-          <div className="num-wrap">
-            <NumberField value={fromKg(s.weightKg, unit)} label={t("workout.weight")} placeholder="0" onCommit={(v) => set(i, { weightKg: toKg(v, unit) })} />
-            <span className="unit">{t(`unit.${unit}`)}</span>
-          </div>
-          <NumberField value={s.reps} label={t("workout.reps")} placeholder="0" decimals={false} onCommit={(v) => set(i, { reps: v })} />
+          {showWeight && (
+            <div className="num-wrap">
+              <NumberField value={fromKg(s.weightKg, unit)} label={t("workout.weight")} placeholder="0" onCommit={(v) => set(i, { weightKg: toKg(v, unit) })} />
+              <span className="unit">{t(`unit.${unit}`)}</span>
+            </div>
+          )}
+          {info ? (
+            <div className="num-wrap">
+              <NumberField value={(s.seconds ?? 0) / info.perUnit} label={t(info.columnKey)} placeholder="0" decimals={timing === "cardio"}
+                           onCommit={(v) => set(i, { seconds: Math.round(Math.min(v, 100000) * info.perUnit) })} />
+              <span className="unit">{t(info.unitKey)}</span>
+            </div>
+          ) : (
+            <NumberField value={s.reps} label={t("workout.reps")} placeholder="0" decimals={false} onCommit={(v) => set(i, { reps: v })} />
+          )}
           <button className={`check ${s.done ? "done" : ""}`} onClick={() => { set(i, { done: !s.done }); navigator.vibrate?.(10); }}
                   aria-pressed={s.done} aria-label={t("workout.setNumber", i + 1)}>
             <Icon name={s.done ? "checkFill" : "circle"} size={24} />
           </button>
         </div>
       ))}
-      <button className="add-set" onClick={() => onChange({ ...ex, sets: [...ex.sets, newSet(ex.sets.at(-1), ex.unilateral)] })}>
+      <button className="add-set" onClick={() => onChange({ ...ex, sets: [...ex.sets, newSet(ex.sets.at(-1), ex.unilateral, ex.slug)] })}>
         <Icon name="plusCircle" size={16} /> {t("workout.addSet")}
       </button>
       {menu && (
@@ -152,13 +168,18 @@ function ExerciseCard({ ex, onChange, onRemove, lastTime, linkBase }) {
 
 // ----- Add exercise -----
 function ExercisePicker({ onPick, onClose, inWorkout }) {
-  const { t, lang, exercises, favs, byId } = useApp();
+  const { t, lang, equipment, exercises, favs, byId } = useApp();
   const [q, setQ] = useState("");
-  const all = useMemo(() => Object.entries(exercises).sort((a, b) => a[1].n.localeCompare(b[1].n, lang)), [exercises, lang]);
+  const all = useMemo(() => {
+    // Old text guides (gen-*) without video that no machine lists any more stay out.
+    const listed = new Set(equipment.flatMap((e) => [...e.movekit, ...e.movekit_fallback]));
+    return Object.entries(exercises).filter(([slug]) => !slug.startsWith("gen-") || listed.has(slug))
+      .sort((a, b) => a[1].n.localeCompare(b[1].n, lang));
+  }, [equipment, exercises, lang]);
   const needle = q.trim().toLocaleLowerCase(lang);
   const list = needle ? all.filter(([slug, x]) => x.n.toLocaleLowerCase(lang).includes(needle) || slug.includes(needle.replace(/\s+/g, "-"))) : all.slice(0, 80);
   // Suggested: exercises for the machines in your favourites (the web has no gyms yet).
-  const suggested = needle ? [] : favs.flatMap((id) => (byId[id]?.movekit ?? []).map((s) => [s, id])).filter(([s]) => exercises[s]).slice(0, 30);
+  const suggested = needle ? [] : favs.flatMap((id) => (byId[id]?.movekit ?? []).map((s) => [s, catalogueId(byId[id])])).filter(([s]) => exercises[s]).slice(0, 30);
   const row = (slug, equipmentId, highlight) => (
     <button key={slug + (equipmentId ?? "")} className="row row-card" onClick={() => { onPick(slug, equipmentId); onClose(); }}>
       <ExerciseThumb slug={slug} size={40} />
@@ -297,7 +318,7 @@ export default function SessionScreen() {
     const done = prev?.sets.filter((s) => s.done) ?? [];
     if (!done.length) return null;
     const top = Math.max(...done.map((s) => s.weightKg));
-    return `${done.length} × ${done[0].reps}` + (top > 0 ? ` · ${weightText(top, unit, t)}` : "");
+    return (done[0].seconds != null ? timeText(prev) : `${done.length} × ${done[0].reps}`) + (top > 0 ? ` · ${weightText(top, unit, t)}` : "");
   };
 
   if (W.lastFinished) return <CompleteView summary={W.lastFinished} onDone={() => { W.setLastFinished(null); location.hash = "#/plans"; }} />;
@@ -390,7 +411,8 @@ export function PastWorkoutScreen() {
     const ex = newExercise(slug, equipmentId);
     // Past sets are saved as done; start from the last time's numbers.
     const base = prev?.sets.filter((s) => s.done) ?? [];
-    ex.sets = (base.length ? base : ex.sets).map((s) => ({ id: uuid(), reps: s.reps, weightKg: s.weightKg, done: true }));
+    ex.sets = (base.length ? base : ex.sets).map((s) => ({ id: uuid(), reps: s.reps, weightKg: s.weightKg, done: true,
+      ...(s.seconds != null ? { seconds: s.seconds } : {}) }));
     setExs((list) => [...list, ex]);
   };
   const save = async () => {

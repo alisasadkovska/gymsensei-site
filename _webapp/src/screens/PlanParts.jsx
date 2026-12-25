@@ -2,6 +2,7 @@
 import { useApp } from "../App.jsx";
 import { muscleKey, nameOf } from "../content.js";
 import { dayMinutes, FOCUS_MUSCLES, SESSION_OPTIONS, uniqueExercises, weeklySets } from "../planner.js";
+import { prescription } from "../timing.js";
 import { Icon } from "../ui.jsx";
 import { ExerciseThumb, PreviewStrip, Stat } from "./WorkoutParts.jsx";
 
@@ -94,7 +95,7 @@ export function PlanDayCard({ day, index, onSwap, children }) {
               <div style={{ fontSize: 15 }}>{exercises[e.slug]?.n ?? e.slug}</div>
               {byId[e.equipmentId] && <div className="sub ellipsis">{nameOf(byId[e.equipmentId], lang)}</div>}
             </div>
-            <span className="small muted mono">{e.reps === 0 ? t("plan.timeBased") : `${e.sets}×${e.reps}`}</span>
+            <span className="small muted mono">{prescription(e, t)}</span>
           </a>
           {onSwap && <button className="icon-btn" onClick={() => onSwap(e)} aria-label={t("web.plan.swap")} title={t("web.plan.swap")}><Icon name="swap" size={18} /></button>}
         </div>

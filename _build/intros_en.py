@@ -28,6 +28,7 @@ INTRO_EN = {
 "cable-pushdown": "For the cable pushdown you stand at a high pulley and push a bar or a rope down until your arms are straight. It's one of the simplest ways to train the triceps, as long as your elbows stay beside your body.",
 "cable-face-pull": "For the face pull you attach a rope at about face height and pull it towards your forehead with your elbows high. It trains the rear shoulders and upper back, which pressing exercises leave out.",
 "cable-curl": "For the cable curl you attach a bar or a rope to a low pulley and curl it up. Unlike a dumbbell, the cable keeps pulling on the biceps all the way through the movement.",
+"cable-bench-combos": "Put a bench between or in front of the cable pulleys and you can press, fly and kick back with a pull that never lets go. Set the pulleys low for presses and line the bench up so both sides pull evenly.",
 "dumbbells": "Dumbbells are the most flexible equipment in the gym: one pair can train your whole body. Each arm works on its own, so they also show you if one side is weaker. Choose a weight you can control on the way down.",
 "olympic-barbell": "The Olympic barbell is the long bar with rotating ends. A standard one weighs 20 kg, and there is a 15 kg version with a thinner grip, so count the bar in your total. It's used for squats, presses, rows and deadlifts.",
 "ez-curl-bar": "The EZ curl bar is a short bar with bends in the middle. The bends turn your hands slightly inwards, which many people find more comfortable for the wrists in curls and triceps extensions.",

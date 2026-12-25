@@ -347,7 +347,7 @@ def sitemap():
     alts += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{url("en")}"/>'
     urls = "\n".join(f"""  <url>
     <loc>{url(c)}</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
 {alts}
   </url>""" for c in LANGS)
     def group(page):
@@ -360,7 +360,7 @@ def sitemap():
   </url>""" for c in LANGS)
     web = f"""  <url>
     <loc>{BASE}/app/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
 """
     extra = web + group("support") + "\n" + group("privacy") + "\n" + MACHINE_SITEMAP() + "\n" + EVENT_SITEMAP()

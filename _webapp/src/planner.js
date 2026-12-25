@@ -1,6 +1,14 @@
 // Plan generator: a line-by-line port of PlanService.swift / WorkoutPlan.swift,
 // so the same gym and choices give the same kind of plan on the web and iPhone.
 import { uuid } from "./workouts.js";
+import { catalogueId, libraryCards } from "./cards.js";
+import { planTiming, timed, timingInfo, timingOf } from "./timing.js";
+import rules from "./app-rules.json";
+
+/** Only people who have these in their gym or favourites get them in a plan. */
+const OWNERS_ONLY = new Set(rules.ownersOnly);
+/** Skill moves, Olympic lifts, warm-ups: never in a generated plan. */
+const MANUAL_ONLY = new Set(rules.manualOnly);
 
 export const PLAN_GOALS = ["strength", "hypertrophy", "endurance"];
 export const SPLITS = ["full_body", "upper_lower", "push_pull_legs"];
@@ -46,7 +54,7 @@ function dayTemplates(split, days) {
 
 // ----- Pool: lower priority wins; gym equipment is 0-2, everything else 3+ -----
 function exercisePool({ equipment, exercises, favorites, gymIds, priorityEquipment = [] }) {
-  const byId = Object.fromEntries(equipment.map((e) => [e.equipment_id, e]));
+  const byId = Object.fromEntries([...equipment, ...libraryCards(equipment, exercises)].map((e) => [e.equipment_id, e]));
   const gym = new Set(gymIds), favs = new Set(favorites), seen = new Set(), out = [];
   const append = (e, priority) => {
     if (!e) return;
@@ -54,7 +62,7 @@ function exercisePool({ equipment, exercises, favorites, gymIds, priorityEquipme
     for (const slug of [...e.movekit, ...e.movekit_fallback]) {
       if (!exercises[slug] || seen.has(slug)) continue;
       seen.add(slug);
-      out.push({ slug, equipmentId: e.equipment_id, category: e.category, priority, isMachine, inGym: gym.has(e.equipment_id) });
+      out.push({ slug, equipmentId: catalogueId(e), category: e.category, priority, isMachine, inGym: gym.has(catalogueId(e)) });
     }
   };
   for (const id of priorityEquipment) if (gym.has(id)) append(byId[id], 0);
@@ -62,13 +70,13 @@ function exercisePool({ equipment, exercises, favorites, gymIds, priorityEquipme
   for (const id of favorites) if (!gym.has(id)) append(byId[id], 3);
   // Bodyweight and functional moves need no gym, so they always fill gaps.
   for (const e of equipment) {
-    if (e.category === "bodyweight_station" || e.category === "functional" || e.equipment_id === "bodyweight_floor") append(e, 4);
+    if ((e.category === "bodyweight_station" || e.category === "functional") && !OWNERS_ONLY.has(e.equipment_id)) append(e, 4);
   }
   if (out.length < 12) for (const e of equipment) append(e, 6);
   return out;
 }
 
-function choose({ muscle, pool, exercises, excluding, deprioritising, preferNonMachine }) {
+function choose({ muscle, pool, exercises, excluding, deprioritising, preferNonMachine, cardio = false }) {
   const compare = (a, b) => {
     if (a.inGym !== b.inGym) return a.inGym ? -1 : 1;
     if (preferNonMachine && a.isMachine !== b.isMachine) return a.isMachine ? 1 : -1;
@@ -78,7 +86,10 @@ function choose({ muscle, pool, exercises, excluding, deprioritising, preferNonM
   let best = null;
   for (const c of pool) {
     // Only exercises with an animation (gen-* guides have none).
-    if (excluding.has(c.slug) || c.slug.startsWith("gen-") || !exercises[c.slug].p.includes(muscle)) continue;
+    if (excluding.has(c.slug) || MANUAL_ONLY.has(c.slug) || c.slug.startsWith("gen-")) continue;
+    if ((timingOf(c.slug) === "cardio") !== cardio) continue;
+    // Any cardio can stand in for another. Sprints on a rower or a bike train no muscle slot.
+    if (!cardio && (c.category === "cardio" || !exercises[c.slug].p.includes(muscle))) continue;
     if (!best || compare(c, best) < 0) best = c;
   }
   return best;
@@ -120,7 +131,7 @@ export function generatePlan(content, { goal, daysPerWeek, sessionMinutes = 60, 
       if (!pick) continue;
       today.add(pick.slug); usedInPlan.add(pick.slug);
       if (pick.isMachine) machines += 1;
-      list.push(planExercise(pick, emphasised.includes(muscle) ? emphasisSets : sets, reps));
+      list.push(timed(planExercise(pick, emphasised.includes(muscle) ? emphasisSets : sets, reps), goal));
     }
     // Thin gym: top up rather than a two-move day.
     const least = Math.min(3, liftBudget);
@@ -129,11 +140,12 @@ export function generatePlan(content, { goal, daysPerWeek, sessionMinutes = 60, 
       const pick = choose({ muscle, pool, exercises, excluding: today, deprioritising: NONE, preferNonMachine: false });
       if (!pick) continue;
       today.add(pick.slug);
-      list.push(planExercise(pick, sets, reps));
+      list.push(timed(planExercise(pick, sets, reps), goal));
     }
     if (cardioSlot) {
-      const c = pool.find((x) => x.category === "cardio" && !today.has(x.slug));
-      if (c) list.push(planExercise(c, 1, 0)); // reps 0 = time-based
+      // A steady effort, not sprints, to finish on.
+      const c = pool.find((x) => x.category === "cardio" && timingOf(x.slug) === "cardio" && !today.has(x.slug));
+      if (c) list.push(timed(planExercise(c, 1, 0), goal));
     }
     return { id: uuid(), titleKey: `plan.day.${template}`, exercises: list };
   });
@@ -146,13 +158,18 @@ export function swapExercise(content, plan, dayId, exerciseId) {
   const muscle = content.exercises[current?.slug]?.p[0];
   if (!muscle) return plan;
   const excluding = new Set(plan.days.flatMap((d) => d.exercises.map((e) => e.slug)));
-  const pick = choose({ muscle, pool: exercisePool(content), exercises: content.exercises, excluding, deprioritising: NONE, preferNonMachine: false });
+  const pick = choose({ muscle, pool: exercisePool(content), exercises: content.exercises, excluding, deprioritising: NONE, preferNonMachine: false,
+                        cardio: planTiming(current) === "cardio" });
   if (!pick) return plan;
+  // Same number of sets; reps or time to suit the new exercise.
+  const next = ({ id, sets, reps }) => timed({ id, slug: pick.slug, equipmentId: pick.equipmentId, sets,
+    reps: reps > 0 ? reps : PRESCRIPTION[plan.goal]?.reps ?? 10 }, plan.goal);
   return { ...plan, days: plan.days.map((d) => (d.id !== dayId ? d : { ...d,
-    exercises: d.exercises.map((e) => (e.id === exerciseId ? { ...e, slug: pick.slug, equipmentId: pick.equipmentId } : e)) })) };
+    exercises: d.exercises.map((e) => (e.id === exerciseId ? next(e) : e)) })) };
 }
 
-export const dayMinutes = (day) => 6 + day.exercises.reduce((a, e) => a + e.sets * 2 + 2, 0);
+export const dayMinutes = (day) => 6 + day.exercises.reduce((a, e) => a + 2
+  + (planTiming(e) === "cardio" ? Math.floor((e.seconds ?? timingInfo("cardio").defaultSeconds) / 60) : e.sets * 2), 0);
 export const uniqueExercises = (plan) => {
   const seen = new Set();
   return plan.days.flatMap((d) => d.exercises).filter((e) => !seen.has(e.slug) && seen.add(e.slug));
